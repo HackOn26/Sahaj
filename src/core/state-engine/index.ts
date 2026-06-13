@@ -13,3 +13,14 @@ export {
   THETA,
   type DigestCandidate,
 } from './digest';
+export {
+  consumptionPosterior,
+  daysToStockout,
+  forecastSku,
+  predictTrip,
+  type RatePosterior,
+  type StockoutForecast,
+  type TripForecast,
+  type TripItem,
+  type TripOptions,
+} from './forecast';

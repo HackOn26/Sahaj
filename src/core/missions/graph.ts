@@ -112,7 +112,50 @@ const INGREDIENT_CATEGORY: Record<string, string> = {
   // sweets: 'chips',  // Also don't map sweets to chips
   'dry fruits': 'dryfruit',
   'dry_fruits': 'dryfruit',
+  // Recipe ingredients — with a real 2000+ product catalog, name-only matching
+  // false-matches (e.g. "tomato" → "Tomato Flavour Noodles"), so we anchor each
+  // ingredient to its expected category and disambiguate within it by name.
+  tomato: 'vegetable',
+  onion: 'vegetable',
+  potato: 'vegetable',
+  mint: 'vegetable',
+  coriander: 'vegetable',
+  ginger: 'vegetable',
+  garlic: 'vegetable',
+  'ginger garlic paste': 'spread',
+  'biryani masala': 'spread',
+  masala: 'spread',
+  paneer: 'paneer',
+  ghee: 'oil',
+  oil: 'oil',
+  'basmati rice': 'rice',
+  rice: 'rice',
+  atta: 'atta',
+  flour: 'atta',
+  bread: 'bread',
+  butter: 'butter',
+  cheese: 'cheese',
+  eggs: 'eggs',
+  egg: 'eggs',
+  banana: 'fruit',
+  coffee: 'coffee',
+  tea: 'tea',
+  noodles: 'noodles',
+  maggi: 'noodles',
+  pasta: 'pasta',
+  popcorn: 'popcorn',
 };
+
+// Ingredients whose seeded/real product name carries the ingredient word, so a
+// name hit is needed to disambiguate within the category (tomato vs onion, both
+// 'vegetable'). Category-only ingredients (curd↔dahi, milk↔doodh) are NOT here.
+const NAME_BEARING = new Set<string>([
+  'tomato', 'onion', 'potato', 'mint', 'coriander', 'ginger', 'garlic',
+  'ginger garlic paste', 'biryani masala', 'paneer', 'ghee', 'oil',
+  'basmati rice', 'rice', 'atta', 'flour', 'bread', 'butter', 'cheese',
+  'eggs', 'egg', 'banana', 'coffee', 'tea', 'noodles', 'maggi', 'pasta',
+  'popcorn', 'biscuit', 'biscuits', 'chips', 'namkeen',
+]);
 
 function norm(s: string): string {
   return s.toLowerCase().trim();
@@ -128,13 +171,16 @@ function ingredientMatcher(ingredient: string): (p: Product) => boolean {
   // Whole-word match so "milk" matches "…Toned Milk" but not "Milky Mist".
   const wordRe = new RegExp(`\\b${escapeRegex(needle)}\\b`, 'i');
   return (p: Product) => {
-    // Strong match: exact word in product name
-    if (wordRe.test(p.name)) return true;
-    // Also check if name contains the word (for partial matches like "choc" in "chocolate")
-    if (norm(p.name).includes(needle)) return true;
-    // Fallback: category synonym match
-    if (synonymCategory && p.category === synonymCategory) return true;
-    return false;
+    const nameHit = wordRe.test(p.name) || norm(p.name).includes(needle);
+    if (synonymCategory) {
+      // Category is authoritative: never match across categories (so "tomato"
+      // can't grab a tomato-flavoured noodle). Within the right category,
+      // name-bearing ingredients still need a name hit to disambiguate.
+      if (p.category !== synonymCategory) return false;
+      return NAME_BEARING.has(needle) ? nameHit : true;
+    }
+    // No known category — fall back to name matching.
+    return nameHit;
   };
 }
 

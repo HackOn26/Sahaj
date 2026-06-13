@@ -3,7 +3,9 @@
 // Screen 3 — the household constitution editor. Saving PUTs /api/household
 // (the only constitution-mutation path). Changes flow into the next solve.
 import { useCallback, useEffect, useState } from 'react';
+import { Ban, Users } from 'lucide-react';
 import { api } from '@/lib/client';
+import { cn } from '@/lib/utils';
 import type {
   AutopilotLevel,
   Diet,
@@ -15,6 +17,31 @@ import type {
 const DIETS: Diet[] = ['vegetarian', 'vegan', 'eggetarian', 'non_vegetarian', 'jain'];
 const POLICIES: SubstitutionPolicy[] = ['exact_only', 'same_brand', 'cheaper_ok', 'ask_before_substitute'];
 const AUTOPILOT: AutopilotLevel[] = ['off', 'suggest', 'prefill'];
+
+const selectClass =
+  'w-full appearance-none rounded-md border border-border bg-card px-3 py-2 pr-8 text-sm text-foreground outline-none transition-colors focus:border-foreground/40';
+const selectStyle: React.CSSProperties = {
+  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2357575E' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'right 10px center',
+};
+
+function autopilotColor(level: AutopilotLevel): string {
+  if (level === 'off') return 'var(--status-danger-text)';
+  if (level === 'suggest') return 'var(--status-warning-text)';
+  return 'var(--brand)';
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="swiss-section-label border-b border-border pb-2" style={{ paddingBottom: 8 }}>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export function SettingsEditor() {
   const [profile, setProfile] = useState<HouseholdProfile | null>(null);
@@ -84,103 +111,53 @@ export function SettingsEditor() {
   ].sort();
 
   return (
-    <div style={{
-      maxWidth: '900px',
-      margin: '0 auto',
-      padding: '24px 20px',
-    }}>
-      <h1 style={{
-        fontSize: '24px',
-        fontWeight: '400',
-        color: '#0F1111',
-        marginBottom: '24px',
-        paddingBottom: '16px',
-        borderBottom: '1px solid #E7E7E7',
-      }}>
-        Constitution
-      </h1>
-
-      {/* Diet */}
-      <div>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginBottom: '10px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid #E7E7E7',
-        }}>
-          Diet
-        </div>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {DIETS.map((d) => (
-            <button
-              key={d}
-              onClick={() => toggleDiet(d)}
-              style={{
-                padding: '6px 14px',
-                fontSize: '13px',
-                fontWeight: profile.diet.includes(d) ? '500' : '400',
-                borderRadius: '4px',
-                border: profile.diet.includes(d)
-                  ? '2px solid #FF9900'
-                  : '1px solid #D5D9D9',
-                background: profile.diet.includes(d) ? '#FFF8F0' : '#FFFFFF',
-                color: profile.diet.includes(d) ? '#0F1111' : '#565959',
-                cursor: 'pointer',
-                transition: 'all 0.15s',
-              }}
-            >
-              {d.replace(/_/g, ' ')}
-            </button>
-          ))}
-        </div>
+    <div className="mx-auto flex max-w-2xl flex-col gap-7">
+      {/* Page header */}
+      <div className="border-b border-border pb-4">
+        <h1 className="t-h1">Constitution</h1>
+        <p className="mt-1 t-body t-muted">
+          The household rules every basket obeys. Saved changes flow into your next digest.
+        </p>
       </div>
 
-      {/* Allergies */}
-      <div>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginTop: '24px',
-          marginBottom: '10px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid #E7E7E7',
-        }}>
-          Allergies
+      {/* Diet */}
+      <Section title="Diet">
+        <div className="flex flex-wrap gap-2">
+          {DIETS.map((d) => {
+            const active = profile.diet.includes(d);
+            return (
+              <button
+                key={d}
+                onClick={() => toggleDiet(d)}
+                aria-pressed={active}
+                className={cn(
+                  'rounded-md border px-3.5 py-1.5 text-[13px] capitalize transition-colors',
+                  active ? 'font-medium' : 'border-border text-muted-foreground hover:bg-muted',
+                )}
+                style={
+                  active
+                    ? { borderColor: 'var(--brand)', background: 'var(--brand-soft)', color: 'var(--brand-text)' }
+                    : undefined
+                }
+              >
+                {d.replace(/_/g, ' ')}
+              </button>
+            );
+          })}
         </div>
-        {profile.allergies.length > 0 ? (
-          <div style={{
-            background: '#FEF2F2',
-            border: '1px solid #FECACA',
-            borderRadius: '6px',
-            padding: '10px 14px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            marginBottom: '8px',
-          }}>
-            <span style={{
-              fontSize: '13px',
-              fontWeight: '500',
-              color: '#CC0C39',
-            }}>
-              🚫 {profile.allergies.join(', ')}
+      </Section>
+
+      {/* Allergies */}
+      <Section title="Allergies">
+        {profile.allergies.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 rounded-md border border-destructive/30 bg-destructive-soft px-3.5 py-2.5">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-destructive">
+              <Ban className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              {profile.allergies.join(', ')}
             </span>
-            <span style={{
-              fontSize: '12px',
-              color: '#991B1B',
-              opacity: 0.7,
-            }}>
-              All products containing these are blocked
-            </span>
+            <span className="text-xs text-destructive/70">All products containing these are blocked</span>
           </div>
-        ) : null}
+        )}
         <input
           type="text"
           value={profile.allergies.join(', ')}
@@ -191,390 +168,187 @@ export function SettingsEditor() {
             })
           }
           placeholder="comma separated (e.g. peanut, shellfish)"
-          style={{
-            width: '100%',
-            padding: '8px 12px',
-            fontSize: '14px',
-            color: '#0F1111',
-            border: '1px solid #D5D9D9',
-            borderRadius: '4px',
-            background: '#FFFFFF',
-            outline: 'none',
-          }}
         />
-      </div>
+      </Section>
 
-      {/* Substitution Policy */}
-      <div>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginTop: '24px',
-          marginBottom: '10px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid #E7E7E7',
-        }}>
-          Substitution policy
-        </div>
-        <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E7E7E7',
-          borderRadius: '8px',
-          padding: '14px 16px',
-        }}>
-          <select
-            value={profile.substitution_policy}
-            onChange={(e) => setProfile({ ...profile, substitution_policy: e.target.value as SubstitutionPolicy })}
-            style={{
-              width: '100%',
-              padding: '8px 12px',
-              fontSize: '14px',
-              color: '#0F1111',
-              border: '1px solid #D5D9D9',
-              borderRadius: '4px',
-              background: '#FFFFFF',
-              cursor: 'pointer',
-              outline: 'none',
-              appearance: 'none',
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23565959' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'right 12px center',
-              paddingRight: '32px',
-            }}
+      {/* Substitution policy */}
+      <Section title="Substitution policy">
+        <select
+          value={profile.substitution_policy}
+          onChange={(e) => setProfile({ ...profile, substitution_policy: e.target.value as SubstitutionPolicy })}
+          className={selectClass}
+          style={selectStyle}
+        >
+          {POLICIES.map((p) => (
+            <option key={p} value={p}>
+              {p.replace(/_/g, ' ')}
+            </option>
+          ))}
+        </select>
+      </Section>
+
+      {/* Delivery — society mode */}
+      <Section title="Delivery">
+        <div className="flex items-start justify-between gap-4 rounded-lg border border-border bg-card p-4">
+          <div className="flex min-w-0 items-start gap-3">
+            <span
+              className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-md"
+              style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+              aria-hidden
+            >
+              <Users className="h-[18px] w-[18px]" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="t-h3">Society delivery — ₹0 delivery fee</span>
+                <span className="badge badge-sim">Simulated</span>
+              </div>
+              <p className="mt-1 t-small t-muted leading-relaxed">
+                Pool this order with neighbours in your society for a single batched drop. Waives the delivery fee on
+                your basket.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={profile.society_mode ?? false}
+            aria-label="Society delivery"
+            onClick={() => setProfile({ ...profile, society_mode: !(profile.society_mode ?? false) })}
+            className="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            style={{ background: profile.society_mode ? 'var(--brand)' : 'var(--border-strong)' }}
           >
-            {POLICIES.map((p) => (
-              <option key={p} value={p}>
-                {p.replace(/_/g, ' ')}
-              </option>
-            ))}
-          </select>
+            <span
+              className={cn(
+                'inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform',
+                profile.society_mode ? 'translate-x-5' : 'translate-x-0.5',
+              )}
+            />
+          </button>
         </div>
-      </div>
+      </Section>
 
-      {/* Brand Locks */}
-      <div>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginTop: '24px',
-          marginBottom: '10px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid #E7E7E7',
-        }}>
-          Brand locks
-        </div>
-        <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E7E7E7',
-          borderRadius: '8px',
-          overflow: 'hidden',
-        }}>
+      {/* Brand locks */}
+      <Section title="Brand locks">
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
           {Object.entries(profile.brand_locks).map(([category, brand], i, arr) => (
-            <div key={category} style={{
-              display: 'grid',
-              gridTemplateColumns: '140px 1fr',
-              alignItems: 'center',
-              padding: '12px 16px',
-              borderBottom: i < arr.length - 1 ? '1px solid #F0F2F2' : 'none',
-            }}>
-              <span style={{
-                fontSize: '13px',
-                color: '#565959',
-                textTransform: 'lowercase',
-              }}>
-                {category}
-              </span>
+            <div
+              key={category}
+              className={cn(
+                'grid grid-cols-[120px_1fr] items-center gap-3 px-4 py-3 sm:grid-cols-[140px_1fr]',
+                i < arr.length - 1 && 'border-b border-border',
+              )}
+            >
+              <span className="t-small lowercase t-muted">{category}</span>
               <input
                 type="text"
                 value={brand}
                 onChange={(e) =>
                   setProfile({ ...profile, brand_locks: { ...profile.brand_locks, [category]: e.target.value } })
                 }
-                style={{
-                  padding: '6px 10px',
-                  fontSize: '14px',
-                  fontWeight: '500',
-                  color: '#0F1111',
-                  border: '1px solid #D5D9D9',
-                  borderRadius: '4px',
-                  background: '#FFFFFF',
-                  outline: 'none',
-                }}
+                className="font-medium"
               />
             </div>
           ))}
         </div>
-      </div>
+      </Section>
 
       {/* Autopilot */}
-      <div>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginTop: '24px',
-          marginBottom: '10px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid #E7E7E7',
-        }}>
-          Autopilot
-        </div>
-        <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E7E7E7',
-          borderRadius: '8px',
-          overflow: 'hidden',
-        }}>
-          {/* Table header */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 140px',
-            padding: '10px 16px',
-            background: '#F7F8F8',
-            borderBottom: '1px solid #E7E7E7',
-          }}>
-            <span style={{
-              fontSize: '12px',
-              fontWeight: '500',
-              color: '#565959',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-            }}>
-              Category
-            </span>
-            <span style={{
-              fontSize: '12px',
-              fontWeight: '500',
-              color: '#565959',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-            }}>
-              Mode
-            </span>
+      <Section title="Autopilot">
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="grid grid-cols-[1fr_130px] gap-3 bg-secondary px-4 py-2.5">
+            <span className="t-label t-muted">Category</span>
+            <span className="t-label t-muted">Mode</span>
           </div>
-
-          {/* Table rows */}
-          {autopilotCategories.map((category, i, arr) => (
-            <div key={category} style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 140px',
-              alignItems: 'center',
-              padding: '10px 16px',
-              borderBottom: i < arr.length - 1 ? '1px solid #F0F2F2' : 'none',
-            }}>
-              <span style={{
-                fontSize: '14px',
-                color: '#0F1111',
-              }}>
-                {category}
-              </span>
-              <select
-                value={profile.autopilot[category] ?? 'prefill'}
-                onChange={(e) =>
-                  setProfile({ ...profile, autopilot: { ...profile.autopilot, [category]: e.target.value as AutopilotLevel } })
-                }
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '13px',
-                  color: (profile.autopilot[category] ?? 'prefill') === 'off'
-                    ? '#CC0C39'
-                    : (profile.autopilot[category] ?? 'prefill') === 'suggest'
-                    ? '#B7791F'
-                    : '#067D62',
-                  fontWeight: '500',
-                  border: '1px solid #D5D9D9',
-                  borderRadius: '4px',
-                  background: '#FFFFFF',
-                  cursor: 'pointer',
-                  outline: 'none',
-                }}
+          {autopilotCategories.map((category, i, arr) => {
+            const level = profile.autopilot[category] ?? 'prefill';
+            return (
+              <div
+                key={category}
+                className={cn(
+                  'grid grid-cols-[1fr_130px] items-center gap-3 px-4 py-2.5',
+                  i < arr.length - 1 && 'border-b border-border',
+                )}
               >
-                {AUTOPILOT.map((a) => (
-                  <option key={a} value={a}>
-                    {a}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ))}
+                <span className="text-sm capitalize text-foreground">{category}</span>
+                <select
+                  value={level}
+                  onChange={(e) =>
+                    setProfile({
+                      ...profile,
+                      autopilot: { ...profile.autopilot, [category]: e.target.value as AutopilotLevel },
+                    })
+                  }
+                  className={cn(selectClass, 'font-medium capitalize')}
+                  style={{ ...selectStyle, color: autopilotColor(level) }}
+                >
+                  {AUTOPILOT.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            );
+          })}
         </div>
+      </Section>
+
+      {/* Save */}
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          onClick={save}
+          disabled={busy}
+          className="rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+        >
+          Save constitution
+        </button>
+        {status && <span className="t-small t-muted">{status}</span>}
       </div>
 
-      {/* Save Button */}
-      <button
-        onClick={save}
-        disabled={busy}
-        style={{
-          marginTop: '20px',
-          padding: '10px 24px',
-          background: '#FF9900',
-          color: '#0F1111',
-          border: '1px solid #FFA41C',
-          borderRadius: '8px',
-          fontSize: '14px',
-          fontWeight: '600',
-          cursor: busy ? 'not-allowed' : 'pointer',
-          transition: 'background 0.15s',
-          opacity: busy ? 0.6 : 1,
-        }}
-        onMouseEnter={e => !busy && (e.currentTarget.style.background = '#FA8900')}
-        onMouseLeave={e => !busy && (e.currentTarget.style.background = '#FF9900')}
-      >
-        Save constitution
-      </button>
-      {status && (
-        <span style={{
-          marginLeft: '12px',
-          fontSize: '13px',
-          color: '#565959',
-        }}>
-          {status}
-        </span>
-      )}
-
-      {/* Feedback Section */}
-      <div style={{
-        marginTop: '32px',
-        paddingTop: '24px',
-        borderTop: '1px solid #E7E7E7',
-      }}>
-        <div style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#565959',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          marginBottom: '10px',
-        }}>
-          Tell Sahaj about a past order
-        </div>
+      {/* Feedback */}
+      <Section title="Tell Sahaj about a past order">
         <textarea
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}
           placeholder="e.g. this bread was stale — never again"
           rows={3}
-          style={{
-            width: '100%',
-            padding: '10px 12px',
-            fontSize: '14px',
-            color: '#0F1111',
-            border: '1px solid #D5D9D9',
-            borderRadius: '6px',
-            background: '#FFFFFF',
-            resize: 'vertical',
-            outline: 'none',
-            fontFamily: 'inherit',
-            lineHeight: '1.5',
-            marginBottom: '10px',
-          }}
-          onFocus={e => e.currentTarget.style.borderColor = '#FF9900'}
-          onBlur={e => e.currentTarget.style.borderColor = '#D5D9D9'}
+          className="resize-y"
         />
-        <button
-          onClick={sendFeedback}
-          disabled={busy || !feedback.trim()}
-          style={{
-            padding: '8px 20px',
-            background: '#FFFFFF',
-            color: '#0F1111',
-            border: '1px solid #D5D9D9',
-            borderRadius: '6px',
-            fontSize: '13px',
-            fontWeight: '500',
-            cursor: (busy || !feedback.trim()) ? 'not-allowed' : 'pointer',
-            transition: 'all 0.15s',
-            opacity: (busy || !feedback.trim()) ? 0.5 : 1,
-          }}
-          onMouseEnter={e => {
-            if (!busy && feedback.trim()) {
-              e.currentTarget.style.background = '#F0F2F2'
-              e.currentTarget.style.borderColor = '#B5B9B9'
-            }
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = '#FFFFFF'
-            e.currentTarget.style.borderColor = '#D5D9D9'
-          }}
-        >
-          Send feedback
-        </button>
+        <div>
+          <button onClick={sendFeedback} disabled={busy || !feedback.trim()} className="btn-secondary">
+            Send feedback
+          </button>
+        </div>
         {feedbackStatus && (
-          <p style={{
-            marginTop: '10px',
-            fontSize: '13px',
-            color: '#067D62',
-          }}>
+          <p className="t-small" style={{ color: 'var(--brand)' }}>
             {feedbackStatus}
           </p>
         )}
-      </div>
+      </Section>
 
-      {/* Learned Rules */}
+      {/* Learned rules */}
       {rules.length > 0 && (
-        <div>
-          <div style={{
-            fontSize: '11px',
-            fontWeight: '600',
-            color: '#565959',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            marginTop: '24px',
-            marginBottom: '10px',
-            paddingBottom: '8px',
-            borderBottom: '1px solid #E7E7E7',
-          }}>
-            Learned rules
-          </div>
-          <div style={{
-            background: '#FFFFFF',
-            border: '1px solid #E7E7E7',
-            borderRadius: '8px',
-            padding: '16px',
-          }}>
+        <Section title="Learned rules">
+          <div className="rounded-lg border border-border bg-card p-4">
             {rules.map((r, i) => (
-              <div key={`${r.product_id}-${i}`} style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '10px',
-                marginBottom: i < rules.length - 1 ? '12px' : '0',
-                paddingBottom: i < rules.length - 1 ? '12px' : '0',
-                borderBottom: i < rules.length - 1 ? '1px solid #F0F2F2' : 'none',
-              }}>
-                <span style={{
-                  padding: '2px 8px',
-                  fontSize: '11px',
-                  fontWeight: '500',
-                  borderRadius: '3px',
-                  border: '1px solid',
-                  borderColor: r.rule === 'avoid' ? '#FECACA' : '#E7E7E7',
-                  background: r.rule === 'avoid' ? '#FEF2F2' : '#F7F8F8',
-                  color: r.rule === 'avoid' ? '#CC0C39' : '#565959',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                  flexShrink: 0,
-                }}>
+              <div
+                key={`${r.product_id}-${i}`}
+                className={cn(
+                  'flex items-start gap-2.5',
+                  i < rules.length - 1 && 'mb-3 border-b border-border pb-3',
+                )}
+              >
+                <span className={cn('badge shrink-0 uppercase', r.rule === 'avoid' ? 'badge-danger' : 'badge-neutral')}>
                   {r.rule}
                 </span>
-                <span style={{
-                  fontSize: '13px',
-                  color: '#0F1111',
-                  lineHeight: '1.6',
-                }}>
-                  {r.reason}{' '}
-                  <span style={{ color: '#9B9B96', fontSize: '12px' }}>({r.product_id})</span>
+                <span className="text-[13px] leading-relaxed text-foreground">
+                  {r.reason} <span className="t-small t-subtle">({r.product_id})</span>
                 </span>
               </div>
             ))}
           </div>
-        </div>
+        </Section>
       )}
     </div>
   );

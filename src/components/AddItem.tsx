@@ -7,6 +7,7 @@ import { Plus, X } from 'lucide-react';
 import { api, type ProductLite } from '@/lib/client';
 import { rupees } from '@/lib/format';
 import type { DraftBasket } from '@/core/types';
+import { ProductImage } from './ProductImage';
 
 interface AddItemProps {
   catalog: Map<string, ProductLite>;
@@ -44,56 +45,28 @@ export function AddItem({ catalog, recent, onAdded, disabled }: AddItemProps) {
 
   return (
     <div>
-      <div style={{
-        fontSize: '11px',
-        fontWeight: '600',
-        color: '#565959',
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
-        marginBottom: '10px',
-      }}>
-        Add an item
-      </div>
-      
+      <div className="swiss-section-label">Add an item</div>
+
       {recent.length > 0 && (
-        <div style={{ marginBottom: '12px' }}>
-          <div style={{ fontSize: '12px', color: '#565959', marginBottom: '8px' }}>
-            From your recent orders
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        <div className="mb-3">
+          <div className="mb-2 t-small t-muted">From your recent orders</div>
+          <div className="flex flex-wrap gap-2">
             {recent.map((p) => (
               <button
                 key={p.product_id}
                 onClick={() => add(p.product_id)}
                 disabled={busy || disabled}
                 title={p.name}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  padding: '4px 10px',
-                  border: '1px solid #D5D9D9',
-                  borderRadius: '16px',
-                  background: '#FFFFFF',
-                  fontSize: '12px',
-                  color: '#007185',
-                  cursor: (busy || disabled) ? 'not-allowed' : 'pointer',
-                  opacity: (busy || disabled) ? 0.5 : 1,
-                  transition: 'all 0.15s',
-                }}
-                onMouseEnter={e => !(busy || disabled) && (e.currentTarget.style.background = '#F0F2F2')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground transition-colors hover:bg-muted disabled:opacity-50"
               >
-                <Plus style={{ width: '12px', height: '12px' }} />
-                <span style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {p.name}
-                </span>
+                <Plus className="h-3 w-3 shrink-0" aria-hidden />
+                <span className="max-w-[140px] truncate">{p.name}</span>
               </button>
             ))}
           </div>
         </div>
       )}
-      
+
       <input
         type="text"
         value={query}
@@ -103,91 +76,43 @@ export function AddItem({ catalog, recent, onAdded, disabled }: AddItemProps) {
         }}
         placeholder="Search by name…"
         disabled={disabled}
-        style={{
-          width: '100%',
-          padding: '8px 12px',
-          fontSize: '14px',
-          color: '#0F1111',
-          border: '1px solid #D5D9D9',
-          borderRadius: '4px',
-          background: '#FFFFFF',
-          outline: 'none',
-          marginBottom: '8px',
-        }}
-        onFocus={e => e.currentTarget.style.borderColor = '#FF9900'}
-        onBlur={e => e.currentTarget.style.borderColor = '#D5D9D9'}
+        className="mb-2"
       />
-      
+
       {block && (
-        <div role="alert" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          padding: '8px 12px',
-          background: '#FEF2F2',
-          border: '1px solid #FECACA',
-          borderRadius: '6px',
-          fontSize: '13px',
-          fontWeight: '500',
-          color: '#CC0C39',
-          marginBottom: '8px',
-        }}>
-          <X style={{ width: '14px', height: '14px', flexShrink: 0 }} />
+        <div
+          role="alert"
+          className="mb-2 flex items-center gap-1.5 rounded-md border border-destructive/30 bg-destructive-soft px-3 py-2 text-[13px] font-medium text-destructive"
+        >
+          <X className="h-3.5 w-3.5 shrink-0" aria-hidden />
           {block}
         </div>
       )}
-      
+
       {results.length > 0 && (
-        <div style={{
-          border: '1px solid #E7E7E7',
-          borderRadius: '8px',
-          overflow: 'hidden',
-          background: '#FFFFFF',
-        }}>
+        <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
           {results.map((p, i) => (
             <button
               key={p.product_id}
               onClick={() => add(p.product_id)}
               disabled={busy || disabled}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '8px',
-                padding: '12px 16px',
-                borderBottom: i < results.length - 1 ? '1px solid #F0F2F2' : 'none',
-                background: 'none',
-                border: 'none',
-                borderBottom: i < results.length - 1 ? '1px solid #F0F2F2' : 'none',
-                textAlign: 'left',
-                fontSize: '14px',
-                cursor: (busy || disabled) ? 'not-allowed' : 'pointer',
-                opacity: (busy || disabled) ? 0.5 : 1,
-                transition: 'background 0.15s',
-              }}
-              onMouseEnter={e => !(busy || disabled) && (e.currentTarget.style.background = '#F7F8F8')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'none')}
+              className={`flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted disabled:opacity-50 ${
+                i < results.length - 1 ? 'border-b border-border' : ''
+              }`}
             >
-              <span style={{
-                minWidth: 0,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                color: '#0F1111',
-              }}>
-                {p.name}
+              <span className="flex min-w-0 items-center gap-3">
+                <ProductImage
+                  productId={p.product_id}
+                  category={p.category}
+                  name={p.name}
+                  size={44}
+                  className="shrink-0 rounded-md"
+                />
+                <span className="min-w-0 truncate text-foreground">{p.name}</span>
               </span>
-              <span style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                flexShrink: 0,
-                fontSize: '13px',
-                color: '#565959',
-              }}>
-                <span style={{ fontFamily: 'monospace' }}>{rupees(p.price_inr)}</span>
-                <Plus style={{ width: '14px', height: '14px' }} />
+              <span className="flex shrink-0 items-center gap-2 t-small t-muted">
+                <span className="font-mono tabular-nums">{rupees(p.price_inr)}</span>
+                <Plus className="h-3.5 w-3.5" aria-hidden />
               </span>
             </button>
           ))}

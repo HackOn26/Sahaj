@@ -1,12 +1,12 @@
 // POST /api/group/request - Add request from family member to group basket
 import { z } from 'zod';
-import { DEFAULT_HOUSEHOLD_ID } from '@/core/constants';
 import { isParseFailed } from '@/core/types';
 import { seedNow } from '@/core/time';
 import { getRepositories } from '@/infra/repositories';
 import { getLlmClient } from '@/infra/llm';
 import { handleIntent } from '@/infra/intent-service';
 import { jsonOk, parseJsonBody, toErrorResponse } from '@/infra/http';
+import { getSessionHouseholdId } from '@/lib/household-session';
 
 const Body = z.object({
   user_id: z.string(),
@@ -16,7 +16,8 @@ const Body = z.object({
 
 export async function POST(req: Request): Promise<Response> {
   try {
-    const { user_id, text, household_id = DEFAULT_HOUSEHOLD_ID } = await parseJsonBody(req, Body);
+    const { user_id, text, household_id: bodyHouseholdId } = await parseJsonBody(req, Body);
+    const household_id = bodyHouseholdId ?? await getSessionHouseholdId();
     const repos = await getRepositories();
     const llm = getLlmClient();
     

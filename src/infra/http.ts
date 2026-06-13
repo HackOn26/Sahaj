@@ -2,7 +2,7 @@
 // typed-error → HTTP mapping. Route handlers stay thin (CLAUDE.md): validate
 // input with zod, call a service, map errors here.
 import { NextResponse } from 'next/server';
-import { ZodError, type ZodSchema } from 'zod';
+import { ZodError, type ZodType } from 'zod';
 
 export function jsonOk<T>(data: T, status = 200): NextResponse {
   return NextResponse.json(data, { status });
@@ -13,7 +13,10 @@ export function jsonError(status: number, message: string, extra?: unknown): Nex
 }
 
 /** Parse + validate a JSON request body against a schema, or throw HttpError(422). */
-export async function parseJsonBody<T>(req: Request, schema: ZodSchema<T>): Promise<T> {
+export async function parseJsonBody<Output, Def extends import('zod').ZodTypeDef, Input>(
+  req: Request,
+  schema: ZodType<Output, Def, Input>,
+): Promise<Output> {
   let raw: unknown;
   try {
     raw = await req.json();

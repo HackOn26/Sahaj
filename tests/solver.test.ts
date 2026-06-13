@@ -3,7 +3,7 @@ import { solve, type SolveInput, passesFilter, filterCandidates } from '@/core/s
 import { buildSlots } from '@/core/missions/graph';
 import type { FeedbackRule, MissionSpec, PantryState, Product } from '@/core/types';
 import { seedNow } from '@/core/time';
-import { servingSizeFor, cohortRateFor } from '@/infra/config';
+import { servingSizeFor, cohortRateFor, occasionMultiplierFor } from '@/infra/config';
 import { computeHouseholdPantry } from '@/core/state-engine';
 import { buildSeed } from '../data/build-seed';
 import { DEMO_HOUSEHOLD } from '../data/household';
@@ -27,6 +27,7 @@ function baseInput(mission: MissionSpec, overrides: Partial<SolveInput> = {}): S
     products: seed.products,
     purchases: seed.order_history,
     servingSizeFor,
+    occasionMultiplier: occasionMultiplierFor(mission.occasion),
     now: NOW,
     ...overrides,
   };
@@ -232,6 +233,8 @@ describe('budget repair with cheaper_ok swaps', () => {
 describe('fever_care returns only common-care slots', () => {
   const COMMON_CARE_CATEGORIES = new Set([
     'ors', 'juice', 'water', 'thermometer', 'tissues', 'soup', 'noodles', 'sanitizer',
+    // hygiene items legitimately fill the sanitizer slot from a real catalog
+    'soap', 'handwash',
   ]);
   it('every line is a common-care item, with a thermometer present', () => {
     const draft = solve(

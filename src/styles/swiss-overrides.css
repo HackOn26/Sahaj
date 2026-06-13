@@ -15,7 +15,7 @@
 .btn-primary:hover { background: var(--accent-amazon-hover); }
 .btn-primary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.3);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.18);
 }
 
 .btn-secondary {
@@ -65,19 +65,20 @@ textarea {
   outline: none;
 }
 input:focus, textarea:focus {
-  border-color: var(--border-strong);
-  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.15);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
 }
 input::placeholder, textarea::placeholder {
   color: var(--text-tertiary);
 }
 
-/* Card overrides — Swiss cards have borders, never shadows */
+/* Cards — hairline border + a whisper of elevation for depth */
 .swiss-card {
   background: var(--bg-primary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
 }
 .swiss-card-flat {
   background: var(--bg-primary);

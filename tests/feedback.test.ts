@@ -20,7 +20,10 @@ describe('feedback resolution (§7 M7 AC)', () => {
       reason: 'You reported this bread was stale.',
       severity: 'high',
     };
-    const rules = resolveFeedback(extraction, seed.products, seed.order_history, HID, NOW);
+    // resolveFeedback resolves against one household's purchases (as applyFeedback
+    // does via listByHousehold); scope the seed's multi-household history to HID.
+    const history = seed.order_history.filter((e) => e.household_id === HID);
+    const rules = resolveFeedback(extraction, seed.products, history, HID, NOW);
     expect(rules.length).toBeGreaterThan(0);
     expect(rules.map((r) => r.product_id)).toContain(BREAD);
     for (const r of rules) {

@@ -8,33 +8,40 @@ const LINKS = [
   { href: '/', label: 'Basket' },
   { href: '/intent', label: 'Intent' },
   { href: '/browse', label: 'Browse' },
-  { href: '/settings', label: 'Settings' },
+  { href: '/pantry', label: 'Pantry' },
   { href: '/ghar', label: 'Ghar' },
   { href: '/ops', label: 'Ops' },
+  { href: '/settings', label: 'Settings' },
 ] as const;
 
-export function Nav() {
+interface NavProps {
+  /** Center the links within the available row (desktop top bar). */
+  centered?: boolean;
+}
+
+export function Nav({ centered = false }: NavProps) {
   const pathname = usePathname();
   return (
-    <nav style={{ display: 'flex', gap: '4px' }}>
+    <nav
+      className={cn(
+        'flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        centered ? 'justify-center' : 'justify-start',
+      )}
+      aria-label="Primary"
+    >
       {LINKS.map((link) => {
-        const active = pathname === link.href;
+        const active = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
         return (
           <Link
             key={link.href}
             href={link.href}
-            style={{
-              background: active ? 'rgba(255,255,255,0.12)' : 'transparent',
-              color: active ? '#FFFFFF' : 'rgba(255,255,255,0.65)',
-              border: active ? '1px solid rgba(255,255,255,0.2)' : '1px solid transparent',
-              borderRadius: '4px',
-              padding: '5px 12px',
-              fontSize: '13px',
-              fontWeight: active ? '500' : '400',
-              cursor: 'pointer',
-              transition: 'all 0.15s',
-              textDecoration: 'none',
-            }}
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+              'shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
+              active
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+            )}
           >
             {link.label}
           </Link>

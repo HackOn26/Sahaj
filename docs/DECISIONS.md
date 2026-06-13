@@ -269,3 +269,32 @@ Ambiguity resolutions and notable technical choices, per CLAUDE.md workflow.
   The smoke asserts the avoid rule is created/cited/persisted/honored; the
   strict before(present)→after(absent) digest contrast is in feedback.test.ts
   with fresh repos.
+
+## Merge with jeeth's branch (2026-06-14)
+
+- **Fast-forwarded local main to origin/main (jeeth's 18-commit "Amazon Now"
+  redesign) via stash → ff-only → selective reapply.** Local was 0 commits
+  ahead, so no merge commit. Uncommitted feature work was stashed (`stash@{0}`)
+  and reapplied selectively onto jeeth's base; jeeth's theme + features win on
+  UI, my engine logic is layered in. Nothing committed/pushed (user's call).
+- **Kept jeeth's "Amazon Now" theme** (`src/app/globals.css` CSS vars +
+  `src/styles/swiss-overrides.css`). My new UI surfaces (persona switcher, trip
+  card, "don't forget" strip) are NOT yet restyled into it — pending.
+- **Catalog = anchors + BigBasket.** `buildCatalogEnhanced` leads with the ~40
+  hand-authored ANCHORS (seeded histories/goldens/personas depend on these ids)
+  then appends `catalog-final.json` (2080 real BigBasket products), id-deduped
+  → 2122 products. Answers "the catalog lacks general items".
+- **Rewrote `mapCategory`** to use BigBasket `subcategory` + product `name`
+  keywords (was top-category-only → most products became 'chips'); unmapped →
+  'namkeen' (benign, won't fill staple/care slots).
+- **Recipe matcher is now category-aware** (`ingredientMatcher`): an ingredient
+  with a known category only matches that category (so "tomato" can't grab a
+  "Tomato Flavour Noodle"). Foundation for #6 recipe→cart.
+- **Reconciled jeeth's pre-existing strict breakage** (his branch did not pass
+  `npm run check`): ~23 type errors (undefined-guards, wrong restock import,
+  `.md` ambient shim, `parseJsonBody`→`z.output`, stale string-`members` test
+  fixtures) + 7 lint errors. Now green (121 tests, smoke 66/66). `members` is
+  jeeth's `HouseholdMember[]`; personas converted from string arrays.
+- **Decision: my Bayesian forecast + trip prediction is the prediction engine**
+  (richer than jeeth's linear `restock-predictor`), to be surfaced through
+  jeeth's restock UI slot. UI wiring pending.

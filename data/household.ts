@@ -3,6 +3,7 @@ import type { HouseholdProfile } from '../src/core/types';
 
 export const DEMO_HOUSEHOLD: HouseholdProfile = {
   household_id: 'home_001',
+  name: 'The Sharmas',
   members: [
     {
       user_id: 'user_1',
@@ -60,4 +61,5 @@ export const DEMO_HOUSEHOLD: HouseholdProfile = {
     chips: 'off',
     namkeen: 'off',
   },
+  society_mode: false,
 };

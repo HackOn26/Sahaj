@@ -1,6 +1,6 @@
 // Smart Restock Predictor - predicts when household items will run out
 // based on purchase history and consumption patterns.
-import type { Product, PurchaseEvent, PantryState } from '../types';
+import type { Product, PurchaseEvent, PantryState } from './types';
 
 export interface RestockSuggestion {
   product_id: string;
@@ -31,11 +31,13 @@ function analyzeConsumption(
   // Group purchases by product
   const byProduct = new Map<string, Date[]>();
   for (const event of purchases) {
-    for (const item of event.items) {
-      if (!byProduct.has(item.product_id)) {
-        byProduct.set(item.product_id, []);
-      }
-      byProduct.get(item.product_id)!.push(new Date(event.purchased_at));
+    const pid = event.product_id;
+    if (!byProduct.has(pid)) {
+      byProduct.set(pid, []);
+    }
+    const dates = byProduct.get(pid);
+    if (dates) {
+      dates.push(new Date(event.purchased_at));
     }
   }
   
@@ -48,16 +50,21 @@ function analyzeConsumption(
     // Calculate average interval between purchases
     let totalInterval = 0;
     for (let i = 1; i < dates.length; i++) {
-      const interval = (dates[i].getTime() - dates[i - 1].getTime()) / (1000 * 60 * 60 * 24);
+      const cur = dates[i];
+      const prev = dates[i - 1];
+      if (!cur || !prev) continue;
+      const interval = (cur.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24);
       totalInterval += interval;
     }
     const avgInterval = totalInterval / (dates.length - 1);
-    
+
+    const lastDate = dates[dates.length - 1];
+    if (!lastDate) continue;
     patterns.set(productId, {
       product_id: productId,
       purchase_count: dates.length,
       avg_interval_days: avgInterval,
-      last_purchase_date: dates[dates.length - 1],
+      last_purchase_date: lastDate,
     });
   }
   
@@ -86,8 +93,8 @@ export function generateRestockSuggestions(
     const daysSinceLastPurchase = (now.getTime() - pattern.last_purchase_date.getTime()) / (1000 * 60 * 60 * 24);
     
     // Check pantry status
-    const inPantry = pantryBySku.has(product.product_id);
-    const pantryQty = inPantry ? pantryBySku.get(product.product_id)!.qty : 0;
+    const pantryEntry = pantryBySku.get(product.product_id);
+    const pantryQty = pantryEntry ? pantryEntry.est_stock_units : 0;
     
     // Predict when it will run out
     const expectedRestockDay = pattern.avg_interval_days;

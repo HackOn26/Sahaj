@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { Check, Info, X } from 'lucide-react';
 
 export interface Toast {
   id: string;
@@ -35,9 +35,9 @@ function ToastItem({ toast, onDismiss }: ToastProps) {
       className={`${bgColor} text-white px-4 py-3 rounded-lg shadow-lg flex items-center justify-between gap-3 min-w-[300px] animate-slide-up`}
     >
       <div className="flex items-center gap-2">
-        {toast.type === 'success' && <span className="text-lg">✓</span>}
-        {toast.type === 'error' && <span className="text-lg">✕</span>}
-        {toast.type === 'info' && <span className="text-lg">ℹ</span>}
+        {toast.type === 'success' && <Check size={16} aria-hidden />}
+        {toast.type === 'error' && <X size={16} aria-hidden />}
+        {toast.type === 'info' && <Info size={16} aria-hidden />}
         <span className="text-sm font-medium">{toast.message}</span>
       </div>
       <button

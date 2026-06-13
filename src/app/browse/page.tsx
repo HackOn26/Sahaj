@@ -1,8 +1,11 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
+import { Check, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
 import type { ProductLite } from '@/lib/client';
+import { ProductImage } from '@/components/ProductImage';
 import { useToast, ToastContainer } from '@/components/ui/toast';
 import { ProductGridSkeleton, CategoryPillsSkeleton, SearchBarSkeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -57,28 +60,28 @@ export default function BrowsePage() {
   // Generate search suggestions (autocomplete)
   const suggestions = useMemo(() => {
     if (search.length < 2) return [];
-    
+
     const needle = search.toLowerCase();
     const matches = new Set<string>();
-    
-    // Collect unique product names and brands that match
-    products.forEach(p => {
+
+    // Collect unique product names that match
+    products.forEach((p) => {
       if (matches.size >= 5) return;
       if (p.name.toLowerCase().includes(needle)) {
         matches.add(p.name);
       }
     });
-    
+
     // Add matching brands if we have room
     if (matches.size < 5) {
-      products.forEach(p => {
+      products.forEach((p) => {
         if (matches.size >= 5) return;
         if (p.brand.toLowerCase().includes(needle)) {
           matches.add(p.brand);
         }
       });
     }
-    
+
     return Array.from(matches).slice(0, 5);
   }, [products, search]);
 
@@ -100,14 +103,14 @@ export default function BrowsePage() {
       const result = await api.addItem(productId);
       if (result.ok && result.draft) {
         setBasketCount(result.draft.lines.length);
-        success('Added to basket!');
+        success('Added to basket');
         // Show success briefly
         setTimeout(() => setAdding(null), 1000);
       } else {
         error(result.error || 'Failed to add item');
         setAdding(null);
       }
-    } catch (err) {
+    } catch {
       error('Failed to add item');
       setAdding(null);
     }
@@ -117,10 +120,10 @@ export default function BrowsePage() {
     return (
       <>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+        <div className="flex flex-col gap-4">
           <SearchBarSkeleton />
           <CategoryPillsSkeleton />
-          <div style={{ height: 'var(--space-4)' }} /> {/* Spacer for header */}
+          <div className="h-4" />
           <ProductGridSkeleton count={8} />
         </div>
       </>
@@ -132,399 +135,199 @@ export default function BrowsePage() {
   return (
     <>
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-      {/* Header with Basket Link */}
-      {basketCount > 0 && (
-        <div style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-          background: 'var(--text-primary)',
-          color: 'var(--text-inverse)',
-          padding: 'var(--space-2) var(--space-4)',
-          borderRadius: 'var(--radius-lg)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
-          <span className="t-body" style={{ fontWeight: '500' }}>
-            {basketCount} {basketCount === 1 ? 'item' : 'items'} in basket
-          </span>
-          <a
-            href="/"
-            className="btn-primary"
-            style={{
-              background: 'var(--text-inverse)',
-              color: 'var(--text-primary)',
-              padding: '4px 12px',
-              fontSize: '12px',
-              textDecoration: 'none',
-            }}
-          >
-            View Basket →
-          </a>
-        </div>
-      )}
-
-      {/* Search Bar */}
-      <div style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 10,
-        background: 'var(--bg-secondary)',
-        paddingTop: 'var(--space-2)',
-        paddingBottom: 'var(--space-3)',
-        borderBottom: `1px solid var(--border-default)`,
-      }}>
-        <div style={{ position: 'relative' }}>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={`🔍 Search ${products.length.toLocaleString()}+ products...`}
-            style={{
-              width: '100%',
-              borderRadius: 'var(--radius-lg)',
-              border: `1px solid var(--border-default)`,
-              background: 'var(--bg-primary)',
-              padding: '10px 40px 10px 16px',
-              fontSize: '14px',
-              outline: 'none',
-              transition: 'border-color 0.15s',
-            }}
-            onFocus={(e) => e.currentTarget.style.borderColor = 'var(--border-strong)'}
-            onBlur={(e) => e.currentTarget.style.borderColor = 'var(--border-default)'}
-          />
-          {search && (
-            <button
-              onClick={() => setSearch('')}
-              style={{
-                position: 'absolute',
-                right: '12px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--text-secondary)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '16px',
-                padding: '4px',
-              }}
+      <div className="flex flex-col gap-4">
+        {/* Page header + basket link */}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="t-h1">Browse</h1>
+            <p className="mt-1 t-body t-muted">
+              {products.length.toLocaleString()} products — search or pick a category to add to your basket.
+            </p>
+          </div>
+          {basketCount > 0 && (
+            <Link
+              href="/"
+              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-95"
             >
-              ✕
-            </button>
-          )}
-          
-          {/* Autocomplete Dropdown */}
-          {suggestions.length > 0 && (
-            <div style={{
-              position: 'absolute',
-              top: '100%',
-              left: 0,
-              right: 0,
-              marginTop: '4px',
-              background: 'var(--bg-primary)',
-              border: `1px solid var(--border-default)`,
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-              overflow: 'hidden',
-              zIndex: 20,
-            }}>
-              {suggestions.map((suggestion, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setSearch(suggestion);
-                    setDebouncedSearch(suggestion);
-                  }}
-                  className="t-body"
-                  style={{
-                    width: '100%',
-                    padding: 'var(--space-2) var(--space-4)',
-                    textAlign: 'left',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 'var(--space-2)',
-                    transition: 'background 0.15s',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-secondary)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
-                >
-                  <span style={{ color: 'var(--text-secondary)' }}>🔍</span>
-                  <span>{suggestion}</span>
-                </button>
-              ))}
-            </div>
+              <ShoppingCart size={14} aria-hidden />
+              {basketCount} in basket · View
+            </Link>
           )}
         </div>
-        {debouncedSearch && (
-          <div className="t-small t-subtle" style={{ marginTop: '6px' }}>
-            {filtered.length} results
+
+        {/* Sticky sub-header: search + category chips */}
+        <div className="sticky top-14 z-20 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
+          <div className="relative">
+            <Search
+              size={16}
+              aria-hidden
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${products.length.toLocaleString()}+ products...`}
+              className="w-full rounded-lg border border-border bg-card py-2.5 pl-9 pr-10 text-sm outline-none transition-colors focus:border-foreground/40"
+            />
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <X size={16} aria-hidden />
+              </button>
+            )}
+
+            {/* Autocomplete Dropdown */}
+            {suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-border bg-card shadow-md">
+                {suggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    onClick={() => {
+                      setSearch(suggestion);
+                      setDebouncedSearch(suggestion);
+                    }}
+                    className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-muted"
+                  >
+                    <Search size={14} aria-hidden className="shrink-0 text-muted-foreground" />
+                    <span className="truncate">{suggestion}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Category chips */}
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-0.5">
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                    active
+                      ? 'bg-primary text-primary-foreground'
+                      : 'border border-border bg-card text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {cat === 'all' ? 'All' : cat.replace(/_/g, ' ')}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Section Header */}
+        {!debouncedSearch && selectedCategory === 'all' && (
+          <div className="flex items-baseline justify-between">
+            <div className="text-sm font-medium">Popular products</div>
+            <div className="text-xs text-muted-foreground">
+              {products.length.toLocaleString()} products available
+            </div>
           </div>
         )}
-      </div>
 
-      {/* Category Pills */}
-      <div style={{
-        display: 'flex',
-        gap: 'var(--space-2)',
-        overflowX: 'auto',
-        paddingBottom: 'var(--space-2)',
-      }}>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            style={{
-              flexShrink: 0,
-              borderRadius: '16px',
-              padding: '6px 12px',
-              fontSize: '12px',
-              fontWeight: '500',
-              transition: 'background 0.15s, color 0.15s',
-              background: selectedCategory === cat ? 'var(--text-primary)' : 'var(--bg-tertiary)',
-              color: selectedCategory === cat ? 'var(--text-inverse)' : 'var(--text-secondary)',
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            {cat === 'all' ? '🏠 All' : cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Section Header */}
-      {!debouncedSearch && selectedCategory === 'all' && (
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-          <div className="t-body" style={{ fontWeight: '500' }}>
-            Popular Products
+        {debouncedSearch && (
+          <div className="text-sm font-medium">
+            {filtered.length.toLocaleString()} results for &ldquo;{debouncedSearch}&rdquo;
           </div>
-          <div className="t-small t-subtle">
-            {products.length.toLocaleString()} products available
+        )}
+
+        {selectedCategory !== 'all' && !debouncedSearch && (
+          <div className="text-sm font-medium capitalize">
+            {filtered.length.toLocaleString()} products in {selectedCategory.replace(/_/g, ' ')}
           </div>
+        )}
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-2 gap-3 pb-24 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          {displayProducts.map((product) => {
+            const added = adding === product.product_id;
+            return (
+              <div
+                key={product.product_id}
+                className="flex flex-col gap-2 rounded-lg border border-border bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <ProductImage
+                  productId={product.product_id}
+                  category={product.category}
+                  name={product.name}
+                  size={160}
+                  className="aspect-square w-full rounded-md"
+                />
+
+                <div className="flex flex-1 flex-col gap-1">
+                  <div className="line-clamp-2 min-h-[2.25rem] text-sm font-medium leading-tight text-foreground">
+                    {product.name}
+                  </div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    {product.brand} · {product.unit_size}
+                  </div>
+                  <div className="mt-auto pt-1.5">
+                    <span className="text-base font-semibold tabular-nums text-foreground">
+                      ₹{product.price_inr}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => addToBasket(product.product_id)}
+                    disabled={added}
+                    className={`mt-2 inline-flex w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+                      added
+                        ? 'bg-success-soft text-success'
+                        : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    }`}
+                  >
+                    {added ? (
+                      <>
+                        <Check size={14} aria-hidden />
+                        Added
+                      </>
+                    ) : (
+                      'Add'
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      )}
 
-      {debouncedSearch && (
-        <div className="t-body" style={{ fontWeight: '500' }}>
-          {filtered.length.toLocaleString()} results for "{debouncedSearch}"
-        </div>
-      )}
-
-      {selectedCategory !== 'all' && !debouncedSearch && (
-        <div className="t-body" style={{ fontWeight: '500' }}>
-          {filtered.length.toLocaleString()} products in {selectedCategory}
-        </div>
-      )}
-
-      {/* Product Grid */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-        gap: '16px',
-        paddingBottom: '80px',
-      }}>
-        {displayProducts.map((product) => (
-          <div
-            key={product.product_id}
-            style={{
-              background: '#FFFFFF',
-              border: '1px solid #E7E7E7',
-              borderRadius: '8px',
-              padding: '12px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              transition: 'box-shadow 0.15s',
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)'}
-            onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
-          >
-            {/* Placeholder for image */}
-            <div style={{
-              aspectRatio: '1',
-              borderRadius: '6px',
-              background: '#F7F8F8',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '48px',
-            }}>
-              {getCategoryEmoji(product.category)}
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{
-                fontSize: '14px',
-                fontWeight: '400',
-                lineHeight: '1.3',
-                color: '#0F1111',
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-                minHeight: '36px',
-              }}>
-                {product.name}
-              </div>
-              <div style={{
-                fontSize: '12px',
-                color: '#565959',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}>
-                {product.brand} • {product.unit_size}
-              </div>
-              <div style={{
-                background: '#FFF8F0',
-                color: '#B7791F',
-                border: '1px solid #FAC775',
-                borderRadius: '3px',
-                padding: '2px 6px',
-                fontSize: '11px',
-                fontWeight: '500',
-                display: 'inline-flex',
-                alignSelf: 'flex-start',
-              }}>
-                ⚡ 10 min
-              </div>
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginTop: '4px',
-              }}>
-                <span style={{
-                  fontSize: '16px',
-                  fontWeight: '500',
-                  color: '#0F1111',
-                  fontFamily: 'monospace',
-                }}>
-                  ₹{product.price_inr}
-                </span>
-                <button
-                  onClick={() => addToBasket(product.product_id)}
-                  disabled={adding === product.product_id}
-                  style={{
-                    padding: '6px 14px',
-                    fontSize: '13px',
-                    fontWeight: '600',
-                    background: adding === product.product_id ? '#067D62' : '#FF9900',
-                    color: adding === product.product_id ? '#FFFFFF' : '#0F1111',
-                    border: `1px solid ${adding === product.product_id ? '#067D62' : '#FFA41C'}`,
-                    borderRadius: '6px',
-                    cursor: adding === product.product_id ? 'default' : 'pointer',
-                    transition: 'background 0.15s',
-                  }}
-                  onMouseEnter={(e) => !adding && (e.currentTarget.style.background = '#FA8900')}
-                  onMouseLeave={(e) => !adding && (e.currentTarget.style.background = '#FF9900')}
-                >
-                  {adding === product.product_id ? '✓ Added' : 'Add'}
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
+        {displayProducts.length === 0 && (
+          <EmptyState
+            icon={<Search size={20} aria-hidden />}
+            title="No products found"
+            subtitle={`No results for "${debouncedSearch}". Try a different search term.`}
+            actions={[
+              <button
+                key="clear"
+                onClick={() => {
+                  setSearch('');
+                  setDebouncedSearch('');
+                  setSelectedCategory('all');
+                }}
+                className="btn-secondary"
+              >
+                Clear search
+              </button>,
+              <button
+                key="browse"
+                onClick={() => {
+                  setSearch('');
+                  setDebouncedSearch('');
+                  setSelectedCategory('all');
+                }}
+                className="btn-primary"
+              >
+                Browse all
+              </button>,
+            ]}
+          />
+        )}
       </div>
-
-      {displayProducts.length === 0 && (
-        <EmptyState
-          icon="🔍"
-          title="No products found"
-          subtitle={`No results for "${debouncedSearch}". Try a different search term.`}
-          actions={[
-            <button
-              key="clear"
-              onClick={() => {
-                setSearch('');
-                setDebouncedSearch('');
-                setSelectedCategory('all');
-              }}
-              className="btn-secondary"
-            >
-              Clear Search
-            </button>,
-            <a
-              key="browse"
-              href="/browse"
-              onClick={(e) => {
-                e.preventDefault();
-                setSearch('');
-                setDebouncedSearch('');
-                setSelectedCategory('all');
-              }}
-              className="btn-primary"
-              style={{ textDecoration: 'none' }}
-            >
-              Browse All
-            </a>
-          ]}
-        />
-      )}
-    </div>
     </>
   );
 }
-
-function getCategoryEmoji(category: string): string {
-  const map: Record<string, string> = {
-    // Dairy & Eggs
-    milk: '🥛',
-    curd: '🥛',
-    butter: '🧈',
-    cheese: '🧀',
-    eggs: '🥚',
-    paneer: '🧀',
-    
-    // Beverages
-    juice: '🧃',
-    soft_drink: '🥤',
-    water: '💧',
-    coffee: '☕',
-    tea: '🍵',
-    
-    // Snacks
-    chips: '🍟',
-    biscuits: '🍪',
-    chocolate: '🍫',
-    namkeen: '🥨',
-    
-    // Staples
-    rice: '🍚',
-    atta: '🌾',
-    dal: '🫘',
-    oil: '🛢️',
-    salt: '🧂',
-    sugar: '🍬',
-    
-    // Fresh
-    fruit: '🍎',
-    vegetable: '🥬',
-    
-    // Bakery
-    bread: '🍞',
-    
-    // Frozen
-    ice_cream: '🍦',
-    
-    // Spices & Condiments
-    spices: '🌶️',
-    masala: '🌶️',
-    
-    // Personal Care & Household
-    soap: '🧼',
-    shampoo: '🧴',
-    detergent: '🧺',
-    
-    // Others
-    noodles: '🍜',
-    sauce: '🥫',
-    pickle: '🥒',
-  };
-  return map[category.toLowerCase()] || '🛒';
-}
-

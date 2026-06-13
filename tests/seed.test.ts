@@ -51,12 +51,27 @@ describe('seed data (§7)', () => {
   });
 
   it('seeds the demo household home_001 with peanut allergy and brand locks', () => {
-    expect(seed.households.length).toBe(1);
-    const h = seed.households[0];
-    expect(h?.household_id).toBe('home_001');
+    // home_001 is always first; persona households follow it.
+    expect(seed.households[0]?.household_id).toBe('home_001');
+    const h = seed.households.find((x) => x.household_id === 'home_001');
     expect(h?.allergies).toContain('peanut');
     expect(h?.diet).toContain('vegetarian');
     expect(h?.brand_locks.milk).toBe('Amul Taaza');
+  });
+
+  it('seeds the persona households with histories', () => {
+    const ids = seed.households.map((x) => x.household_id);
+    for (const id of ['home_priya', 'home_verma', 'home_arjun', 'home_elders']) {
+      expect(ids).toContain(id);
+      expect(seed.order_history.some((e) => e.household_id === id)).toBe(true);
+    }
+  });
+
+  it('only references catalog product ids in every household history', () => {
+    const catalogIds = new Set(seed.products.map((p) => p.product_id));
+    for (const e of seed.order_history) {
+      expect(catalogIds.has(e.product_id)).toBe(true);
+    }
   });
 
   it('has an 8-week (~56 day) order history spanning multiple distinct days', () => {

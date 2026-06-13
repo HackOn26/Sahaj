@@ -26,7 +26,7 @@ const product: Product = {
 
 const household: HouseholdProfile = {
   household_id: 'home_001',
-  members: ['user_1'],
+  members: [{ user_id: 'user_1', name: 'User' }],
   diet: ['vegetarian'],
   allergies: ['peanut'],
   brand_locks: { milk: 'Amul Taaza' },
@@ -34,6 +34,7 @@ const household: HouseholdProfile = {
   monthly_budget_hint: 6000,
   category_criticality: { milk: 'high' },
   autopilot: { milk: 'prefill' },
+  society_mode: false,
 };
 
 describe('in-memory repositories', () => {

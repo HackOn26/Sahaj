@@ -9,7 +9,7 @@ const HOUSEHOLD_ID = 'home_001';
 const WINDOW_DAYS = 56; // 8 weeks
 const DAY_MS = 86_400_000;
 
-interface CadenceSpec {
+export interface CadenceSpec {
   product_id: string;
   category: Category;
   cadence_days: number;
@@ -40,13 +40,13 @@ const SPECS: CadenceSpec[] = [
   { product_id: 'p-vegetable-potato-1kg', category: 'vegetable', cadence_days: 7, last_offset_days: 2, pack_units: 2.0 },
 ];
 
-function eventsFor(spec: CadenceSpec, seedNow: Date): PurchaseEvent[] {
+function eventsFor(householdId: string, spec: CadenceSpec, seedNow: Date): PurchaseEvent[] {
   const events: PurchaseEvent[] = [];
   let offset = spec.last_offset_days;
   while (offset <= WINDOW_DAYS) {
     const purchasedAt = new Date(seedNow.getTime() - offset * DAY_MS);
     events.push({
-      household_id: HOUSEHOLD_ID,
+      household_id: householdId,
       product_id: spec.product_id,
       pack_units: spec.pack_units,
       category: spec.category,
@@ -58,13 +58,21 @@ function eventsFor(spec: CadenceSpec, seedNow: Date): PurchaseEvent[] {
   return events;
 }
 
-/** Build the demo household's full 8-week purchase history. */
-export function buildOrderHistory(seedNow: Date): PurchaseEvent[] {
+/** Build an 8-week purchase history for any household from its cadence specs. */
+export function buildHistoryFor(
+  seedNow: Date,
+  householdId: string,
+  specs: CadenceSpec[],
+): PurchaseEvent[] {
   const all: PurchaseEvent[] = [];
-  for (const spec of SPECS) {
-    all.push(...eventsFor(spec, seedNow));
+  for (const spec of specs) {
+    all.push(...eventsFor(householdId, spec, seedNow));
   }
-  // Oldest first for stable, readable output.
   all.sort((a, b) => a.purchased_at.localeCompare(b.purchased_at));
   return all;
+}
+
+/** Build the demo household's (home_001) full 8-week purchase history. */
+export function buildOrderHistory(seedNow: Date): PurchaseEvent[] {
+  return buildHistoryFor(seedNow, HOUSEHOLD_ID, SPECS);
 }

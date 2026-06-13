@@ -904,25 +904,41 @@ export function buildCatalog(seedNow: Date): Product[] {
 }
 
 /** Load real catalog from catalog-final.json if available */
+interface RawCatalogProduct {
+  product_id: string;
+  name: string;
+  brand: string;
+  category: string;
+  subcategory?: string;
+  price_inr: number;
+  unit_size: string;
+  diet_tags?: Diet[];
+  allergen_tags?: string[];
+  typical_shelf_life_days?: number;
+  need_slots?: string[];
+  rating?: number;
+  stock_at_store?: number;
+}
+
 function loadRealCatalog(seedNow: Date): Product[] {
   try {
     const catalogPath = join(import.meta.dirname, 'catalog-final.json');
-    const data = JSON.parse(readFileSync(catalogPath, 'utf-8'));
-    
+    const data = JSON.parse(readFileSync(catalogPath, 'utf-8')) as { products: RawCatalogProduct[] };
+
     console.log(`✅ Loaded ${data.products.length} products from catalog-final.json`);
-    
+
     // Convert to Product format
-    return data.products.map((p: any) => ({
+    return data.products.map((p: RawCatalogProduct) => ({
       product_id: p.product_id,
       name: p.name,
-      category: mapCategory(p.category),
+      category: mapCategory(p.category, p.subcategory, p.name),
       need_slots: p.need_slots || [],
       brand: p.brand,
       price_inr: p.price_inr,
       unit_size: p.unit_size,
       pack_units: 1.0,
       stock_at_store: p.stock_at_store || 50,
-      perishable: p.typical_shelf_life_days < 30,
+      perishable: (p.typical_shelf_life_days ?? 999) < 30,
       diet_tags: p.diet_tags || ['vegetarian'],
       allergen_tags: p.allergen_tags || [],
       rating: p.rating || 4.0,
@@ -934,45 +950,86 @@ function loadRealCatalog(seedNow: Date): Product[] {
   }
 }
 
-/** Map BigBasket categories to our Category type */
-function mapCategory(category: string): Category {
+/**
+ * Map a BigBasket product to our Category enum. The top-level `category` is too
+ * coarse (e.g. everything snacky → 'chips'), so we look at the more specific
+ * `subcategory` and the product `name` first, falling back to the top category.
+ * Order matters: most specific keywords win.
+ */
+function mapCategory(category: string, subcategory = '', name = ''): Category {
+  const s = `${subcategory} ${name}`.toLowerCase();
   const cat = category.toLowerCase();
-  
-  // Direct mappings
-  if (cat.includes('snack') || cat.includes('branded')) return 'chips';
-  if (cat.includes('beverage') || cat.includes('drink')) return 'soft_drink';
-  if (cat.includes('dairy') || cat.includes('milk')) return 'milk';
-  if (cat.includes('bread') || cat.includes('bakery')) return 'bread';
-  if (cat.includes('butter')) return 'butter';
-  if (cat.includes('cheese')) return 'cheese';
-  if (cat.includes('curd') || cat.includes('yogurt')) return 'curd';
-  if (cat.includes('paneer')) return 'paneer';
-  if (cat.includes('egg')) return 'eggs';
-  if (cat.includes('beauty') || cat.includes('hygiene') || cat.includes('soap')) return 'soap';
-  if (cat.includes('clean') || cat.includes('detergent')) return 'cleaner';
-  if (cat.includes('staple') || cat.includes('flour') || cat.includes('atta')) return 'atta';
-  if (cat.includes('rice')) return 'rice';
-  if (cat.includes('oil')) return 'oil';
-  if (cat.includes('biscuit') || cat.includes('cookie')) return 'biscuits';
-  if (cat.includes('chocolate')) return 'chocolate';
-  if (cat.includes('namkeen')) return 'namkeen';
-  if (cat.includes('juice')) return 'juice';
-  if (cat.includes('water')) return 'water';
-  if (cat.includes('tea')) return 'tea';
-  if (cat.includes('coffee')) return 'coffee';
-  
-  return 'chips'; // Default fallback
+
+  // Specific food types (checked against subcategory + name first).
+  if (/\bnoodle|vermicelli|hakka\b/.test(s)) return 'noodles';
+  if (/\bpasta|macaroni|spaghetti\b/.test(s)) return 'pasta';
+  if (/\bsoup\b/.test(s)) return 'soup';
+  if (/\bpaneer|tofu\b/.test(s)) return 'paneer';
+  if (/\bcurd|yogurt|yoghurt|dahi|lassi\b/.test(s)) return 'curd';
+  if (/\bbutter|margarine\b/.test(s)) return 'butter';
+  if (/\bcheese\b/.test(s)) return 'cheese';
+  if (/\bghee|cooking oil|sunflower oil|mustard oil|olive oil\b/.test(s) || /\boil\b/.test(subcategory.toLowerCase())) return 'oil';
+  if (/\batta|flour|maida|besan\b/.test(s)) return 'atta';
+  if (/\bbasmati|\brice\b/.test(s)) return 'rice';
+  if (/\bbread|bun|pav|bagel\b/.test(s)) return 'bread';
+  if (/\bmilk\b/.test(s)) return 'milk';
+  if (/\begg\b/.test(s)) return 'eggs';
+  if (/\bbiscuit|cookie|cracker|rusk\b/.test(s)) return 'biscuits';
+  if (/\bchocolate|candy|toffee\b/.test(s)) return 'chocolate';
+  if (/\bpopcorn|makhana\b/.test(s)) return 'popcorn';
+  if (/\bnamkeen|bhujia|sev|mixture\b/.test(s)) return 'namkeen';
+  if (/\bchips|wafer|nachos\b/.test(s)) return 'chips';
+  if (/\bdry ?fruit|almond|cashew|raisin|walnut\b/.test(s)) return 'dryfruit';
+  if (/\btea\b/.test(s)) return 'tea';
+  if (/\bcoffee\b/.test(s)) return 'coffee';
+  if (/\bjuice\b/.test(s)) return 'juice';
+  if (/\bsoft drink|cola|soda|aerated|energy drink\b/.test(s)) return 'soft_drink';
+  if (/\bwater\b/.test(s)) return 'water';
+  if (/\bice ?cream|kulfi\b/.test(s)) return 'ice_cream';
+  if (/\bfruit|banana|apple|mango|orange\b/.test(s)) return 'fruit';
+  if (/\bvegetable|onion|potato|tomato|ginger|garlic|coriander|mint\b/.test(s)) return 'vegetable';
+  if (/\btoothpaste|toothbrush|oral\b/.test(s)) return 'toothpaste';
+  if (/\bshampoo|conditioner\b/.test(s)) return 'shampoo';
+  if (/\bsanitizer|sanitiser\b/.test(s)) return 'sanitizer';
+  if (/\bhand ?wash\b/.test(s)) return 'handwash';
+  if (/\bsoap|body wash|shower gel|bathing\b/.test(s)) return 'soap';
+  if (/\bdetergent|washing powder|fabric\b/.test(s)) return 'detergent';
+  if (/\bcleaner|floor|toilet clean|dishwash\b/.test(s)) return 'cleaner';
+  if (/\btissue|napkin|kitchen towel\b/.test(s)) return 'tissues';
+  if (/\bspread|jam|ketchup|sauce|paste|pickle|masala\b/.test(s)) return 'spread';
+
+  // Fall back to the coarse top-level category.
+  if (cat.includes('bakery') || cat.includes('dairy')) return 'milk';
+  if (cat.includes('foodgrain') || cat.includes('staple')) return 'atta';
+  if (cat.includes('beverage')) return 'soft_drink';
+  if (cat.includes('fruit') || cat.includes('vegetable')) return 'vegetable';
+  if (cat.includes('clean') || cat.includes('household')) return 'cleaner';
+  if (cat.includes('beauty') || cat.includes('hygiene')) return 'soap';
+  if (cat.includes('egg') || cat.includes('meat') || cat.includes('fish')) return 'eggs';
+
+  return 'namkeen'; // benign snack default (won't fill staple/care mission slots)
 }
 
 /** Enhanced buildCatalog that uses real data when available */
 export function buildCatalogEnhanced(seedNow: Date): Product[] {
   const realProducts = loadRealCatalog(seedNow);
-  
-  // If we have real products, use them
+
+  // If we have real products, lead with the hand-authored ANCHORS (the seeded
+  // histories, golden tests, and personas reference these exact product_ids),
+  // then append the BigBasket catalog, skipping any id collisions. This gives
+  // ~40 reliable anchors + thousands of real "general items".
   if (realProducts.length > 0) {
-    return realProducts;
+    const anchors = ANCHORS.map((a) => anchorToProduct(a, seedNow));
+    const seen = new Set<string>(anchors.map((p) => p.product_id));
+    const merged: Product[] = [...anchors];
+    for (const p of realProducts) {
+      if (seen.has(p.product_id)) continue;
+      seen.add(p.product_id);
+      merged.push(p);
+    }
+    return merged;
   }
-  
-  // Otherwise fall back to generated
+
+  // Otherwise fall back to generated anchors + filler.
   return buildCatalog(seedNow);
 }

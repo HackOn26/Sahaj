@@ -38,6 +38,13 @@ export class MemoryHouseholdRepo implements HouseholdRepo {
     this.store.set(profile.household_id, clone(profile));
     return clone(profile);
   }
+
+  async listAll(): Promise<HouseholdProfile[]> {
+    // Deterministic order by id so the switcher list is stable.
+    return [...this.store.values()]
+      .sort((a, b) => a.household_id.localeCompare(b.household_id))
+      .map(clone);
+  }
 }
 
 export class MemoryCatalogRepo implements CatalogRepo {

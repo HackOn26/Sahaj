@@ -1,22 +1,38 @@
 'use client';
 
-// Screen 1 — the draft basket review. Every line shows its real reason,
-// confidence, and self-checks; the pantry-diff "already have" section shows
-// what was deliberately NOT bought; fees are itemised; Confirm is a single
-// thumb-reachable tap. Never auto-charges: an order is created only by Confirm.
+// Screen 1 — the draft basket review, laid out as a professional e-commerce
+// cart: a main column of line items + predictive context on the left, and a
+// sticky "Order summary" rail on the right (a sticky bottom bar on mobile).
+// Every line shows its real reason, confidence, and self-checks; the pantry-diff
+// "already have" section shows what was deliberately NOT bought; fees are
+// itemised. Never auto-charges: an order is created only by Confirm.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check } from 'lucide-react';
-import { api, type ProductLite } from '@/lib/client';
+import Link from 'next/link';
+import {
+  Check,
+  ChevronDown,
+  Clock,
+  Minus,
+  Plus,
+  Search,
+  ShieldCheck,
+  ShoppingCart,
+  Sparkles,
+  Users,
+} from 'lucide-react';
+import { api, type ProductLite, type SuggestionLine } from '@/lib/client';
 import { assemblySeconds, formatBestBefore, rupees, swapAxisLabel } from '@/lib/format';
 import type { CartLine, DraftBasket as Draft, HouseholdProfile, Order, PantryState } from '@/core/types';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { CheckBadges, CompletenessBar, ConfidenceChip, SourceTag, WarnBanner } from './chips';
+import { CompletenessBar } from './chips';
 import { BudgetBar } from './BudgetBar';
 import { AddItem } from './AddItem';
 import { HouseholdHeader } from './HouseholdHeader';
 import { FeedbackPrompt } from './FeedbackPrompt';
+import { ProductImage } from './ProductImage';
+import { TripForecastCard } from './TripForecastCard';
+import { DigestReminder } from './DigestReminder';
+import { EngineSteps } from './EngineSteps';
+import { CapabilityStrip } from './CapabilityStrip';
 import { EmptyState } from './ui/empty-state';
 
 type Catalog = Map<string, ProductLite>;
@@ -48,21 +64,13 @@ export function DraftBasket() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
   const [profile, setProfile] = useState<HouseholdProfile | null>(null);
-  const [pantry, setPantry] = useState<PantryState[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [nudge, setNudge] = useState<Nudge | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [assemblyMs, setAssemblyMs] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
-    checkDesktop();
-    window.addEventListener('resize', checkDesktop);
-    return () => window.removeEventListener('resize', checkDesktop);
-  }, []);
+  const [suggestions, setSuggestions] = useState<SuggestionLine[]>([]);
 
   const load = useCallback(async () => {
     try {
@@ -75,7 +83,6 @@ export function DraftBasket() {
       setCatalog(new Map(products.map((p) => [p.product_id, p])));
       setDraft(current);
       setProfile(household.profile);
-      setPantry(household.pantry);
       setOrders(ords);
       if (current) {
         const stored = sessionStorage.getItem(ASSEMBLY_KEY);
@@ -146,13 +153,45 @@ export function DraftBasket() {
     // Refresh the pantry + orders, then surface the nearest upcoming need (S1).
     const [household, ords] = await Promise.all([api.getHousehold(), api.getOrders()]);
     setProfile(household.profile);
-    setPantry(household.pantry);
     setOrders(ords);
     setNudge(computeNudge(household.pantry, catalog, new Set(placed.lines.map((l) => l.product_id))));
   });
 
+  // "Don't forget" — refetch co-purchase suggestions whenever the draft changes.
+  useEffect(() => {
+    if (!draft || !draft.lines || draft.lines.length === 0) {
+      setSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    api
+      .getSuggestions()
+      .then((res) => {
+        if (!cancelled) setSuggestions(res.suggestions);
+      })
+      .catch(() => {
+        if (!cancelled) setSuggestions([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [draft]);
+
+  const addSuggested = (productId: string, label: string) =>
+    run(async () => {
+      const res = await api.addItem(productId);
+      if (res.ok && res.draft) {
+        setDraft(res.draft);
+        showToast(`Added ${label}`);
+      } else if (res.error) {
+        setError(res.error);
+      }
+    });
+
   const name = (id: string) => catalog?.get(id)?.name ?? id;
   const price = (id: string) => catalog?.get(id)?.price_inr ?? 0;
+  const category = (id: string) => catalog?.get(id)?.category ?? '';
+  const unitSize = (id: string) => catalog?.get(id)?.unit_size ?? '';
   const expiry = (id: string): string | null => {
     const p = catalog?.get(id);
     return p && p.perishable && p.expiry_date ? p.expiry_date : null;
@@ -180,460 +219,401 @@ export function DraftBasket() {
   }, [orders, catalog, draft]);
 
   return (
-    <div style={{
-      width: '100%',
-      background: '#EAEDED',
-      minHeight: 'calc(100vh - 56px)',
-    }}>
-      <div style={{
-        maxWidth: '1400px',
-        margin: '0 auto',
-        padding: '16px 20px',
-      }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isDesktop ? '1fr 420px' : '1fr',
-          gap: '20px',
-        }}>
-          {/* Left: main content */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-      <div>
-        <h1 style={{
-          fontSize: '24px',
-          fontWeight: '400',
-          color: '#0F1111',
-          marginBottom: '4px',
-        }}>
-          Draft basket
-        </h1>
-        <p style={{
-          fontSize: '14px',
-          color: '#565959',
-          marginBottom: '20px',
-        }}>
-          Review, then confirm. Nothing is charged until you do.
-        </p>
-        <button className="btn-secondary" onClick={generate} disabled={busy}>
-          Generate digest
-        </button>
-      </div>
-
-      {profile && <HouseholdHeader profile={profile} />}
-
-      {error && (
-        <div role="alert" style={{
-          padding: '12px 16px',
-          background: '#FEF2F2',
-          borderLeft: '3px solid #CC0C39',
-          borderRadius: '6px',
-          fontSize: '14px',
-          color: '#CC0C39',
-        }}>
-          {error}
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      {/* LEFT — main content */}
+      <section className="flex min-w-0 flex-1 flex-col gap-5 pb-24 lg:pb-0">
+        {/* Page header */}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="t-h1">Draft basket</h1>
+            <p className="mt-1 t-body t-muted">Review, then confirm. Nothing is charged until you do.</p>
+          </div>
+          <button className="btn-secondary" onClick={generate} disabled={busy}>
+            Generate digest
+          </button>
         </div>
-      )}
 
-      {order && (
-        <div style={{
-          padding: 'var(--space-4)',
-          background: 'var(--status-success-bg)',
-          border: `1px solid var(--status-success-border)`,
-          borderRadius: 'var(--radius-lg)',
-        }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--space-2)',
-            fontSize: '14px',
-            fontWeight: '500',
-            color: 'var(--status-success-text)',
-          }}>
-            <span className="animate-pop" style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '20px',
-              height: '20px',
-              borderRadius: '50%',
-              background: 'var(--status-success-text)',
-              color: 'var(--bg-primary)',
-            }}>
-              <Check style={{ width: '14px', height: '14px' }} />
-            </span>
-            Order confirmed
-          </div>
-          <div className="t-small" style={{
-            marginTop: 'var(--space-1)',
-            paddingLeft: '28px',
-            color: 'var(--status-success-text)',
-            opacity: 0.8,
-            fontFamily: 'var(--font-mono)',
-          }}>
-            {order.order_id} · {order.lines.length} item{order.lines.length === 1 ? '' : 's'} · {rupees(order.totals.payable)} · mock pay
-          </div>
-          <div style={{ marginTop: 'var(--space-3)', paddingLeft: '28px' }}>
-            <FeedbackPrompt />
-          </div>
-        </div>
-      )}
+        {profile && <HouseholdHeader profile={profile} />}
 
-      {nudge && (
-        <div className="swiss-card" style={{ padding: 'var(--space-3)' }}>
-          <div className="t-small" style={{ lineHeight: '1.6' }}>
-            <span style={{ fontWeight: '500' }}>Heads up</span> — {nudge.name} likely runs low in{' '}
-            {nudge.days <= 0 ? 'a day or less' : `~${nudge.days} ${nudge.days === 1 ? 'day' : 'days'}`}.
-            We&apos;ll add it to your next basket.
+        {error && (
+          <div
+            role="alert"
+            className="rounded-md border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm font-medium text-destructive"
+          >
+            {error}
           </div>
-        </div>
-      )}
+        )}
 
-      {!draft && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-          <div className="swiss-card">
-            <div className="t-body" style={{ fontWeight: '500' }}>Shopping, inverted</div>
-            <p className="t-small t-muted" style={{ marginTop: 'var(--space-2)', lineHeight: '1.6' }}>
-              A typical quick-commerce trip is 20–30 minutes of searching and comparing
-              (illustrative). Sahaj builds the basket from your household and what&apos;s running
-              low — you review and confirm in one tap.
-            </p>
-            <div style={{ marginTop: 'var(--space-3)', display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
-              <button className="btn-primary" onClick={generate} disabled={busy}>
-                Generate today&apos;s digest
-              </button>
-              {lastOrder && (
-                <button className="btn-secondary" onClick={() => reorderLast(lastOrder.order_id)} disabled={busy}>
-                  Reorder last order · {rupees(lastOrder.totals.payable)}
-                </button>
-              )}
-            </div>
-          </div>
-          <p className="t-small t-muted">
-            Or share an intent on the Intent tab — try &ldquo;Movie night for 6 under ₹800&rdquo;.
-          </p>
-        </div>
-      )}
-
-      {draft && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-            {assemblyMs !== null && (
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#FFFFFF',
-                border: '1px solid #E7E7E7',
-                borderRadius: '20px',
-                padding: '4px 12px',
-                fontSize: '13px',
-                color: '#067D62',
-                fontWeight: '500',
-              }}>
-                ⚡ Ready in {assemblySeconds(assemblyMs)}
-              </div>
-            )}
-            {draft.mission?.occasion === 'recipe_dynamic' && (
-              <span className="t-small t-muted">
-                From your reel — {draft.mission.explicit_items?.length || 0} ingredients,{' '}
-                {draft.have_already?.length || 0} already in your pantry, {draft.lines?.length || 0} added.
+        {order && (
+          <div className="swiss-card border-[color:var(--status-success-border)] bg-success-soft">
+            <div className="flex items-center gap-2 text-sm font-medium text-success">
+              <span
+                className="animate-pop grid h-5 w-5 place-items-center rounded-full"
+                style={{ background: 'var(--status-success-text)', color: 'var(--bg-primary)' }}
+              >
+                <Check className="h-3.5 w-3.5" />
               </span>
-            )}
-            {draft.mission?.occasion === 'reorder' && (
-              <span className="t-small t-muted">Rebuilt from a past order.</span>
-            )}
-            {draft.mission?.occasion !== 'recipe_dynamic' &&
-              draft.mission?.occasion !== 'digest' &&
-              draft.mission?.occasion !== 'reorder' && (
-                <span className="t-small t-muted">
-                  {draft.mission?.occasion?.replace(/_/g, ' ')}
-                  {draft.mission?.servings ? ` · ${draft.mission.servings} servings` : ''}
-                </span>
-              )}
-          </div>
-
-          {draft.mission?.constraints?.budget_inr != null && (
-            <BudgetBar
-              budget={draft.mission.constraints.budget_inr}
-              payable={draft.totals?.payable || 0}
-              repair={draft.repair}
-              onResolve={resolveBudget}
-              disabled={busy}
-            />
-          )}
-
-          <CompletenessBar pct={draft.completeness_pct || 0} />
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-            {draft.lines && draft.lines.map((line) => (
-              <LineCard
-                key={line.product_id}
-                line={line}
-                name={name}
-                price={price}
-                expiry={expiry}
-                onRemove={() => remove(line.product_id)}
-                onSwap={(swapId) => swap(line.product_id, swapId)}
-                onUpdateQuantity={(qty) => updateQuantity(line.product_id, qty)}
-                disabled={busy}
-              />
-            ))}
-            {draft.lines && draft.lines.length === 0 && (
-              <EmptyState
-                icon="🛒"
-                title="Your basket is empty"
-                subtitle="Add items manually or generate a digest based on your household needs"
-                actions={[
-                  <button
-                    key="generate"
-                    onClick={generate}
-                    disabled={busy}
-                    className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-                  >
-                    Generate Digest
-                  </button>,
-                  <a
-                    key="browse"
-                    href="/browse"
-                    className="rounded-md bg-muted px-4 py-2 text-sm font-medium hover:bg-muted/80"
-                  >
-                    Browse Products
-                  </a>
-                ]}
-              />
-            )}
-          </div>
-
-          {catalog && <AddItem catalog={catalog} recent={recentProducts} onAdded={setDraft} disabled={busy} />}
-
-          {/* Browse Products Link */}
-          <div style={{
-            borderRadius: 'var(--radius-lg)',
-            border: `1px dashed var(--border-default)`,
-            background: 'var(--bg-secondary)',
-            padding: 'var(--space-4)',
-            textAlign: 'center',
-          }}>
-            <div className="t-small t-muted" style={{ marginBottom: 'var(--space-2)' }}>
-              Can't find what you need?
+              Order confirmed
             </div>
-            <a
-              href="/browse"
-              className="btn-primary"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 'var(--space-2)',
-                textDecoration: 'none',
-              }}
-            >
-              🔍 Browse 2000+ Products
-            </a>
-          </div>
-
-          {draft.have_already && draft.have_already.length > 0 && (
-            <div>
-              <div className="swiss-section-label">Already have — not buying</div>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                {draft.have_already.map((h) => (
-                  <li key={h.product_id} style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    justifyContent: 'space-between',
-                    gap: 'var(--space-2)',
-                  }}>
-                    <span className="t-body t-muted" style={{
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      textDecoration: 'line-through',
-                      textDecorationColor: 'var(--border-default)',
-                    }}>
-                      {name(h.product_id)}
-                    </span>
-                    <span className="t-small" style={{ flexShrink: 0, color: 'var(--text-tertiary)' }}>
-                      {h.note}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-1 pl-7 font-mono text-xs text-success/80">
+              {order.order_id} · {order.lines.length} item{order.lines.length === 1 ? '' : 's'} ·{' '}
+              {rupees(order.totals.payable)} · mock pay
             </div>
-          )}
-
-          <TotalsBreakdown draft={draft} />
-        </div>
-      )}
-
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="animate-toast"
-          style={{
-            position: 'fixed',
-            bottom: '96px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 50,
-            borderRadius: 'var(--radius-md)',
-            background: 'var(--text-primary)',
-            padding: 'var(--space-2) var(--space-3)',
-            fontSize: '13px',
-            color: 'var(--text-inverse)',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-          }}
-        >
-          {toast}
-        </div>
-      )}
-    </section>
-
-    {/* Right: Summary Panel */}
-    {draft && hasLines && isDesktop && (
-      <aside style={{
-        position: 'sticky',
-        top: '72px',
-        height: 'fit-content',
-        background: '#FFFFFF',
-        border: '1px solid #E7E7E7',
-        borderRadius: '8px',
-        padding: '20px',
-        margin: '16px 0',
-      }}>
-        {/* Household context */}
-        {profile && (
-          <div style={{
-            background: '#F0F9FF',
-            border: '1px solid #BAE6FD',
-            borderRadius: '6px',
-            padding: '10px 12px',
-            marginBottom: '16px',
-          }}>
-            <div style={{
-              fontSize: '12px',
-              fontWeight: '500',
-              color: '#0C4A6E',
-              marginBottom: '4px',
-            }}>
-              Your household
-            </div>
-            <div style={{ fontSize: '12px', color: '#075985' }}>
-              {profile.members.length} members
-              {profile.diet && profile.diet.length > 0 && ` · ${profile.diet.join(', ')}`}
-              {profile.allergies && profile.allergies.length > 0 && ` · avoids ${profile.allergies.join(', ')}`}
+            <div className="mt-3 pl-7">
+              <FeedbackPrompt />
             </div>
           </div>
         )}
 
-        {/* Mission coverage */}
-        <div style={{ marginBottom: '16px' }}>
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            marginBottom: '6px',
-          }}>
-            <span style={{ fontSize: '13px', color: '#0F1111' }}>
-              Mission coverage
-            </span>
-            <span style={{
-              fontSize: '13px',
-              fontWeight: '600',
-              color: '#067D62',
-            }}>
-              {draft.completeness_pct || 0}%
-            </span>
+        {nudge && (
+          <div className="swiss-card">
+            <p className="t-small leading-relaxed">
+              <span className="font-medium">Heads up</span> — {nudge.name} likely runs low in{' '}
+              {nudge.days <= 0 ? 'a day or less' : `~${nudge.days} ${nudge.days === 1 ? 'day' : 'days'}`}. We&apos;ll add
+              it to your next basket.
+            </p>
           </div>
-          <div style={{
-            height: '4px',
-            background: '#E7E7E7',
-            borderRadius: '2px',
-            overflow: 'hidden',
-          }}>
-            <div style={{
-              height: '100%',
-              width: `${draft.completeness_pct || 0}%`,
-              background: '#067D62',
-              borderRadius: '2px',
-              transition: 'width 0.3s',
-            }} />
+        )}
+
+        {/* Empty state — predictive context, the build prompt, the digest ritual */}
+        {!draft && (
+          <div className="flex flex-col gap-5">
+            <TripForecastCard onBuild={generate} buildDisabled={busy} />
+            <div className="swiss-card">
+              <div className="t-h3">Shopping, inverted</div>
+              <p className="mt-2 t-body t-muted leading-relaxed">
+                A typical quick-commerce trip is 20–30 minutes of searching and comparing (illustrative). Sahaj builds
+                the basket from your household and what&apos;s running low — you review and confirm in one tap.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button className="btn-primary" onClick={generate} disabled={busy}>
+                  Generate today&apos;s digest
+                </button>
+                {lastOrder && (
+                  <button className="btn-secondary" onClick={() => reorderLast(lastOrder.order_id)} disabled={busy}>
+                    Reorder last order · {rupees(lastOrder.totals.payable)}
+                  </button>
+                )}
+              </div>
+            </div>
+            <p className="t-small t-muted">
+              Or share an intent on the Intent tab — try &ldquo;Movie night for 6 under ₹800&rdquo;.
+            </p>
+            <CapabilityStrip />
+            <DigestReminder />
+          </div>
+        )}
+
+        {/* Populated draft */}
+        {draft && (
+          <div className="flex flex-col gap-5">
+            {/* Status row — time-to-cart + source context */}
+            <div className="flex flex-wrap items-center gap-2">
+              {assemblyMs !== null && (
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
+                  style={{
+                    borderColor: 'var(--status-success-border)',
+                    background: 'var(--status-success-bg)',
+                    color: 'var(--status-success-text)',
+                  }}
+                >
+                  <Clock className="h-3.5 w-3.5" aria-hidden />
+                  Ready in {assemblySeconds(assemblyMs)}
+                </span>
+              )}
+              {draft.mission?.occasion === 'recipe_dynamic' && (
+                <span className="t-small t-muted">
+                  From your reel — {draft.mission.explicit_items?.length || 0} ingredients,{' '}
+                  {draft.have_already?.length || 0} already in your pantry, {draft.lines?.length || 0} added.
+                </span>
+              )}
+              {draft.mission?.occasion === 'reorder' && <span className="t-small t-muted">Rebuilt from a past order.</span>}
+              {draft.mission?.occasion !== 'recipe_dynamic' &&
+                draft.mission?.occasion !== 'digest' &&
+                draft.mission?.occasion !== 'reorder' && (
+                  <span className="t-small t-muted">
+                    {draft.mission?.occasion?.replace(/_/g, ' ')}
+                    {draft.mission?.servings ? ` · ${draft.mission.servings} servings` : ''}
+                  </span>
+                )}
+            </div>
+
+            {draft.mission?.constraints?.budget_inr != null && (
+              <BudgetBar
+                budget={draft.mission.constraints.budget_inr}
+                payable={draft.totals?.payable || 0}
+                repair={draft.repair}
+                onResolve={resolveBudget}
+                disabled={busy}
+              />
+            )}
+
+            <CompletenessBar pct={draft.completeness_pct || 0} />
+
+            {/* How Sahaj thinks — name the engine steps with live numbers */}
+            <EngineSteps
+              draft={draft}
+              suggestionCount={suggestions.length}
+              budgetRepaired={!!draft.repair}
+            />
+
+            {/* Line items */}
+            <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+              {draft.lines && draft.lines.length > 0 ? (
+                draft.lines.map((line, i) => (
+                  <LineCard
+                    key={line.product_id}
+                    line={line}
+                    name={name}
+                    price={price}
+                    category={category}
+                    unitSize={unitSize}
+                    expiry={expiry}
+                    divider={i > 0}
+                    onRemove={() => remove(line.product_id)}
+                    onSwap={(swapId) => swap(line.product_id, swapId)}
+                    onUpdateQuantity={(qty) => updateQuantity(line.product_id, qty)}
+                    disabled={busy}
+                  />
+                ))
+              ) : (
+                <EmptyState
+                  icon={<ShoppingCart size={20} aria-hidden />}
+                  title="Your basket is empty"
+                  subtitle="Add items manually or generate a digest based on your household needs"
+                  actions={[
+                    <button
+                      key="generate"
+                      onClick={generate}
+                      disabled={busy}
+                      className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                    >
+                      Generate digest
+                    </button>,
+                    <Link
+                      key="browse"
+                      href="/browse"
+                      className="rounded-md bg-muted px-4 py-2 text-sm font-medium hover:bg-muted/80"
+                    >
+                      Browse products
+                    </Link>,
+                  ]}
+                />
+              )}
+            </div>
+
+            {catalog && <AddItem catalog={catalog} recent={recentProducts} onAdded={setDraft} disabled={busy} />}
+
+            {/* Browse products link */}
+            <div className="rounded-lg border border-dashed border-border bg-secondary p-4 text-center">
+              <div className="t-small t-muted">Can&apos;t find what you need?</div>
+              <Link href="/browse" className="btn-primary mt-2 inline-flex items-center gap-2 no-underline">
+                <Search className="h-[15px] w-[15px]" aria-hidden />
+                Browse all products
+              </Link>
+            </div>
+
+            {/* Pantry diff — what was deliberately not bought */}
+            {draft.have_already && draft.have_already.length > 0 && (
+              <div>
+                <div className="swiss-section-label">Already have — not buying</div>
+                <ul className="flex flex-col gap-2">
+                  {draft.have_already.map((h) => (
+                    <li key={h.product_id} className="flex items-baseline justify-between gap-2">
+                      <span
+                        className="t-body t-muted truncate"
+                        style={{ textDecoration: 'line-through', textDecorationColor: 'var(--border-default)' }}
+                      >
+                        {name(h.product_id)}
+                      </span>
+                      <span className="shrink-0 t-small t-subtle">{h.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Don't-forget co-purchase strip — a clearly-labelled smart suggestion */}
+            {suggestions.length > 0 && (
+              <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+                <div
+                  className="flex items-center gap-2 border-b border-border px-4 py-2.5"
+                  style={{ background: 'var(--brand-soft)' }}
+                >
+                  <Sparkles className="h-4 w-4" style={{ color: 'var(--brand)' }} aria-hidden />
+                  <span className="t-h3" style={{ color: 'var(--brand-text)' }}>
+                    Don&apos;t forget
+                  </span>
+                  <span className="t-small" style={{ color: 'var(--brand-text)', opacity: 0.8 }}>
+                    · smart suggestions from your co-purchase pattern
+                  </span>
+                </div>
+                <div className="flex flex-col">
+                  {suggestions.map((s, i) => (
+                    <div
+                      key={s.product_id}
+                      className={`flex items-center justify-between gap-3 px-4 py-2.5 ${i > 0 ? 'border-t border-border' : ''}`}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <ProductImage
+                          productId={s.product_id}
+                          category={category(s.product_id)}
+                          name={s.name}
+                          size={44}
+                          className="shrink-0 rounded-md"
+                        />
+                        <div className="min-w-0">
+                          <div className="t-body truncate font-medium">{s.name}</div>
+                          <div className="t-small t-muted truncate">{s.reason}</div>
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <span className="font-mono t-small t-muted">{rupees(s.price_inr)}</span>
+                        <button className="btn-secondary" onClick={() => addSuggested(s.product_id, s.name)} disabled={busy}>
+                          Add
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Itemised totals — shown inline on mobile (summary rail hidden there) */}
+            <div className="lg:hidden">
+              <TotalsBreakdown draft={draft} />
+            </div>
+          </div>
+        )}
+
+        {toast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="animate-toast fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-md px-3 py-2 text-[13px] text-[color:var(--text-inverse)] shadow-[var(--shadow-md)]"
+            style={{ background: 'var(--text-primary)' }}
+          >
+            {toast}
+          </div>
+        )}
+      </section>
+
+      {/* RIGHT — order summary rail (desktop) */}
+      {draft && hasLines && (
+        <aside className="hidden w-80 shrink-0 lg:block">
+          <div className="sticky top-20">
+            <OrderSummary draft={draft} profile={profile} busy={busy} onConfirm={confirm} />
+          </div>
+        </aside>
+      )}
+
+      {/* MOBILE — sticky confirm bar */}
+      {draft && hasLines && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md lg:hidden">
+          <button
+            onClick={confirm}
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden />
+            Confirm order · {rupees(draft.totals?.payable || 0)}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface OrderSummaryProps {
+  draft: Draft;
+  profile: HouseholdProfile | null;
+  busy: boolean;
+  onConfirm: () => void;
+}
+
+function OrderSummary({ draft, profile, busy, onConfirm }: OrderSummaryProps) {
+  const t = draft.totals;
+  const society = profile?.society_mode ?? false;
+  const rows: { label: string; value: number }[] = [
+    { label: 'Items', value: t?.items || 0 },
+    { label: 'Delivery', value: t?.delivery_fee || 0 },
+    { label: 'Handling', value: t?.handling_fee || 0 },
+    { label: 'Platform fee', value: t?.platform_fee || 0 },
+  ];
+  return (
+    <div className="swiss-card flex flex-col gap-4 p-5">
+      <div className="t-h3">Order summary</div>
+
+      {society && (
+        <div
+          className="flex items-center gap-2 rounded-md px-3 py-2"
+          style={{ background: 'var(--brand-soft)', color: 'var(--brand-text)' }}
+        >
+          <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span className="t-small font-medium">₹0 delivery (society)</span>
+          <span className="badge badge-sim ml-auto">Simulated</span>
+        </div>
+      )}
+
+      {profile && (
+        <div className="rounded-md border border-border bg-secondary px-3 py-2.5">
+          <div className="t-small font-medium">Your household</div>
+          <div className="mt-0.5 t-small t-muted">
+            {profile.members.length} {profile.members.length === 1 ? 'member' : 'members'}
+            {profile.diet.length > 0 && ` · ${profile.diet.join(', ')}`}
+            {profile.allergies.length > 0 && ` · avoids ${profile.allergies.join(', ')}`}
           </div>
         </div>
+      )}
 
-        {/* Price breakdown */}
-        <div style={{
-          borderTop: '1px solid #E7E7E7',
-          paddingTop: '16px',
-          marginBottom: '16px',
-        }}>
-          {[
-            { label: 'Items', value: `₹${draft.totals?.items || 0}` },
-            { label: 'Delivery', value: `₹${draft.totals?.delivery_fee || 0}` },
-            { label: 'Handling', value: `₹${draft.totals?.handling_fee || 0}` },
-          ].map(row => (
-            <div key={row.label} style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              marginBottom: '6px',
-            }}>
-              <span style={{ fontSize: '14px', color: '#565959' }}>{row.label}</span>
-              <span style={{ fontSize: '14px', color: '#0F1111' }}>{row.value}</span>
+      {/* Mission coverage */}
+      <div>
+        <div className="flex items-center justify-between">
+          <span className="t-small t-muted">Mission coverage</span>
+          <span className="text-sm font-semibold" style={{ color: 'var(--brand)' }}>
+            {draft.completeness_pct || 0}%
+          </span>
+        </div>
+        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full rounded-full transition-[width] duration-300"
+            style={{ width: `${draft.completeness_pct || 0}%`, background: 'var(--brand)' }}
+          />
+        </div>
+      </div>
+
+      {/* Itemised totals */}
+      <div className="border-t border-border pt-4">
+        <dl className="flex flex-col gap-2">
+          {rows.map((row) => (
+            <div key={row.label} className="flex items-center justify-between">
+              <dt className="t-small t-muted">{row.label}</dt>
+              <dd className="font-mono text-sm tabular-nums">{rupees(row.value)}</dd>
             </div>
           ))}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            borderTop: '1px solid #E7E7E7',
-            paddingTop: '10px',
-            marginTop: '4px',
-          }}>
-            <span style={{ fontSize: '16px', fontWeight: '700', color: '#0F1111' }}>
-              Order total
-            </span>
-            <span style={{ fontSize: '16px', fontWeight: '700', color: '#0F1111' }}>
-              ₹{draft.totals?.payable || 0}
-            </span>
-          </div>
-          <div style={{ fontSize: '12px', color: '#565959', marginTop: '4px' }}>
-            All fees included · No surprises
-          </div>
+        </dl>
+        <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+          <span className="text-[15px] font-semibold">Payable</span>
+          <span className="font-mono text-[15px] font-semibold tabular-nums">{rupees(t?.payable || 0)}</span>
         </div>
+        <p className="mt-1.5 t-small t-subtle">All fees included · no surprises at checkout.</p>
+      </div>
 
-        {/* CTA */}
-        <button
-          onClick={confirm}
-          disabled={busy}
-          style={{
-            width: '100%',
-            background: '#FF9900',
-            color: '#0F1111',
-            border: '1px solid #FFA41C',
-            borderRadius: '8px',
-            padding: '12px',
-            fontSize: '15px',
-            fontWeight: '600',
-            cursor: busy ? 'not-allowed' : 'pointer',
-            transition: 'background 0.15s',
-            opacity: busy ? 0.6 : 1,
-          }}
-          onMouseEnter={e => !busy && (e.currentTarget.style.background = '#FA8900')}
-          onMouseLeave={e => !busy && (e.currentTarget.style.background = '#FF9900')}
-        >
-          Confirm order · ₹{draft.totals?.payable || 0}
-        </button>
+      <button
+        onClick={onConfirm}
+        disabled={busy}
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+      >
+        <ShoppingCart className="h-4 w-4" aria-hidden />
+        Confirm order · {rupees(t?.payable || 0)}
+      </button>
 
-        {/* Trust line */}
-        <div style={{
-          fontSize: '12px',
-          color: '#565959',
-          textAlign: 'center',
-          marginTop: '10px',
-        }}>
-          Delivery in ~24 min · Assured by Sahaj
-        </div>
-      </aside>
-    )}
-  </div>
-</div>
-</div>
+      <p className="text-center t-small t-subtle">
+        Delivery in ~24 min ·{' '}
+        <span className="badge badge-sim align-middle">Simulated payment</span>
+      </p>
+    </div>
   );
 }
 
@@ -641,269 +621,157 @@ interface LineCardProps {
   line: CartLine;
   name: (id: string) => string;
   price: (id: string) => number;
+  category: (id: string) => string;
+  unitSize: (id: string) => string;
   expiry: (id: string) => string | null;
+  divider: boolean;
   onRemove: () => void;
   onSwap: (swapId: string) => void;
   onUpdateQuantity: (qty: number) => void;
   disabled: boolean;
 }
 
-function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantity, disabled }: LineCardProps) {
+function confidenceLabel(c: number): { label: string; color: string } {
+  if (c >= 80) return { label: 'High confidence', color: 'var(--status-success-text)' };
+  if (c >= 60) return { label: 'Medium confidence', color: 'var(--status-warning-text)' };
+  return { label: 'Low confidence', color: 'var(--status-danger-text)' };
+}
+
+function LineCard({
+  line,
+  name,
+  price,
+  category,
+  unitSize,
+  expiry,
+  divider,
+  onRemove,
+  onSwap,
+  onUpdateQuantity,
+  disabled,
+}: LineCardProps) {
   const [expanded, setExpanded] = useState(false);
   const bestBefore = expiry(line.product_id);
   const productPrice = price(line.product_id);
-  
+  const conf = confidenceLabel(line.confidence);
+  const size = unitSize(line.product_id);
+
   return (
-    <div style={{
-      background: '#FFFFFF',
-      border: '1px solid #E7E7E7',
-      borderRadius: '8px',
-      padding: '16px',
-      marginBottom: '12px',
-    }}>
-      {/* Row 1: Name + Price */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        marginBottom: '4px',
-      }}>
-        <span style={{
-          fontSize: '16px',
-          fontWeight: '500',
-          color: '#0F1111',
-          flex: 1,
-          paddingRight: '16px',
-        }}>
-          {name(line.product_id)}
-        </span>
-        <span style={{
-          fontSize: '18px',
-          fontWeight: '700',
-          color: '#0F1111',
-          fontVariantNumeric: 'tabular-nums',
-          flexShrink: 0,
-        }}>
-          ₹{productPrice * line.qty}
-        </span>
-      </div>
+    <div className={divider ? 'border-t border-border p-4' : 'p-4'}>
+      {/* Row 1: thumbnail + name/meta + price */}
+      <div className="flex items-start gap-3">
+        <ProductImage
+          productId={line.product_id}
+          category={category(line.product_id)}
+          name={name(line.product_id)}
+          size={56}
+          className="shrink-0 rounded-md"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="t-h3 truncate">{name(line.product_id)}</div>
+              {size && <div className="mt-0.5 t-small t-muted">{size}</div>}
+            </div>
+            <span className="shrink-0 text-base font-semibold tabular-nums">{rupees(productPrice * line.qty)}</span>
+          </div>
 
-      {/* Row 2: Confidence dot */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        marginBottom: '10px',
-      }}>
-        <span style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '4px',
-          fontSize: '13px',
-          color: line.confidence >= 80
-            ? '#067D62'
-            : line.confidence >= 60
-            ? '#B7791F'
-            : '#CC0C39',
-          fontWeight: '500',
-        }}>
-          <span style={{
-            width: '6px',
-            height: '6px',
-            borderRadius: '50%',
-            background: 'currentColor',
-            display: 'inline-block',
-          }} />
-          {line.confidence >= 80 ? 'High' : line.confidence >= 60 ? 'Medium' : 'Low'} confidence
-        </span>
-        {bestBefore && (
-          <span style={{ fontSize: '12px', color: '#565959' }}>
-            · Best before {formatBestBefore(bestBefore)}
-          </span>
-        )}
-      </div>
-
-      {/* Row 3: Quantity stepper */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0',
-        marginBottom: '12px',
-      }}>
-        <button
-          onClick={() => onUpdateQuantity(Math.max(1, line.qty - 1))}
-          disabled={disabled || line.qty <= 1}
-          style={{
-            width: '32px',
-            height: '32px',
-            border: '1px solid #D5D9D9',
-            borderRadius: '4px 0 0 4px',
-            background: '#F0F2F2',
-            fontSize: '18px',
-            cursor: disabled || line.qty <= 1 ? 'not-allowed' : 'pointer',
-            color: '#0F1111',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: disabled || line.qty <= 1 ? 0.4 : 1,
-          }}
-          aria-label="Decrease quantity"
-        >−</button>
-        <div style={{
-          width: '44px',
-          height: '32px',
-          border: '1px solid #D5D9D9',
-          borderLeft: 'none',
-          borderRight: 'none',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '14px',
-          fontWeight: '500',
-          background: '#FFFFFF',
-        }}>
-          {line.qty}
+          {/* Confidence + best-before */}
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: conf.color }}>
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'currentColor' }} aria-hidden />
+              {conf.label}
+            </span>
+            {bestBefore && <span className="t-small t-muted">· Best before {formatBestBefore(bestBefore)}</span>}
+          </div>
         </div>
-        <button
-          onClick={() => onUpdateQuantity(line.qty + 1)}
-          disabled={disabled}
-          style={{
-            width: '32px',
-            height: '32px',
-            border: '1px solid #D5D9D9',
-            borderRadius: '0 4px 4px 0',
-            background: '#F0F2F2',
-            fontSize: '18px',
-            cursor: disabled ? 'not-allowed' : 'pointer',
-            color: '#0F1111',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: disabled ? 0.4 : 1,
-          }}
-          aria-label="Increase quantity"
-        >+</button>
+      </div>
 
+      {/* Row 2: quantity stepper + remove */}
+      <div className="mt-3 flex items-center gap-3">
+        <div className="inline-flex items-center rounded-md border border-border">
+          <button
+            onClick={() => onUpdateQuantity(Math.max(1, line.qty - 1))}
+            disabled={disabled || line.qty <= 1}
+            className="grid h-8 w-8 place-items-center rounded-l-md text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+            aria-label="Decrease quantity"
+          >
+            <Minus className="h-3.5 w-3.5" />
+          </button>
+          <span className="grid h-8 w-9 place-items-center border-x border-border text-sm font-medium tabular-nums">
+            {line.qty}
+          </span>
+          <button
+            onClick={() => onUpdateQuantity(line.qty + 1)}
+            disabled={disabled}
+            className="grid h-8 w-8 place-items-center rounded-r-md text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+            aria-label="Increase quantity"
+          >
+            <Plus className="h-3.5 w-3.5" />
+          </button>
+        </div>
         <button
           onClick={onRemove}
           disabled={disabled}
-          style={{
-            marginLeft: '12px',
-            background: 'none',
-            border: 'none',
-            color: '#007185',
-            fontSize: '13px',
-            cursor: disabled ? 'not-allowed' : 'pointer',
-            padding: '0',
-            textDecoration: 'underline',
-          }}
+          className="text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline disabled:opacity-50"
         >
           Remove
         </button>
       </div>
 
-      {/* Row 4: Status pills */}
-      <div style={{
-        display: 'flex',
-        gap: '6px',
-        flexWrap: 'wrap',
-        marginBottom: '10px',
-      }}>
-        <span style={{
-          background: '#FFF8F0',
-          color: '#B7791F',
-          border: '1px solid #FAC775',
-          borderRadius: '3px',
-          padding: '2px 8px',
-          fontSize: '13px',
-          fontWeight: '500',
-        }}>
-          ⚡ 10 minutes
+      {/* Row 3: status pills */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        <span className="badge badge-warning">
+          <Clock className="h-3 w-3" aria-hidden />
+          10 minutes
         </span>
-        {line.checks?.in_stock && (
-          <span style={{
-            background: '#F0FAF4',
-            color: '#067D62',
-            border: '1px solid #B8E8CC',
-            borderRadius: '3px',
-            padding: '2px 8px',
-            fontSize: '13px',
-            fontWeight: '500',
-          }}>
-            ✓ In stock
-          </span>
-        )}
+        {line.checks?.in_stock && <CheckPill label="In stock" />}
         {line.checks?.allergy_safe && (
-          <span style={{
-            background: '#F0FAF4',
-            color: '#067D62',
-            border: '1px solid #B8E8CC',
-            borderRadius: '3px',
-            padding: '2px 8px',
-            fontSize: '13px',
-            fontWeight: '500',
-          }}>
-            ✓ Allergy-safe
+          <span
+            className="badge badge-success cursor-help"
+            title="Dual-gated: allergens are filtered at retrieval AND re-checked in the final basket."
+          >
+            <ShieldCheck className="h-3 w-3" aria-hidden />
+            Allergy-safe
           </span>
         )}
-        {line.checks?.fresh && (
-          <span style={{
-            background: '#F0FAF4',
-            color: '#067D62',
-            border: '1px solid #B8E8CC',
-            borderRadius: '3px',
-            padding: '2px 8px',
-            fontSize: '13px',
-            fontWeight: '500',
-          }}>
-            ✓ Fresh
-          </span>
-        )}
+        {line.checks?.fresh && <CheckPill label="Fresh" />}
       </div>
 
-      {/* Why text */}
+      {/* Reasoning — the line's real "why", behind a clear affordance */}
       {line.why && (
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-expanded={expanded}
-          style={{
-            marginTop: '10px',
-            display: 'block',
-            width: '100%',
-            textAlign: 'left',
-            lineHeight: '1.5',
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            cursor: 'pointer',
-            fontSize: '14px',
-            color: '#565959',
-          }}
-        >
-          <span style={{ display: expanded ? 'block' : '-webkit-box', WebkitLineClamp: expanded ? 'unset' : 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1 rounded text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <Sparkles className="h-3 w-3" aria-hidden />
+            Reasoning
+            <ChevronDown
+              className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`}
+              aria-hidden
+            />
+          </button>
+          <span
+            className={`mt-1.5 t-body t-muted ${expanded ? 'block' : 'line-clamp-2'}`}
+            style={{ lineHeight: 1.5 }}
+          >
             {line.why}
           </span>
-        </button>
+        </div>
       )}
 
-      {/* Row 5: Swap chips */}
+      {/* Swap chips */}
       {line.swaps && Array.isArray(line.swaps) && line.swaps.length > 0 && (
-        <div style={{ display: 'flex', gap: '6px', marginTop: '12px' }}>
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {line.swaps.map((s) => (
             <button
               key={s.product_id}
               onClick={() => onSwap(s.product_id)}
               disabled={disabled}
-              style={{
-                background: '#F0F2F2',
-                border: '1px solid #D5D9D9',
-                borderRadius: '4px',
-                padding: '4px 10px',
-                fontSize: '13px',
-                color: '#0F1111',
-                cursor: disabled ? 'not-allowed' : 'pointer',
-              }}
+              className="rounded-md border border-border bg-secondary px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-muted disabled:opacity-50"
             >
               {swapAxisLabel(s.axis)} {s.delta_inr >= 0 ? '+' : '−'}₹{Math.abs(s.delta_inr)}
             </button>
@@ -914,31 +782,31 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
   );
 }
 
+function CheckPill({ label }: { label: string }) {
+  return (
+    <span className="badge badge-success">
+      <Check className="h-3 w-3" aria-hidden />
+      {label}
+    </span>
+  );
+}
+
 function TotalsBreakdown({ draft }: { draft: Draft }) {
   const t = draft.totals;
   const row = (label: string, value: number, strong = false) => (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      padding: '3px 0',
-    }}>
+    <div className="flex items-center justify-between py-0.5">
       <span className={strong ? 't-body' : 't-small t-muted'}>{label}</span>
-      <span className={strong ? 't-body' : 't-small'} style={{
-        fontFamily: 'var(--font-mono)',
-        fontWeight: strong ? '500' : '400',
-      }}>
-        {rupees(value)}
-      </span>
+      <span className={`font-mono tabular-nums ${strong ? 't-body font-medium' : 't-small'}`}>{rupees(value)}</span>
     </div>
   );
   return (
-    <div className="swiss-card" style={{ padding: 'var(--space-4)' }}>
+    <div className="swiss-card p-4">
       <div className="swiss-section-label">All-in price</div>
       {row('Items', t.items)}
       {row('Delivery', t.delivery_fee)}
       {row('Handling', t.handling_fee)}
       {row('Platform fee', t.platform_fee)}
-      <div className="swiss-divider" style={{ margin: 'var(--space-2) 0' }} />
+      <div className="swiss-divider my-2" />
       {row('Payable', t.payable, true)}
     </div>
   );

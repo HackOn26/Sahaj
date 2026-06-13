@@ -180,7 +180,9 @@ export async function addLine(
   const existingLineIndex = draft.lines.findIndex((l) => l.product_id === productId);
   if (existingLineIndex !== -1) {
     const lines = [...draft.lines];
-    lines[existingLineIndex] = { ...lines[existingLineIndex], qty: lines[existingLineIndex].qty + 1 };
+    const existingLine = lines[existingLineIndex];
+    if (!existingLine) throw new HttpError(500, 'basket line not found');
+    lines[existingLineIndex] = { ...existingLine, qty: existingLine.qty + 1 };
     const priceOf = await priceLookup(repos);
     const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
     return repos.drafts.put(next);
@@ -256,15 +258,19 @@ export async function reorderFromOrder(
   const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, purchases);
   const byId = new Map(products.map((p) => [p.product_id, p]));
 
-  const lines: CartLine[] = [];
+  // Build each line together with its resolved catalog product so totals are
+  // priced from real catalog entries only. A reorder of a delisted SKU (product
+  // not in the catalog) is excluded entirely — never priced at 0 — so the
+  // totals stay correct.
+  const priced: { line: CartLine; price_inr: number; qty: number }[] = [];
   for (const ol of order.lines) {
     const product = byId.get(ol.product_id);
-    if (!product) continue;
+    if (!product) continue; // delisted SKU — drop it, don't price it at 0
     if (!passesFilter(product, filterCtx)) continue; // skip items now blocked by the constitution
     const warnRule = rules.find((r) => r.rule === 'warn' && r.product_id === product.product_id);
     const sameCategory = products.filter((p) => p.category === product.category && passesFilter(p, filterCtx));
-    lines.push(
-      buildUserLine({
+    priced.push({
+      line: buildUserLine({
         product,
         qty: ol.qty,
         sourceTag: 'reordered',
@@ -276,9 +282,13 @@ export async function reorderFromOrder(
         now,
         warnReason: warnRule?.reason,
       }),
-    );
+      price_inr: product.price_inr,
+      qty: ol.qty,
+    });
   }
-  if (lines.length === 0) throw new HttpError(409, 'none of that order is available right now');
+  if (priced.length === 0) throw new HttpError(409, 'none of that order is available right now');
+
+  const lines: CartLine[] = priced.map((p) => p.line);
 
   const mission: MissionSpec = {
     occasion: 'reorder',
@@ -287,7 +297,7 @@ export async function reorderFromOrder(
     exclusions_from_rules: [],
     source: 'in_app_text',
   };
-  const itemsTotal = lines.reduce((sum, l) => sum + (byId.get(l.product_id)?.price_inr ?? 0) * l.qty, 0);
+  const itemsTotal = priced.reduce((sum, p) => sum + p.price_inr * p.qty, 0);
   const draft: DraftBasket = {
     household_id: householdId,
     mission,

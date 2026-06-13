@@ -57,7 +57,7 @@ export class GroqLlmClient implements LlmClient {
         occasion: 'restock',
         servings: -1,  // Signal: clear entire basket
         constraints: { dietary: [] },
-        explicit_items: addMatch ? [addMatch[1].trim()] : [],
+        explicit_items: addMatch && addMatch[1] ? [addMatch[1].trim()] : [],
         exclusions_from_rules: ['__ALL__'],
         source: 'whatsapp' as const,
       };
@@ -70,8 +70,8 @@ export class GroqLlmClient implements LlmClient {
         occasion: 'restock',
         servings: -2,  // Signal: replace specific item
         constraints: { dietary: [] },
-        explicit_items: [replaceMatch[2].trim()],
-        exclusions_from_rules: [replaceMatch[1].trim()],
+        explicit_items: replaceMatch[2] ? [replaceMatch[2].trim()] : [],
+        exclusions_from_rules: replaceMatch[1] ? [replaceMatch[1].trim()] : [],
         source: 'whatsapp' as const,
       };
     }

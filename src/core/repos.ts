@@ -14,6 +14,8 @@ import type {
 export interface HouseholdRepo {
   get(householdId: string): Promise<HouseholdProfile | null>;
   put(profile: HouseholdProfile): Promise<HouseholdProfile>;
+  /** All seeded/created households — backs the (no-auth) persona switcher. */
+  listAll(): Promise<HouseholdProfile[]>;
 }
 
 export interface CatalogRepo {

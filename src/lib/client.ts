@@ -42,6 +42,42 @@ export interface IntentResult {
   parseFailed?: ParseFailed;
 }
 
+export interface HouseholdSummary {
+  household_id: string;
+  label: string;
+  members: number;
+  diet: string[];
+  monthly_budget_hint: number;
+  society_mode: boolean;
+}
+
+export interface SuggestionLine {
+  product_id: string;
+  name: string;
+  brand: string;
+  price_inr: number;
+  unit_size: string;
+  reason: string;
+  confidence: number;
+}
+
+export interface TripItemView {
+  product_id: string;
+  name: string;
+  category: string;
+  days_low: number;
+  days_mid: number;
+  days_high: number;
+  confidence: number;
+}
+
+export interface TripForecast {
+  days_until: number | null;
+  predicted_date: string | null;
+  item_count: number;
+  items: TripItemView[];
+}
+
 export const api = {
   getCatalog: () => getJson<ProductLite[]>('/api/catalog'),
   getDigest: () => getJson<DraftBasket | null>('/api/digest'),
@@ -79,6 +115,22 @@ export const api = {
   getOrders: () => getJson<Order[]>('/api/orders'),
   reorder: (orderId: string) => postJson<DraftBasket>('/api/basket/reorder', { order_id: orderId }),
   resolveBudget: (budgetInr: number) => postJson<DraftBasket>('/api/basket/resolve-budget', { budget_inr: budgetInr }),
+  listHouseholds: () =>
+    getJson<{ households: HouseholdSummary[]; active: string }>('/api/household/list'),
+  switchHousehold: (householdId: string) =>
+    postJson<{ active: string }>('/api/household/switch', { household_id: householdId }),
+  createHousehold: (input: {
+    name: string;
+    member_count: number;
+    diet: string[];
+    allergies: string[];
+  }) => postJson<{ household_id: string; profile: HouseholdProfile }>('/api/household/create', input),
+  applyPantryScan: (entries: { sku: string; state: 'plenty' | 'low' | 'none' }[]) =>
+    postJson<{ ok: boolean }>('/api/household/pantry-scan', { entries }),
+  getSuggestions: () => getJson<{ suggestions: SuggestionLine[] }>('/api/basket/suggestions'),
+  getTrip: () => getJson<TripForecast>('/api/trip'),
+  markEmpty: (productId: string) =>
+    postJson<{ ok: boolean }>('/api/pantry/mark-empty', { product_id: productId }),
   putHousehold: async (profile: HouseholdProfile): Promise<HouseholdProfile> => {
     const res = await fetch('/api/household', {
       method: 'PUT',

@@ -1,6 +1,7 @@
 // S2 — personalization header. Every value is a real field from the household
 // constitution (GET /api/household): member count, diet, allergies, brand
 // locks, and the monthly budget hint. No invented names.
+import { Home } from 'lucide-react';
 import type { HouseholdProfile } from '@/core/types';
 
 export function HouseholdHeader({ profile }: { profile: HouseholdProfile }) {
@@ -9,33 +10,30 @@ export function HouseholdHeader({ profile }: { profile: HouseholdProfile }) {
   const spend = profile.monthly_budget_hint.toLocaleString('en-IN');
 
   return (
-    <div style={{
-      background: '#F0F9FF',
-      border: '1px solid #BAE6FD',
-      borderRadius: '6px',
-      padding: '12px 16px',
-    }}>
-      <div style={{
-        fontSize: '13px',
-        fontWeight: '500',
-        color: '#0C4A6E',
-        marginBottom: '6px',
-      }}>
-        Your household
-      </div>
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '4px',
-        fontSize: '12px',
-        color: '#075985',
-      }}>
-        <span>
-          {members} {members === 1 ? 'member' : 'members'} · {profile.diet.join(', ')}
-          {profile.allergies.length > 0 ? ` · avoids ${profile.allergies.join(', ')}` : ''}
-        </span>
-        {usual && <span>Your usual: {usual}</span>}
-        <span>Typical spend ~₹{spend}/month</span>
+    <div className="swiss-card flex items-start gap-3">
+      <span
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-md"
+        style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}
+        aria-hidden
+      >
+        <Home className="h-[18px] w-[18px]" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="t-h3">Your household</div>
+        <dl className="mt-1.5 flex flex-col gap-1">
+          <div className="t-small t-muted">
+            {members} {members === 1 ? 'member' : 'members'} · {profile.diet.join(', ')}
+            {profile.allergies.length > 0 ? ` · avoids ${profile.allergies.join(', ')}` : ''}
+          </div>
+          {usual && (
+            <div className="t-small t-muted">
+              <span className="t-subtle">Your usual:</span> {usual}
+            </div>
+          )}
+          <div className="t-small t-muted">
+            <span className="t-subtle">Typical spend</span> ~₹{spend}/month
+          </div>
+        </dl>
       </div>
     </div>
   );

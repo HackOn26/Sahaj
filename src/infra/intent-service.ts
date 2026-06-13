@@ -115,7 +115,8 @@ export async function handleIntent(
       }
       
       // Remove item first
-      const exclusionPattern = parsed.exclusions_from_rules[0].toLowerCase();
+      const firstExclusion = parsed.exclusions_from_rules[0];
+      const exclusionPattern = firstExclusion ? firstExclusion.toLowerCase() : '';
       const products = await repos.catalog.listAll();
       const productMap = new Map(products.map(p => [p.product_id, p]));
       
@@ -156,7 +157,8 @@ export async function handleIntent(
       }
       
       // Remove items matching exclusion patterns
-      const exclusionPattern = parsed.exclusions_from_rules[0].toLowerCase();
+      const firstExclusionItem = parsed.exclusions_from_rules[0];
+      const exclusionPattern = firstExclusionItem ? firstExclusionItem.toLowerCase() : '';
       const products = await repos.catalog.listAll();
       const productMap = new Map(products.map(p => [p.product_id, p]));
       

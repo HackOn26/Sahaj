@@ -46,7 +46,7 @@ export interface PantryInput {
  * Per-gap rate observations: for each consecutive purchase pair, the earlier
  * pack's units consumed over the gap. Same-day pairs (gap 0) are skipped.
  */
-function gapObservations(sorted: PurchaseEvent[]): number[] {
+export function gapObservations(sorted: PurchaseEvent[]): number[] {
   const obs: number[] = [];
   for (let i = 1; i < sorted.length; i += 1) {
     const prev = sorted[i - 1];
@@ -115,8 +115,11 @@ export interface HouseholdPantryInput {
 
 /** Compute pantry states for every SKU the household has purchased at least once. */
 export function computeHouseholdPantry(input: HouseholdPantryInput): PantryState[] {
+  // Defensive: only this household's purchases count, even if the caller passes
+  // a shared multi-household event list.
   const bySku = new Map<string, PurchaseEvent[]>();
   for (const e of input.purchases) {
+    if (e.household_id !== input.household_id) continue;
     const list = bySku.get(e.product_id) ?? [];
     list.push(e);
     bySku.set(e.product_id, list);

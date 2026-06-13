@@ -121,6 +121,10 @@ export const HouseholdProfile = z.object({
   monthly_budget_hint: z.number(),
   category_criticality: z.record(z.string(), Criticality),
   autopilot: z.record(z.string(), AutopilotLevel),
+  /** Society mode — opt into pooled delivery for ₹0 delivery fee (simulated). */
+  society_mode: z.boolean().optional().default(false),
+  /** Display name for the household (powers the persona switcher). */
+  name: z.string().optional(),
 });
 export type HouseholdProfile = z.infer<typeof HouseholdProfile>;
 

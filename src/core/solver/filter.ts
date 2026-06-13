@@ -21,12 +21,36 @@ export function daysUntilExpiry(product: Product, now: Date): number | null {
   return (new Date(product.expiry_date).getTime() - now.getTime()) / DAY_MS;
 }
 
+/**
+ * Is a product acceptable for a household/mission that requires diet `d`?
+ * Diet is a COMPATIBILITY relation, not literal tag equality: an eggetarian
+ * eats vegetarian food plus eggs, a non-vegetarian eats anything, etc. The
+ * catalog tags pure-veg items ['vegetarian'], vegan items ['vegetarian','vegan'],
+ * and egg/meat items ['eggetarian','non_vegetarian'].
+ */
+export function dietAllows(d: Diet, tags: Diet[]): boolean {
+  switch (d) {
+    case 'vegan':
+      return tags.includes('vegan');
+    case 'vegetarian':
+      return tags.includes('vegetarian');
+    case 'jain':
+      // No jain-specific tags in the catalog — treat as vegetarian-minimum.
+      return tags.includes('jain') || tags.includes('vegetarian');
+    case 'eggetarian':
+      // Vegetarian food OR egg/non-veg items (the catalog can't split egg vs meat).
+      return tags.includes('vegetarian') || tags.includes('eggetarian');
+    case 'non_vegetarian':
+      return true; // eats everything
+  }
+}
+
 export function passesFilter(product: Product, ctx: FilterContext): boolean {
   if (product.stock_at_store <= 0) return false;
 
-  // Diet: product must carry every required dietary tag.
+  // Diet: product must be compatible with every required diet (household ∪ mission).
   for (const d of ctx.dietary) {
-    if (!product.diet_tags.includes(d)) return false;
+    if (!dietAllows(d, product.diet_tags)) return false;
   }
 
   // Allergens: product allergens must be disjoint from household allergies.

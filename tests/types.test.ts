@@ -14,7 +14,7 @@ describe('domain schemas', () => {
   it('validates a HouseholdProfile and rejects a bad substitution policy', () => {
     const valid = {
       household_id: 'home_001',
-      members: ['a'],
+      members: [{ user_id: 'a', name: 'A' }],
       diet: ['vegetarian'],
       allergies: ['peanut'],
       brand_locks: { milk: 'Amul Taaza' },

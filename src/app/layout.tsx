@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Nav } from '@/components/Nav';
+import { UserSwitcher } from '@/components/UserSwitcher';
+import { Logo } from '@/components/Logo';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sahaj',
+  title: 'Sahaj — effortless groceries',
   description: 'Push shopping for quick commerce — draft baskets that build themselves.',
 };
 
@@ -12,60 +15,36 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, padding: 0, minHeight: '100vh', background: '#EAEDED' }}>
-        <header style={{
-          background: '#131921',
-          padding: '0 20px',
-          height: '56px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '24px',
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          width: '100%',
-        }}>
-          {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{
-              color: '#FF9900',
-              fontSize: '18px',
-              fontWeight: '700',
-              letterSpacing: '-0.02em',
-            }}>
-              amazon
-            </span>
-            <span style={{
-              color: '#FFFFFF',
-              fontSize: '11px',
-              fontWeight: '500',
-              opacity: 0.7,
-              marginTop: '2px',
-            }}>
-              now
-            </span>
+      <body>
+        <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+          <div className="mx-auto grid h-14 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6">
+            {/* Wordmark */}
+            <Link
+              href="/"
+              className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label="Sahaj home"
+            >
+              <Logo />
+            </Link>
+
+            {/* Center nav — fills the middle column, links self-centered */}
+            <div className="hidden min-w-0 md:block">
+              <Nav centered />
+            </div>
+
+            {/* Right — household switcher */}
+            <div className="flex shrink-0 items-center justify-end gap-3">
+              <UserSwitcher />
+            </div>
           </div>
 
-          {/* Nav tabs */}
-          <div style={{ marginLeft: '8px' }}>
+          {/* Mobile nav row — horizontally scrollable, no overflow at 360px */}
+          <div className="border-t border-border px-2 py-1 md:hidden">
             <Nav />
           </div>
-
-          {/* Right: household pill */}
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: '8px' }}>
-            <span style={{
-              background: 'rgba(255,255,255,0.1)',
-              color: 'rgba(255,255,255,0.8)',
-              border: '1px solid rgba(255,255,255,0.15)',
-              borderRadius: '20px',
-              padding: '3px 10px',
-              fontSize: '12px',
-            }}>
-              3 members · vegetarian · 🚫 peanut
-            </span>
-          </div>
         </header>
-        <main>{children}</main>
+
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>
       </body>
     </html>
   );

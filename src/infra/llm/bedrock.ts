@@ -20,7 +20,7 @@ interface ClaudeRequest {
   anthropic_version: string;
   max_tokens: number;
   temperature?: number;
-  messages: Array<{ role: 'user' | 'assistant'; content: string | any[] }>;
+  messages: Array<{ role: 'user' | 'assistant'; content: string | unknown[] }>;
   system?: string;
 }
 
@@ -194,7 +194,11 @@ Output: {"rule":"avoid","target":{"category":"snacks","name_hint":"chips"},"reas
       throw new Error('Empty response from Bedrock');
     }
 
-    return responseBody.content[0].text;
+    const firstContent = responseBody.content[0];
+    if (!firstContent) {
+      throw new Error('Empty response from Bedrock');
+    }
+    return firstContent.text;
   }
 
   private async invokeClaudeVision(system: string, imageB64: string, maxTokens: number): Promise<string> {
@@ -241,7 +245,11 @@ Output: {"rule":"avoid","target":{"category":"snacks","name_hint":"chips"},"reas
       throw new Error('Empty vision response from Bedrock');
     }
 
-    return responseBody.content[0].text;
+    const firstVisionContent = responseBody.content[0];
+    if (!firstVisionContent) {
+      throw new Error('Empty vision response from Bedrock');
+    }
+    return firstVisionContent.text;
   }
 
   private parseFailed(reason: string, clarify: string): ParseFailed {

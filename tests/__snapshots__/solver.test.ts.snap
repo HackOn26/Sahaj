@@ -13,7 +13,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         "fresh": true,
         "in_stock": true,
       },
-      "confidence": 0.7999999999999999,
+      "confidence": 0.9999999999999999,
       "product_id": "p-popcorn-act2-butter-90g",
       "qty": 3,
       "slot": "movie_night.snack_main",
@@ -21,17 +21,17 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
       "swaps": [
         {
           "axis": "cheaper",
-          "delta_inr": -183,
-          "product_id": "f-chips-bingo-52-g",
+          "delta_inr": -240,
+          "product_id": "sku_10093",
         },
         {
           "axis": "premium",
-          "delta_inr": 54,
-          "product_id": "f-namkeen-lehar-400-g",
+          "delta_inr": 210,
+          "product_id": "sku_10536",
         },
       ],
       "warn": undefined,
-      "why": "Covers the main snack for 6. Fits ₹800.",
+      "why": "Covers the main snack for 6. Fits ₹800. You bought Act II 8×.",
     },
     {
       "channel": "add",
@@ -41,7 +41,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         "fresh": true,
         "in_stock": true,
       },
-      "confidence": 0.7999999999999999,
+      "confidence": 0.9999999999999999,
       "product_id": "p-soft_drink-coca-cola-2l",
       "qty": 1,
       "slot": "movie_night.beverage",
@@ -49,17 +49,17 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
       "swaps": [
         {
           "axis": "cheaper",
-          "delta_inr": -59,
-          "product_id": "f-soft_drink-limca-750-ml",
+          "delta_inr": -76,
+          "product_id": "sku_10030",
         },
         {
           "axis": "premium",
-          "delta_inr": 6,
-          "product_id": "f-soft_drink-sprite-2-l",
+          "delta_inr": 220,
+          "product_id": "sku_10501",
         },
       ],
       "warn": undefined,
-      "why": "Covers drinks for 6. Fits ₹800.",
+      "why": "Covers drinks for 6. Fits ₹800. You bought Coca-Cola 8×.",
     },
     {
       "channel": "add",
@@ -69,7 +69,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         "fresh": true,
         "in_stock": true,
       },
-      "confidence": 0.7,
+      "confidence": 0.9,
       "product_id": "p-chips-lays-classic-90g",
       "qty": 2,
       "slot": "movie_night.snack_secondary",
@@ -77,17 +77,17 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
       "swaps": [
         {
           "axis": "cheaper",
-          "delta_inr": -42,
-          "product_id": "f-chips-bingo-52-g",
+          "delta_inr": -80,
+          "product_id": "sku_11128",
         },
         {
           "axis": "premium",
-          "delta_inr": 12,
-          "product_id": "f-namkeen-balaji-200-g",
+          "delta_inr": 1800,
+          "product_id": "sku_10397",
         },
       ],
       "warn": undefined,
-      "why": "Covers a side snack for 6. Fits ₹800.",
+      "why": "Covers a side snack for 6. Fits ₹800. You bought Lay's 27×.",
     },
     {
       "channel": "add",
@@ -105,18 +105,13 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
       "swaps": [
         {
           "axis": "cheaper",
-          "delta_inr": -120,
-          "product_id": "f-chocolate-amul-regular-pack",
+          "delta_inr": -248,
+          "product_id": "sku_11382",
         },
         {
           "axis": "premium",
-          "delta_inr": 44,
-          "product_id": "f-dessert-gits-regular-pack",
-        },
-        {
-          "axis": "bigger_pack",
-          "delta_inr": 20,
-          "product_id": "f-chocolate-amul-family-pack",
+          "delta_inr": 1620,
+          "product_id": "sku_10397",
         },
       ],
       "warn": undefined,
