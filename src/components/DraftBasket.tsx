@@ -163,7 +163,7 @@ export function DraftBasket() {
   // S5 — the household's own recent purchases, not already in the basket.
   const recentProducts = useMemo<ProductLite[]>(() => {
     const seen = new Set<string>();
-    const lineIds = new Set(draft?.lines.map((l) => l.product_id) ?? []);
+    const lineIds = new Set(draft?.lines?.map((l) => l.product_id) ?? []);
     const out: ProductLite[] = [];
     for (let i = orders.length - 1; i >= 0 && out.length < 6; i -= 1) {
       const ord = orders[i];
@@ -180,17 +180,23 @@ export function DraftBasket() {
   }, [orders, catalog, draft]);
 
   return (
-    <div style={{ background: '#EAEDED', minHeight: 'calc(100vh - 56px)', padding: '16px 20px' }}>
+    <div style={{
+      width: '100%',
+      background: '#EAEDED',
+      minHeight: 'calc(100vh - 56px)',
+    }}>
       <div style={{
-        display: 'grid',
-        gridTemplateColumns: isDesktop ? '1fr 420px' : '1fr',
-        minHeight: '100vh',
-        maxWidth: '1200px',
+        maxWidth: '1400px',
         margin: '0 auto',
-        gap: '20px',
+        padding: '16px 20px',
       }}>
-        {/* Left: main content */}
-        <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: isDesktop ? '1fr 420px' : '1fr',
+          gap: '20px',
+        }}>
+          {/* Left: main content */}
+          <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
       <div>
         <h1 style={{
           fontSize: '24px',
@@ -626,6 +632,7 @@ export function DraftBasket() {
       </aside>
     )}
   </div>
+</div>
 </div>
   );
 }
