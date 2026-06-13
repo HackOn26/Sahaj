@@ -662,7 +662,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
         marginBottom: '4px',
       }}>
         <span style={{
-          fontSize: '15px',
+          fontSize: '16px',
           fontWeight: '500',
           color: '#0F1111',
           flex: 1,
@@ -671,7 +671,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
           {name(line.product_id)}
         </span>
         <span style={{
-          fontSize: '16px',
+          fontSize: '18px',
           fontWeight: '700',
           color: '#0F1111',
           fontVariantNumeric: 'tabular-nums',
@@ -692,7 +692,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
           display: 'inline-flex',
           alignItems: 'center',
           gap: '4px',
-          fontSize: '12px',
+          fontSize: '13px',
           color: line.confidence >= 80
             ? '#067D62'
             : line.confidence >= 60
@@ -808,7 +808,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
           border: '1px solid #FAC775',
           borderRadius: '3px',
           padding: '2px 8px',
-          fontSize: '12px',
+          fontSize: '13px',
           fontWeight: '500',
         }}>
           ⚡ 10 minutes
@@ -820,7 +820,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             border: '1px solid #B8E8CC',
             borderRadius: '3px',
             padding: '2px 8px',
-            fontSize: '12px',
+            fontSize: '13px',
             fontWeight: '500',
           }}>
             ✓ In stock
@@ -833,7 +833,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             border: '1px solid #B8E8CC',
             borderRadius: '3px',
             padding: '2px 8px',
-            fontSize: '12px',
+            fontSize: '13px',
             fontWeight: '500',
           }}>
             ✓ Allergy-safe
@@ -846,7 +846,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             border: '1px solid #B8E8CC',
             borderRadius: '3px',
             padding: '2px 8px',
-            fontSize: '12px',
+            fontSize: '13px',
             fontWeight: '500',
           }}>
             ✓ Fresh
@@ -870,7 +870,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             border: 'none',
             padding: 0,
             cursor: 'pointer',
-            fontSize: '13px',
+            fontSize: '14px',
             color: '#565959',
           }}
         >
@@ -893,7 +893,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
                 border: '1px solid #D5D9D9',
                 borderRadius: '4px',
                 padding: '4px 10px',
-                fontSize: '12px',
+                fontSize: '13px',
                 color: '#0F1111',
                 cursor: disabled ? 'not-allowed' : 'pointer',
               }}
