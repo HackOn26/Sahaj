@@ -222,12 +222,12 @@ export function DraftBasket() {
 
       {error && (
         <div role="alert" style={{
-          padding: 'var(--space-3)',
-          background: 'var(--status-danger-bg)',
-          borderLeft: '3px solid var(--status-danger-text)',
-          borderRadius: 'var(--radius-md)',
-          fontSize: '13px',
-          color: 'var(--status-danger-text)',
+          padding: '12px 16px',
+          background: '#FEF2F2',
+          borderLeft: '3px solid #CC0C39',
+          borderRadius: '6px',
+          fontSize: '14px',
+          color: '#CC0C39',
         }}>
           {error}
         </div>
