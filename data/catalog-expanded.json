@@ -1,0 +1,2259 @@
+{
+  "products": [
+    {
+      "product_id": "sku_1000",
+      "name": "Amul Taaza Toned Milk",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "milk",
+      "price_inr": 28,
+      "mrp": 30,
+      "unit_size": "500ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Amul Amul Taaza Toned Milk - 500ml",
+      "keywords": [
+        "amul taaza toned milk",
+        "amul",
+        "milk"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.milk"
+      ],
+      "rating": 4.5,
+      "review_count": 1795,
+      "stock_at_store": 84
+    },
+    {
+      "product_id": "sku_1001",
+      "name": "Amul Gold Full Cream",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "milk",
+      "price_inr": 32,
+      "mrp": 34,
+      "unit_size": "500ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Gold Full Cream - 500ml",
+      "keywords": [
+        "amul gold full cream",
+        "amul",
+        "milk"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.milk"
+      ],
+      "rating": 4.6,
+      "review_count": 128,
+      "stock_at_store": 172
+    },
+    {
+      "product_id": "sku_1002",
+      "name": "Mother Dairy Toned",
+      "brand": "Mother Dairy",
+      "category": "dairy",
+      "subcategory": "milk",
+      "price_inr": 27,
+      "mrp": 29,
+      "unit_size": "500ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Mother Dairy Mother Dairy Toned - 500ml",
+      "keywords": [
+        "mother dairy toned",
+        "mother dairy",
+        "milk"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.milk"
+      ],
+      "rating": 4.7,
+      "review_count": 450,
+      "stock_at_store": 140
+    },
+    {
+      "product_id": "sku_1003",
+      "name": "Mother Dairy Full Cream",
+      "brand": "Mother Dairy",
+      "category": "dairy",
+      "subcategory": "milk",
+      "price_inr": 31,
+      "mrp": 33,
+      "unit_size": "500ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Mother Dairy Mother Dairy Full Cream - 500ml",
+      "keywords": [
+        "mother dairy full cream",
+        "mother dairy",
+        "milk"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.milk"
+      ],
+      "rating": 4.2,
+      "review_count": 376,
+      "stock_at_store": 105
+    },
+    {
+      "product_id": "sku_1004",
+      "name": "Nestle Everyday Dairy Whitener",
+      "brand": "Nestle",
+      "category": "dairy",
+      "subcategory": "milk_powder",
+      "price_inr": 185,
+      "mrp": 190,
+      "unit_size": "400g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Nestle Nestle Everyday Dairy Whitener - 400g",
+      "keywords": [
+        "nestle everyday dairy whitener",
+        "nestle",
+        "milk powder"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.milk_powder"
+      ],
+      "rating": 4.1,
+      "review_count": 742,
+      "stock_at_store": 157
+    },
+    {
+      "product_id": "sku_1005",
+      "name": "Amul Malai Fresh Cream",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "cream",
+      "price_inr": 50,
+      "mrp": 52,
+      "unit_size": "200ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Malai Fresh Cream - 200ml",
+      "keywords": [
+        "amul malai fresh cream",
+        "amul",
+        "cream"
+      ],
+      "typical_shelf_life_days": 5,
+      "need_slots": [
+        "general.cream"
+      ],
+      "rating": 4.3,
+      "review_count": 340,
+      "stock_at_store": 114
+    },
+    {
+      "product_id": "sku_1006",
+      "name": "Amul Butter Salted",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "butter",
+      "price_inr": 56,
+      "mrp": 58,
+      "unit_size": "100g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Butter Salted - 100g",
+      "keywords": [
+        "amul butter salted",
+        "amul",
+        "butter"
+      ],
+      "typical_shelf_life_days": 30,
+      "need_slots": [
+        "general.butter"
+      ],
+      "rating": 4.3,
+      "review_count": 2395,
+      "stock_at_store": 98
+    },
+    {
+      "product_id": "sku_1007",
+      "name": "Amul Butter Unsalted",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "butter",
+      "price_inr": 58,
+      "mrp": 60,
+      "unit_size": "100g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Butter Unsalted - 100g",
+      "keywords": [
+        "amul butter unsalted",
+        "amul",
+        "butter"
+      ],
+      "typical_shelf_life_days": 30,
+      "need_slots": [
+        "general.butter"
+      ],
+      "rating": 4.2,
+      "review_count": 2018,
+      "stock_at_store": 152
+    },
+    {
+      "product_id": "sku_1008",
+      "name": "Britannia Cheese Slices",
+      "brand": "Britannia",
+      "category": "dairy",
+      "subcategory": "cheese",
+      "price_inr": 135,
+      "mrp": 140,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Britannia Britannia Cheese Slices - 200g",
+      "keywords": [
+        "britannia cheese slices",
+        "britannia",
+        "cheese"
+      ],
+      "typical_shelf_life_days": 60,
+      "need_slots": [
+        "general.cheese"
+      ],
+      "rating": 4.5,
+      "review_count": 107,
+      "stock_at_store": 63
+    },
+    {
+      "product_id": "sku_1009",
+      "name": "Amul Cheese Cubes",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "cheese",
+      "price_inr": 145,
+      "mrp": 150,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Cheese Cubes - 200g",
+      "keywords": [
+        "amul cheese cubes",
+        "amul",
+        "cheese"
+      ],
+      "typical_shelf_life_days": 60,
+      "need_slots": [
+        "general.cheese"
+      ],
+      "rating": 4.1,
+      "review_count": 1408,
+      "stock_at_store": 132
+    },
+    {
+      "product_id": "sku_1010",
+      "name": "Amul Fresh Paneer",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "paneer",
+      "price_inr": 90,
+      "mrp": 95,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Fresh Paneer - 200g",
+      "keywords": [
+        "amul fresh paneer",
+        "amul",
+        "paneer"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.paneer"
+      ],
+      "rating": 4.6,
+      "review_count": 1665,
+      "stock_at_store": 148
+    },
+    {
+      "product_id": "sku_1011",
+      "name": "Mother Dairy Paneer",
+      "brand": "Mother Dairy",
+      "category": "dairy",
+      "subcategory": "paneer",
+      "price_inr": 88,
+      "mrp": 92,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Mother Dairy Mother Dairy Paneer - 200g",
+      "keywords": [
+        "mother dairy paneer",
+        "mother dairy",
+        "paneer"
+      ],
+      "typical_shelf_life_days": 3,
+      "need_slots": [
+        "general.paneer"
+      ],
+      "rating": 4.6,
+      "review_count": 2233,
+      "stock_at_store": 101
+    },
+    {
+      "product_id": "sku_1012",
+      "name": "Amul Masti Dahi",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "curd",
+      "price_inr": 25,
+      "mrp": 28,
+      "unit_size": "400g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Masti Dahi - 400g",
+      "keywords": [
+        "amul masti dahi",
+        "amul",
+        "curd"
+      ],
+      "typical_shelf_life_days": 5,
+      "need_slots": [
+        "general.curd"
+      ],
+      "rating": 4.2,
+      "review_count": 1862,
+      "stock_at_store": 107
+    },
+    {
+      "product_id": "sku_1013",
+      "name": "Mother Dairy Dahi",
+      "brand": "Mother Dairy",
+      "category": "dairy",
+      "subcategory": "curd",
+      "price_inr": 24,
+      "mrp": 27,
+      "unit_size": "400g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Mother Dairy Mother Dairy Dahi - 400g",
+      "keywords": [
+        "mother dairy dahi",
+        "mother dairy",
+        "curd"
+      ],
+      "typical_shelf_life_days": 5,
+      "need_slots": [
+        "general.curd"
+      ],
+      "rating": 4.3,
+      "review_count": 2049,
+      "stock_at_store": 170
+    },
+    {
+      "product_id": "sku_1014",
+      "name": "Amul Lassi Sweet",
+      "brand": "Amul",
+      "category": "dairy",
+      "subcategory": "lassi",
+      "price_inr": 20,
+      "mrp": 22,
+      "unit_size": "200ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Amul Amul Lassi Sweet - 200ml",
+      "keywords": [
+        "amul lassi sweet",
+        "amul",
+        "lassi"
+      ],
+      "typical_shelf_life_days": 7,
+      "need_slots": [
+        "general.lassi"
+      ],
+      "rating": 4.4,
+      "review_count": 872,
+      "stock_at_store": 33
+    },
+    {
+      "product_id": "sku_1015",
+      "name": "Coca-Cola",
+      "brand": "Coca-Cola",
+      "category": "beverages",
+      "subcategory": "cola",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Coca-Cola Coca-Cola - 750ml",
+      "keywords": [
+        "coca-cola",
+        "coca-cola",
+        "cola"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.cola"
+      ],
+      "rating": 4.4,
+      "review_count": 1404,
+      "stock_at_store": 120
+    },
+    {
+      "product_id": "sku_1016",
+      "name": "Pepsi",
+      "brand": "Pepsi",
+      "category": "beverages",
+      "subcategory": "cola",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Pepsi Pepsi - 750ml",
+      "keywords": [
+        "pepsi",
+        "pepsi",
+        "cola"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.cola"
+      ],
+      "rating": 4.1,
+      "review_count": 438,
+      "stock_at_store": 195
+    },
+    {
+      "product_id": "sku_1017",
+      "name": "Thums Up",
+      "brand": "Thums Up",
+      "category": "beverages",
+      "subcategory": "cola",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Thums Up Thums Up - 750ml",
+      "keywords": [
+        "thums up",
+        "thums up",
+        "cola"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.cola"
+      ],
+      "rating": 4.2,
+      "review_count": 2286,
+      "stock_at_store": 90
+    },
+    {
+      "product_id": "sku_1018",
+      "name": "Sprite",
+      "brand": "Sprite",
+      "category": "beverages",
+      "subcategory": "lemon_lime",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Sprite Sprite - 750ml",
+      "keywords": [
+        "sprite",
+        "sprite",
+        "lemon lime"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.lemon_lime"
+      ],
+      "rating": 4.6,
+      "review_count": 280,
+      "stock_at_store": 106
+    },
+    {
+      "product_id": "sku_1019",
+      "name": "Fanta Orange",
+      "brand": "Fanta",
+      "category": "beverages",
+      "subcategory": "orange",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Fanta Fanta Orange - 750ml",
+      "keywords": [
+        "fanta orange",
+        "fanta",
+        "orange"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.orange"
+      ],
+      "rating": 3.8,
+      "review_count": 2120,
+      "stock_at_store": 195
+    },
+    {
+      "product_id": "sku_1020",
+      "name": "Limca",
+      "brand": "Limca",
+      "category": "beverages",
+      "subcategory": "lemon",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "750ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Limca Limca - 750ml",
+      "keywords": [
+        "limca",
+        "limca",
+        "lemon"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.lemon"
+      ],
+      "rating": 4.0,
+      "review_count": 2078,
+      "stock_at_store": 29
+    },
+    {
+      "product_id": "sku_1021",
+      "name": "Real Mango Juice",
+      "brand": "Real",
+      "category": "beverages",
+      "subcategory": "juice",
+      "price_inr": 90,
+      "mrp": 95,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Real Real Mango Juice - 1L",
+      "keywords": [
+        "real mango juice",
+        "real",
+        "juice"
+      ],
+      "typical_shelf_life_days": 30,
+      "need_slots": [
+        "general.juice"
+      ],
+      "rating": 4.3,
+      "review_count": 813,
+      "stock_at_store": 73
+    },
+    {
+      "product_id": "sku_1022",
+      "name": "Tropicana Mixed Fruit",
+      "brand": "Tropicana",
+      "category": "beverages",
+      "subcategory": "juice",
+      "price_inr": 95,
+      "mrp": 100,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Tropicana Tropicana Mixed Fruit - 1L",
+      "keywords": [
+        "tropicana mixed fruit",
+        "tropicana",
+        "juice"
+      ],
+      "typical_shelf_life_days": 30,
+      "need_slots": [
+        "general.juice"
+      ],
+      "rating": 3.8,
+      "review_count": 2424,
+      "stock_at_store": 176
+    },
+    {
+      "product_id": "sku_1023",
+      "name": "Frooti Mango",
+      "brand": "Frooti",
+      "category": "beverages",
+      "subcategory": "juice",
+      "price_inr": 20,
+      "mrp": 22,
+      "unit_size": "250ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Frooti Frooti Mango - 250ml",
+      "keywords": [
+        "frooti mango",
+        "frooti",
+        "juice"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.juice"
+      ],
+      "rating": 4.6,
+      "review_count": 618,
+      "stock_at_store": 94
+    },
+    {
+      "product_id": "sku_1024",
+      "name": "Maaza Mango",
+      "brand": "Maaza",
+      "category": "beverages",
+      "subcategory": "juice",
+      "price_inr": 20,
+      "mrp": 22,
+      "unit_size": "250ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Maaza Maaza Mango - 250ml",
+      "keywords": [
+        "maaza mango",
+        "maaza",
+        "juice"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.juice"
+      ],
+      "rating": 3.9,
+      "review_count": 618,
+      "stock_at_store": 147
+    },
+    {
+      "product_id": "sku_1025",
+      "name": "Red Bull",
+      "brand": "Red Bull",
+      "category": "beverages",
+      "subcategory": "energy",
+      "price_inr": 125,
+      "mrp": 130,
+      "unit_size": "250ml",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Red Bull Red Bull - 250ml",
+      "keywords": [
+        "red bull",
+        "red bull",
+        "energy"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.energy"
+      ],
+      "rating": 4.3,
+      "review_count": 466,
+      "stock_at_store": 186
+    },
+    {
+      "product_id": "sku_1026",
+      "name": "Bournvita",
+      "brand": "Cadbury",
+      "category": "beverages",
+      "subcategory": "health_drink",
+      "price_inr": 285,
+      "mrp": 295,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Cadbury Bournvita - 500g",
+      "keywords": [
+        "bournvita",
+        "cadbury",
+        "health drink"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.health_drink"
+      ],
+      "rating": 4.3,
+      "review_count": 1778,
+      "stock_at_store": 198
+    },
+    {
+      "product_id": "sku_1027",
+      "name": "Horlicks Classic",
+      "brand": "Horlicks",
+      "category": "beverages",
+      "subcategory": "health_drink",
+      "price_inr": 290,
+      "mrp": 300,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Horlicks Horlicks Classic - 500g",
+      "keywords": [
+        "horlicks classic",
+        "horlicks",
+        "health drink"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.health_drink"
+      ],
+      "rating": 4.7,
+      "review_count": 789,
+      "stock_at_store": 71
+    },
+    {
+      "product_id": "sku_1028",
+      "name": "Complan Nutrition",
+      "brand": "Complan",
+      "category": "beverages",
+      "subcategory": "health_drink",
+      "price_inr": 320,
+      "mrp": 330,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Complan Complan Nutrition - 500g",
+      "keywords": [
+        "complan nutrition",
+        "complan",
+        "health drink"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.health_drink"
+      ],
+      "rating": 3.9,
+      "review_count": 485,
+      "stock_at_store": 196
+    },
+    {
+      "product_id": "sku_1029",
+      "name": "Aashirvaad Atta",
+      "brand": "Aashirvaad",
+      "category": "staples",
+      "subcategory": "flour",
+      "price_inr": 270,
+      "mrp": 280,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Aashirvaad Aashirvaad Atta - 5kg",
+      "keywords": [
+        "aashirvaad atta",
+        "aashirvaad",
+        "flour"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.flour"
+      ],
+      "rating": 4.0,
+      "review_count": 1494,
+      "stock_at_store": 79
+    },
+    {
+      "product_id": "sku_1030",
+      "name": "Pillsbury Chakki Fresh",
+      "brand": "Pillsbury",
+      "category": "staples",
+      "subcategory": "flour",
+      "price_inr": 265,
+      "mrp": 275,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Pillsbury Pillsbury Chakki Fresh - 5kg",
+      "keywords": [
+        "pillsbury chakki fresh",
+        "pillsbury",
+        "flour"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.flour"
+      ],
+      "rating": 4.2,
+      "review_count": 2379,
+      "stock_at_store": 163
+    },
+    {
+      "product_id": "sku_1031",
+      "name": "Annapurna Atta",
+      "brand": "Annapurna",
+      "category": "staples",
+      "subcategory": "flour",
+      "price_inr": 260,
+      "mrp": 270,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Annapurna Annapurna Atta - 5kg",
+      "keywords": [
+        "annapurna atta",
+        "annapurna",
+        "flour"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.flour"
+      ],
+      "rating": 4.4,
+      "review_count": 1162,
+      "stock_at_store": 62
+    },
+    {
+      "product_id": "sku_1032",
+      "name": "Nature Fresh Atta",
+      "brand": "Nature Fresh",
+      "category": "staples",
+      "subcategory": "flour",
+      "price_inr": 255,
+      "mrp": 265,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Nature Fresh Nature Fresh Atta - 5kg",
+      "keywords": [
+        "nature fresh atta",
+        "nature fresh",
+        "flour"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.flour"
+      ],
+      "rating": 4.8,
+      "review_count": 138,
+      "stock_at_store": 36
+    },
+    {
+      "product_id": "sku_1033",
+      "name": "Aashirvaad Multigrain",
+      "brand": "Aashirvaad",
+      "category": "staples",
+      "subcategory": "flour",
+      "price_inr": 310,
+      "mrp": 320,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Aashirvaad Aashirvaad Multigrain - 5kg",
+      "keywords": [
+        "aashirvaad multigrain",
+        "aashirvaad",
+        "flour"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.flour"
+      ],
+      "rating": 4.3,
+      "review_count": 751,
+      "stock_at_store": 107
+    },
+    {
+      "product_id": "sku_1034",
+      "name": "India Gate Basmati",
+      "brand": "India Gate",
+      "category": "staples",
+      "subcategory": "rice",
+      "price_inr": 450,
+      "mrp": 470,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "India Gate India Gate Basmati - 5kg",
+      "keywords": [
+        "india gate basmati",
+        "india gate",
+        "rice"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.rice"
+      ],
+      "rating": 4.6,
+      "review_count": 2463,
+      "stock_at_store": 36
+    },
+    {
+      "product_id": "sku_1035",
+      "name": "Daawat Basmati",
+      "brand": "Daawat",
+      "category": "staples",
+      "subcategory": "rice",
+      "price_inr": 480,
+      "mrp": 500,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Daawat Daawat Basmati - 5kg",
+      "keywords": [
+        "daawat basmati",
+        "daawat",
+        "rice"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.rice"
+      ],
+      "rating": 4.2,
+      "review_count": 831,
+      "stock_at_store": 118
+    },
+    {
+      "product_id": "sku_1036",
+      "name": "Fortune Basmati",
+      "brand": "Fortune",
+      "category": "staples",
+      "subcategory": "rice",
+      "price_inr": 440,
+      "mrp": 460,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Fortune Fortune Basmati - 5kg",
+      "keywords": [
+        "fortune basmati",
+        "fortune",
+        "rice"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.rice"
+      ],
+      "rating": 3.9,
+      "review_count": 2316,
+      "stock_at_store": 158
+    },
+    {
+      "product_id": "sku_1037",
+      "name": "Kohinoor Basmati",
+      "brand": "Kohinoor",
+      "category": "staples",
+      "subcategory": "rice",
+      "price_inr": 490,
+      "mrp": 510,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Kohinoor Kohinoor Basmati - 5kg",
+      "keywords": [
+        "kohinoor basmati",
+        "kohinoor",
+        "rice"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.rice"
+      ],
+      "rating": 4.1,
+      "review_count": 1926,
+      "stock_at_store": 169
+    },
+    {
+      "product_id": "sku_1038",
+      "name": "Sona Masoori Rice",
+      "brand": "India Gate",
+      "category": "staples",
+      "subcategory": "rice",
+      "price_inr": 280,
+      "mrp": 295,
+      "unit_size": "5kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "India Gate Sona Masoori Rice - 5kg",
+      "keywords": [
+        "sona masoori rice",
+        "india gate",
+        "rice"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.rice"
+      ],
+      "rating": 4.5,
+      "review_count": 450,
+      "stock_at_store": 27
+    },
+    {
+      "product_id": "sku_1039",
+      "name": "Tata Sampann Toor Dal",
+      "brand": "Tata Sampann",
+      "category": "staples",
+      "subcategory": "dal",
+      "price_inr": 180,
+      "mrp": 190,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Sampann Tata Sampann Toor Dal - 1kg",
+      "keywords": [
+        "tata sampann toor dal",
+        "tata sampann",
+        "dal"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dal"
+      ],
+      "rating": 4.3,
+      "review_count": 1864,
+      "stock_at_store": 54
+    },
+    {
+      "product_id": "sku_1040",
+      "name": "Tata Sampann Moong Dal",
+      "brand": "Tata Sampann",
+      "category": "staples",
+      "subcategory": "dal",
+      "price_inr": 160,
+      "mrp": 170,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Sampann Tata Sampann Moong Dal - 1kg",
+      "keywords": [
+        "tata sampann moong dal",
+        "tata sampann",
+        "dal"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dal"
+      ],
+      "rating": 4.0,
+      "review_count": 2307,
+      "stock_at_store": 61
+    },
+    {
+      "product_id": "sku_1041",
+      "name": "Tata Sampann Masoor Dal",
+      "brand": "Tata Sampann",
+      "category": "staples",
+      "subcategory": "dal",
+      "price_inr": 140,
+      "mrp": 150,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Sampann Tata Sampann Masoor Dal - 1kg",
+      "keywords": [
+        "tata sampann masoor dal",
+        "tata sampann",
+        "dal"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dal"
+      ],
+      "rating": 3.8,
+      "review_count": 1086,
+      "stock_at_store": 200
+    },
+    {
+      "product_id": "sku_1042",
+      "name": "Tata Sampann Chana Dal",
+      "brand": "Tata Sampann",
+      "category": "staples",
+      "subcategory": "dal",
+      "price_inr": 150,
+      "mrp": 160,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Sampann Tata Sampann Chana Dal - 1kg",
+      "keywords": [
+        "tata sampann chana dal",
+        "tata sampann",
+        "dal"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dal"
+      ],
+      "rating": 4.7,
+      "review_count": 1345,
+      "stock_at_store": 68
+    },
+    {
+      "product_id": "sku_1043",
+      "name": "Tata Sampann Urad Dal",
+      "brand": "Tata Sampann",
+      "category": "staples",
+      "subcategory": "dal",
+      "price_inr": 165,
+      "mrp": 175,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Sampann Tata Sampann Urad Dal - 1kg",
+      "keywords": [
+        "tata sampann urad dal",
+        "tata sampann",
+        "dal"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dal"
+      ],
+      "rating": 4.2,
+      "review_count": 743,
+      "stock_at_store": 199
+    },
+    {
+      "product_id": "sku_1044",
+      "name": "Fortune Sunflower Oil",
+      "brand": "Fortune",
+      "category": "staples",
+      "subcategory": "oil",
+      "price_inr": 210,
+      "mrp": 220,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Fortune Fortune Sunflower Oil - 1L",
+      "keywords": [
+        "fortune sunflower oil",
+        "fortune",
+        "oil"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.oil"
+      ],
+      "rating": 4.3,
+      "review_count": 1143,
+      "stock_at_store": 163
+    },
+    {
+      "product_id": "sku_1045",
+      "name": "Saffola Gold Oil",
+      "brand": "Saffola",
+      "category": "staples",
+      "subcategory": "oil",
+      "price_inr": 245,
+      "mrp": 255,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Saffola Saffola Gold Oil - 1L",
+      "keywords": [
+        "saffola gold oil",
+        "saffola",
+        "oil"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.oil"
+      ],
+      "rating": 4.8,
+      "review_count": 297,
+      "stock_at_store": 82
+    },
+    {
+      "product_id": "sku_1046",
+      "name": "Sundrop Sunflower Oil",
+      "brand": "Sundrop",
+      "category": "staples",
+      "subcategory": "oil",
+      "price_inr": 205,
+      "mrp": 215,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Sundrop Sundrop Sunflower Oil - 1L",
+      "keywords": [
+        "sundrop sunflower oil",
+        "sundrop",
+        "oil"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.oil"
+      ],
+      "rating": 3.9,
+      "review_count": 1277,
+      "stock_at_store": 142
+    },
+    {
+      "product_id": "sku_1047",
+      "name": "Dhara Mustard Oil",
+      "brand": "Dhara",
+      "category": "staples",
+      "subcategory": "oil",
+      "price_inr": 190,
+      "mrp": 200,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "allergen_tags": [],
+      "description": "Dhara Dhara Mustard Oil - 1L",
+      "keywords": [
+        "dhara mustard oil",
+        "dhara",
+        "oil"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.oil"
+      ],
+      "rating": 4.4,
+      "review_count": 1462,
+      "stock_at_store": 34
+    },
+    {
+      "product_id": "sku_1048",
+      "name": "Fortune Rice Bran Oil",
+      "brand": "Fortune",
+      "category": "staples",
+      "subcategory": "oil",
+      "price_inr": 235,
+      "mrp": 245,
+      "unit_size": "1L",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Fortune Fortune Rice Bran Oil - 1L",
+      "keywords": [
+        "fortune rice bran oil",
+        "fortune",
+        "oil"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.oil"
+      ],
+      "rating": 4.2,
+      "review_count": 257,
+      "stock_at_store": 66
+    },
+    {
+      "product_id": "sku_1049",
+      "name": "Tata Salt",
+      "brand": "Tata",
+      "category": "staples",
+      "subcategory": "salt",
+      "price_inr": 24,
+      "mrp": 26,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Tata Tata Salt - 1kg",
+      "keywords": [
+        "tata salt",
+        "tata",
+        "salt"
+      ],
+      "typical_shelf_life_days": 730,
+      "need_slots": [
+        "general.salt"
+      ],
+      "rating": 4.3,
+      "review_count": 453,
+      "stock_at_store": 152
+    },
+    {
+      "product_id": "sku_1050",
+      "name": "Catch Table Salt",
+      "brand": "Catch",
+      "category": "staples",
+      "subcategory": "salt",
+      "price_inr": 22,
+      "mrp": 25,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Catch Catch Table Salt - 1kg",
+      "keywords": [
+        "catch table salt",
+        "catch",
+        "salt"
+      ],
+      "typical_shelf_life_days": 730,
+      "need_slots": [
+        "general.salt"
+      ],
+      "rating": 3.8,
+      "review_count": 1688,
+      "stock_at_store": 162
+    },
+    {
+      "product_id": "sku_1051",
+      "name": "Annapurna Salt",
+      "brand": "Annapurna",
+      "category": "staples",
+      "subcategory": "salt",
+      "price_inr": 20,
+      "mrp": 23,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Annapurna Annapurna Salt - 1kg",
+      "keywords": [
+        "annapurna salt",
+        "annapurna",
+        "salt"
+      ],
+      "typical_shelf_life_days": 730,
+      "need_slots": [
+        "general.salt"
+      ],
+      "rating": 4.0,
+      "review_count": 1509,
+      "stock_at_store": 110
+    },
+    {
+      "product_id": "sku_1052",
+      "name": "Madhur Pure Sugar",
+      "brand": "Madhur",
+      "category": "staples",
+      "subcategory": "sugar",
+      "price_inr": 45,
+      "mrp": 48,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Madhur Madhur Pure Sugar - 1kg",
+      "keywords": [
+        "madhur pure sugar",
+        "madhur",
+        "sugar"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.sugar"
+      ],
+      "rating": 4.6,
+      "review_count": 1648,
+      "stock_at_store": 163
+    },
+    {
+      "product_id": "sku_1053",
+      "name": "Dhampure Sugar",
+      "brand": "Dhampure",
+      "category": "staples",
+      "subcategory": "sugar",
+      "price_inr": 44,
+      "mrp": 47,
+      "unit_size": "1kg",
+      "diet_tags": [
+        "vegetarian",
+        "vegan",
+        "jain"
+      ],
+      "allergen_tags": [],
+      "description": "Dhampure Dhampure Sugar - 1kg",
+      "keywords": [
+        "dhampure sugar",
+        "dhampure",
+        "sugar"
+      ],
+      "typical_shelf_life_days": 365,
+      "need_slots": [
+        "general.sugar"
+      ],
+      "rating": 4.4,
+      "review_count": 159,
+      "stock_at_store": 163
+    },
+    {
+      "product_id": "sku_1054",
+      "name": "Lays Classic Salted",
+      "brand": "Lays",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 20,
+      "mrp": 20,
+      "unit_size": "52g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Lays Lays Classic Salted - 52g",
+      "keywords": [
+        "lays classic salted",
+        "lays",
+        "chips"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.2,
+      "review_count": 631,
+      "stock_at_store": 170
+    },
+    {
+      "product_id": "sku_1055",
+      "name": "Lays Magic Masala",
+      "brand": "Lays",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 20,
+      "mrp": 20,
+      "unit_size": "52g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Lays Lays Magic Masala - 52g",
+      "keywords": [
+        "lays magic masala",
+        "lays",
+        "chips"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.0,
+      "review_count": 1742,
+      "stock_at_store": 94
+    },
+    {
+      "product_id": "sku_1056",
+      "name": "Kurkure Masala Munch",
+      "brand": "Kurkure",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 20,
+      "mrp": 20,
+      "unit_size": "85g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Kurkure Kurkure Masala Munch - 85g",
+      "keywords": [
+        "kurkure masala munch",
+        "kurkure",
+        "chips"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.8,
+      "review_count": 1376,
+      "stock_at_store": 131
+    },
+    {
+      "product_id": "sku_1057",
+      "name": "Bingo Mad Angles",
+      "brand": "Bingo",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 20,
+      "mrp": 20,
+      "unit_size": "72g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Bingo Bingo Mad Angles - 72g",
+      "keywords": [
+        "bingo mad angles",
+        "bingo",
+        "chips"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.1,
+      "review_count": 1176,
+      "stock_at_store": 198
+    },
+    {
+      "product_id": "sku_1058",
+      "name": "Uncle Chips Spicy",
+      "brand": "Uncle Chips",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 10,
+      "mrp": 10,
+      "unit_size": "55g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Uncle Chips Uncle Chips Spicy - 55g",
+      "keywords": [
+        "uncle chips spicy",
+        "uncle chips",
+        "chips"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.6,
+      "review_count": 1270,
+      "stock_at_store": 130
+    },
+    {
+      "product_id": "sku_1059",
+      "name": "Pringles Original",
+      "brand": "Pringles",
+      "category": "snacks",
+      "subcategory": "chips",
+      "price_inr": 85,
+      "mrp": 90,
+      "unit_size": "107g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Pringles Pringles Original - 107g",
+      "keywords": [
+        "pringles original",
+        "pringles",
+        "chips"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chips"
+      ],
+      "rating": 4.4,
+      "review_count": 537,
+      "stock_at_store": 135
+    },
+    {
+      "product_id": "sku_1060",
+      "name": "Haldirams Aloo Bhujia",
+      "brand": "Haldirams",
+      "category": "snacks",
+      "subcategory": "namkeen",
+      "price_inr": 50,
+      "mrp": 52,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Haldirams Haldirams Aloo Bhujia - 200g",
+      "keywords": [
+        "haldirams aloo bhujia",
+        "haldirams",
+        "namkeen"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.namkeen"
+      ],
+      "rating": 4.4,
+      "review_count": 740,
+      "stock_at_store": 23
+    },
+    {
+      "product_id": "sku_1061",
+      "name": "Bikaji Bikaneri Bhujia",
+      "brand": "Bikaji",
+      "category": "snacks",
+      "subcategory": "namkeen",
+      "price_inr": 48,
+      "mrp": 50,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Bikaji Bikaji Bikaneri Bhujia - 200g",
+      "keywords": [
+        "bikaji bikaneri bhujia",
+        "bikaji",
+        "namkeen"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.namkeen"
+      ],
+      "rating": 4.1,
+      "review_count": 1387,
+      "stock_at_store": 77
+    },
+    {
+      "product_id": "sku_1062",
+      "name": "Haldirams Moong Dal",
+      "brand": "Haldirams",
+      "category": "snacks",
+      "subcategory": "namkeen",
+      "price_inr": 45,
+      "mrp": 48,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Haldirams Haldirams Moong Dal - 200g",
+      "keywords": [
+        "haldirams moong dal",
+        "haldirams",
+        "namkeen"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.namkeen"
+      ],
+      "rating": 3.9,
+      "review_count": 1023,
+      "stock_at_store": 63
+    },
+    {
+      "product_id": "sku_1063",
+      "name": "Haldirams Sev",
+      "brand": "Haldirams",
+      "category": "snacks",
+      "subcategory": "namkeen",
+      "price_inr": 42,
+      "mrp": 45,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Haldirams Haldirams Sev - 200g",
+      "keywords": [
+        "haldirams sev",
+        "haldirams",
+        "namkeen"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.namkeen"
+      ],
+      "rating": 4.3,
+      "review_count": 308,
+      "stock_at_store": 95
+    },
+    {
+      "product_id": "sku_1064",
+      "name": "Bikaji Khatta Meetha",
+      "brand": "Bikaji",
+      "category": "snacks",
+      "subcategory": "namkeen",
+      "price_inr": 50,
+      "mrp": 53,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Bikaji Bikaji Khatta Meetha - 200g",
+      "keywords": [
+        "bikaji khatta meetha",
+        "bikaji",
+        "namkeen"
+      ],
+      "typical_shelf_life_days": 90,
+      "need_slots": [
+        "general.namkeen"
+      ],
+      "rating": 4.5,
+      "review_count": 932,
+      "stock_at_store": 117
+    },
+    {
+      "product_id": "sku_1065",
+      "name": "Parle-G Gold",
+      "brand": "Parle",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 30,
+      "mrp": 32,
+      "unit_size": "250g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Parle Parle-G Gold - 250g",
+      "keywords": [
+        "parle-g gold",
+        "parle",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 4.3,
+      "review_count": 567,
+      "stock_at_store": 40
+    },
+    {
+      "product_id": "sku_1066",
+      "name": "Britannia Good Day Butter",
+      "brand": "Britannia",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 35,
+      "mrp": 38,
+      "unit_size": "200g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Britannia Britannia Good Day Butter - 200g",
+      "keywords": [
+        "britannia good day butter",
+        "britannia",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 4.4,
+      "review_count": 2267,
+      "stock_at_store": 39
+    },
+    {
+      "product_id": "sku_1067",
+      "name": "Britannia Marie Gold",
+      "brand": "Britannia",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 30,
+      "mrp": 33,
+      "unit_size": "250g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Britannia Britannia Marie Gold - 250g",
+      "keywords": [
+        "britannia marie gold",
+        "britannia",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 4.0,
+      "review_count": 2206,
+      "stock_at_store": 26
+    },
+    {
+      "product_id": "sku_1068",
+      "name": "Sunfeast Dark Fantasy",
+      "brand": "Sunfeast",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 40,
+      "mrp": 43,
+      "unit_size": "150g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Sunfeast Sunfeast Dark Fantasy - 150g",
+      "keywords": [
+        "sunfeast dark fantasy",
+        "sunfeast",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 4.4,
+      "review_count": 1587,
+      "stock_at_store": 174
+    },
+    {
+      "product_id": "sku_1069",
+      "name": "McVities Digestive",
+      "brand": "McVities",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 60,
+      "mrp": 63,
+      "unit_size": "250g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "McVities McVities Digestive - 250g",
+      "keywords": [
+        "mcvities digestive",
+        "mcvities",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 120,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 4.5,
+      "review_count": 279,
+      "stock_at_store": 71
+    },
+    {
+      "product_id": "sku_1070",
+      "name": "Oreo Original",
+      "brand": "Oreo",
+      "category": "snacks",
+      "subcategory": "biscuits",
+      "price_inr": 30,
+      "mrp": 32,
+      "unit_size": "120g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [],
+      "description": "Oreo Oreo Original - 120g",
+      "keywords": [
+        "oreo original",
+        "oreo",
+        "biscuits"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.biscuits"
+      ],
+      "rating": 3.9,
+      "review_count": 120,
+      "stock_at_store": 91
+    },
+    {
+      "product_id": "sku_1071",
+      "name": "Cadbury Dairy Milk",
+      "brand": "Cadbury",
+      "category": "snacks",
+      "subcategory": "chocolate",
+      "price_inr": 90,
+      "mrp": 95,
+      "unit_size": "55g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "Cadbury Cadbury Dairy Milk - 55g",
+      "keywords": [
+        "cadbury dairy milk",
+        "cadbury",
+        "chocolate"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chocolate"
+      ],
+      "rating": 4.7,
+      "review_count": 1721,
+      "stock_at_store": 93
+    },
+    {
+      "product_id": "sku_1072",
+      "name": "KitKat 4 Finger",
+      "brand": "KitKat",
+      "category": "snacks",
+      "subcategory": "chocolate",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "37g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "milk"
+      ],
+      "description": "KitKat KitKat 4 Finger - 37g",
+      "keywords": [
+        "kitkat 4 finger",
+        "kitkat",
+        "chocolate"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chocolate"
+      ],
+      "rating": 4.4,
+      "review_count": 1405,
+      "stock_at_store": 84
+    },
+    {
+      "product_id": "sku_1073",
+      "name": "Snickers",
+      "brand": "Snickers",
+      "category": "snacks",
+      "subcategory": "chocolate",
+      "price_inr": 40,
+      "mrp": 42,
+      "unit_size": "50g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "peanut",
+        "milk"
+      ],
+      "description": "Snickers Snickers - 50g",
+      "keywords": [
+        "snickers",
+        "snickers",
+        "chocolate"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chocolate"
+      ],
+      "rating": 4.0,
+      "review_count": 1058,
+      "stock_at_store": 184
+    },
+    {
+      "product_id": "sku_1074",
+      "name": "5 Star",
+      "brand": "5 Star",
+      "category": "snacks",
+      "subcategory": "chocolate",
+      "price_inr": 20,
+      "mrp": 22,
+      "unit_size": "42g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "peanut",
+        "milk"
+      ],
+      "description": "5 Star 5 Star - 42g",
+      "keywords": [
+        "5 star",
+        "5 star",
+        "chocolate"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chocolate"
+      ],
+      "rating": 4.2,
+      "review_count": 1099,
+      "stock_at_store": 29
+    },
+    {
+      "product_id": "sku_1075",
+      "name": "Munch Nuts",
+      "brand": "Munch",
+      "category": "snacks",
+      "subcategory": "chocolate",
+      "price_inr": 20,
+      "mrp": 22,
+      "unit_size": "35g",
+      "diet_tags": [
+        "vegetarian"
+      ],
+      "allergen_tags": [
+        "peanut",
+        "milk"
+      ],
+      "description": "Munch Munch Nuts - 35g",
+      "keywords": [
+        "munch nuts",
+        "munch",
+        "chocolate"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.chocolate"
+      ],
+      "rating": 4.3,
+      "review_count": 470,
+      "stock_at_store": 126
+    },
+    {
+      "product_id": "sku_1076",
+      "name": "Happilo Premium Almonds",
+      "brand": "Happilo",
+      "category": "snacks",
+      "subcategory": "dry_fruits",
+      "price_inr": 450,
+      "mrp": 470,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "allergen_tags": [],
+      "description": "Happilo Happilo Premium Almonds - 500g",
+      "keywords": [
+        "happilo premium almonds",
+        "happilo",
+        "dry fruits"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dry_fruits"
+      ],
+      "rating": 4.2,
+      "review_count": 1831,
+      "stock_at_store": 62
+    },
+    {
+      "product_id": "sku_1077",
+      "name": "Happilo Premium Cashews",
+      "brand": "Happilo",
+      "category": "snacks",
+      "subcategory": "dry_fruits",
+      "price_inr": 680,
+      "mrp": 700,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "allergen_tags": [],
+      "description": "Happilo Happilo Premium Cashews - 500g",
+      "keywords": [
+        "happilo premium cashews",
+        "happilo",
+        "dry fruits"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dry_fruits"
+      ],
+      "rating": 4.3,
+      "review_count": 1459,
+      "stock_at_store": 167
+    },
+    {
+      "product_id": "sku_1078",
+      "name": "Nutraj Raisins",
+      "brand": "Nutraj",
+      "category": "snacks",
+      "subcategory": "dry_fruits",
+      "price_inr": 280,
+      "mrp": 295,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "allergen_tags": [],
+      "description": "Nutraj Nutraj Raisins - 500g",
+      "keywords": [
+        "nutraj raisins",
+        "nutraj",
+        "dry fruits"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dry_fruits"
+      ],
+      "rating": 3.9,
+      "review_count": 1512,
+      "stock_at_store": 150
+    },
+    {
+      "product_id": "sku_1079",
+      "name": "Nutraj Walnuts",
+      "brand": "Nutraj",
+      "category": "snacks",
+      "subcategory": "dry_fruits",
+      "price_inr": 850,
+      "mrp": 880,
+      "unit_size": "500g",
+      "diet_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "allergen_tags": [],
+      "description": "Nutraj Nutraj Walnuts - 500g",
+      "keywords": [
+        "nutraj walnuts",
+        "nutraj",
+        "dry fruits"
+      ],
+      "typical_shelf_life_days": 180,
+      "need_slots": [
+        "general.dry_fruits"
+      ],
+      "rating": 4.5,
+      "review_count": 1012,
+      "stock_at_store": 189
+    }
+  ],
+  "meta": {
+    "total_products": 80,
+    "categories": 4,
+    "brands": 51
+  }
+}

@@ -102,9 +102,18 @@ export type SwapAxis = z.infer<typeof SwapAxis>;
 // §4 Domain types
 // ---------------------------------------------------------------------------
 
+export const HouseholdMember = z.object({
+  user_id: z.string(),
+  name: z.string(),
+  diet: z.array(Diet).optional(),
+  allergies: z.array(z.string()).optional(),
+  spending_limit: z.number().optional(),
+});
+export type HouseholdMember = z.infer<typeof HouseholdMember>;
+
 export const HouseholdProfile = z.object({
   household_id: z.string(),
-  members: z.array(z.string()),
+  members: z.array(HouseholdMember),
   diet: z.array(Diet),
   allergies: z.array(z.string()),
   brand_locks: z.record(z.string(), z.string()),
@@ -198,6 +207,10 @@ export const CartLine = z.object({
   slot: z.string().optional(),
   source_tag: z.string().optional(),
   warn: z.object({ reason: z.string() }).optional(),
+  /** User ID who requested this item (for group shopping). */
+  requested_by: z.string().optional(),
+  /** Group name if from WhatsApp group. */
+  from_group: z.string().optional(),
 });
 export type CartLine = z.infer<typeof CartLine>;
 
@@ -229,11 +242,23 @@ export const BudgetRepair = z.object({
 });
 export type BudgetRepair = z.infer<typeof BudgetRepair>;
 
+export const RestockSuggestion = z.object({
+  product_id: z.string(),
+  product_name: z.string(),
+  reason: z.string(),
+  urgency: z.enum(['critical', 'soon', 'suggested']),
+  estimated_runout_hours: z.number(),
+  last_bought_days_ago: z.number(),
+  avg_restock_interval_days: z.number(),
+});
+export type RestockSuggestion = z.infer<typeof RestockSuggestion>;
+
 export const DraftBasket = z.object({
   household_id: z.string(),
   mission: MissionSpec,
   lines: z.array(CartLine),
   have_already: z.array(HaveAlready),
+  restock_suggestions: z.array(RestockSuggestion).optional(),
   completeness_pct: z.number(),
   totals: Totals,
   created_at: ISODate,

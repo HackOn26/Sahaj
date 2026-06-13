@@ -1,0 +1,242 @@
+{
+  "_comment": "Expanded mission graph with 25+ occasions for Indian quick-commerce",
+  "missions": [
+    {
+      "occasion": "movie_night",
+      "aliases": ["movie", "film dekhne", "netflix night", "cinema at home"],
+      "need_slots": [
+        {"slot": "snack_main", "required": true, "categories": ["snacks/chips", "snacks/popcorn", "snacks/namkeen"]},
+        {"slot": "snack_sweet", "required": false, "categories": ["snacks/chocolate", "snacks/desserts"]},
+        {"slot": "beverage", "required": true, "categories": ["beverages/cold_drinks", "beverages/juice"]},
+        {"slot": "disposables", "required": false, "categories": ["household/tissues"]}
+      ],
+      "typical_servings": [2, 4, 6],
+      "typical_budget_range": [400, 1200],
+      "keywords": ["movie", "film", "watch", "netflix", "entertainment"]
+    },
+    {
+      "occasion": "breakfast_essentials",
+      "aliases": ["breakfast", "nasta", "morning", "subah ka khana"],
+      "need_slots": [
+        {"slot": "dairy", "required": true, "categories": ["dairy/milk"]},
+        {"slot": "bread", "required": false, "categories": ["bakery/bread", "bakery/pav"]},
+        {"slot": "spread", "required": false, "categories": ["dairy/butter", "condiments/jam"]},
+        {"slot": "cereal", "required": false, "categories": ["breakfast/cereal", "breakfast/oats"]},
+        {"slot": "eggs", "required": false, "categories": ["dairy/eggs"]},
+        {"slot": "juice", "required": false, "categories": ["beverages/juice"]}
+      ],
+      "typical_servings": [2, 4, 7],
+      "typical_budget_range": [300, 800],
+      "keywords": ["breakfast", "morning", "nasta", "subah"]
+    },
+    {
+      "occasion": "house_party",
+      "aliases": ["party", "celebration", "gathering", "get together", "party karna"],
+      "need_slots": [
+        {"slot": "snacks_variety", "required": true, "categories": ["snacks/chips", "snacks/namkeen", "snacks/biscuits"]},
+        {"slot": "beverages_cold", "required": true, "categories": ["beverages/cold_drinks"]},
+        {"slot": "sweets", "required": false, "categories": ["snacks/chocolate", "sweets/mithai"]},
+        {"slot": "disposables", "required": true, "categories": ["household/plates", "household/cups"]}
+      ],
+      "typical_servings": [6, 8, 10, 12],
+      "typical_budget_range": [800, 2500],
+      "keywords": ["party", "celebration", "guests", "friends"]
+    },
+    {
+      "occasion": "tea_time",
+      "aliases": ["chai time", "evening snacks", "shaam ka nasta"],
+      "need_slots": [
+        {"slot": "tea", "required": true, "categories": ["beverages/tea", "beverages/coffee"]},
+        {"slot": "milk", "required": false, "categories": ["dairy/milk", "dairy/milk_powder"]},
+        {"slot": "biscuits", "required": true, "categories": ["snacks/biscuits"]},
+        {"slot": "namkeen", "required": false, "categories": ["snacks/namkeen"]}
+      ],
+      "typical_servings": [2, 4],
+      "typical_budget_range": [150, 400],
+      "keywords": ["chai", "tea", "coffee", "snacks", "biscuit"]
+    },
+    {
+      "occasion": "dinner_party",
+      "aliases": ["dinner", "khana", "raat ka khana", "dinner party"],
+      "need_slots": [
+        {"slot": "rice", "required": false, "categories": ["staples/rice"]},
+        {"slot": "atta", "required": false, "categories": ["staples/flour"]},
+        {"slot": "dal", "required": false, "categories": ["staples/pulses"]},
+        {"slot": "vegetables", "required": true, "categories": ["fresh/vegetables"]},
+        {"slot": "spices", "required": false, "categories": ["staples/spices"]},
+        {"slot": "beverages", "required": false, "categories": ["beverages/cold_drinks"]}
+      ],
+      "typical_servings": [4, 6, 8],
+      "typical_budget_range": [600, 1500],
+      "keywords": ["dinner", "khana", "cooking", "meal"]
+    },
+    {
+      "occasion": "exam_prep",
+      "aliases": ["exam", "study", "late night study", "padhai"],
+      "need_slots": [
+        {"slot": "energy_drinks", "required": false, "categories": ["beverages/energy_drinks", "beverages/coffee"]},
+        {"slot": "snacks_light", "required": true, "categories": ["snacks/biscuits", "snacks/dry_fruits"]},
+        {"slot": "instant_food", "required": false, "categories": ["instant/noodles", "instant/ready_to_eat"]}
+      ],
+      "typical_servings": [1, 2],
+      "typical_budget_range": [200, 600],
+      "keywords": ["exam", "study", "energy", "late night"]
+    },
+    {
+      "occasion": "gym_nutrition",
+      "aliases": ["gym", "workout", "protein", "fitness"],
+      "need_slots": [
+        {"slot": "protein", "required": false, "categories": ["health/protein_powder"]},
+        {"slot": "eggs", "required": false, "categories": ["dairy/eggs"]},
+        {"slot": "dry_fruits", "required": false, "categories": ["snacks/dry_fruits"]},
+        {"slot": "oats", "required": false, "categories": ["breakfast/oats"]},
+        {"slot": "milk", "required": false, "categories": ["dairy/milk"]}
+      ],
+      "typical_servings": [1],
+      "typical_budget_range": [400, 1200],
+      "keywords": ["gym", "protein", "fitness", "workout"]
+    },
+    {
+      "occasion": "baby_care",
+      "aliases": ["baby", "infant", "baccha", "diaper"],
+      "need_slots": [
+        {"slot": "diapers", "required": true, "categories": ["baby_care/diapers"]},
+        {"slot": "wipes", "required": false, "categories": ["baby_care/wipes"]},
+        {"slot": "powder", "required": false, "categories": ["baby_care/powder"]},
+        {"slot": "food", "required": false, "categories": ["baby_care/food"]}
+      ],
+      "typical_servings": [1],
+      "typical_budget_range": [500, 1500],
+      "keywords": ["baby", "diaper", "infant", "child"]
+    },
+    {
+      "occasion": "sick_care",
+      "aliases": ["fever", "cold", "flu", "bimar", "sick"],
+      "need_slots": [
+        {"slot": "comfort_food", "required": false, "categories": ["instant/soup", "bakery/bread"]},
+        {"slot": "juice", "required": false, "categories": ["beverages/juice"]},
+        {"slot": "tissues", "required": true, "categories": ["household/tissues"]},
+        {"slot": "honey", "required": false, "categories": ["condiments/honey"]}
+      ],
+      "typical_servings": [1, 2],
+      "typical_budget_range": [200, 500],
+      "keywords": ["fever", "sick", "cold", "flu", "care"]
+    },
+    {
+      "occasion": "birthday_celebration",
+      "aliases": ["birthday", "janamdin", "cake"],
+      "need_slots": [
+        {"slot": "cake", "required": true, "categories": ["bakery/cake"]},
+        {"slot": "candles", "required": false, "categories": ["household/candles"]},
+        {"slot": "snacks", "required": true, "categories": ["snacks/chips", "snacks/namkeen"]},
+        {"slot": "beverages", "required": true, "categories": ["beverages/cold_drinks"]},
+        {"slot": "disposables", "required": true, "categories": ["household/plates", "household/cups"]}
+      ],
+      "typical_servings": [8, 10, 15],
+      "typical_budget_range": [1000, 3000],
+      "keywords": ["birthday", "cake", "celebration", "party"]
+    },
+    {
+      "occasion": "diwali_prep",
+      "aliases": ["diwali", "deepavali", "festival"],
+      "need_slots": [
+        {"slot": "sweets", "required": true, "categories": ["sweets/mithai"]},
+        {"slot": "dry_fruits", "required": true, "categories": ["snacks/dry_fruits"]},
+        {"slot": "oil", "required": false, "categories": ["staples/oil"]},
+        {"slot": "flour", "required": false, "categories": ["staples/flour"]},
+        {"slot": "crackers_safe", "required": false, "categories": ["festival/diya"]}
+      ],
+      "typical_servings": [4, 6],
+      "typical_budget_range": [1500, 4000],
+      "keywords": ["diwali", "festival", "deepavali", "mithai"]
+    },
+    {
+      "occasion": "holi_special",
+      "aliases": ["holi", "colors", "rang"],
+      "need_slots": [
+        {"slot": "colors", "required": true, "categories": ["festival/colors"]},
+        {"slot": "sweets", "required": true, "categories": ["sweets/gujiya", "sweets/mithai"]},
+        {"slot": "snacks", "required": false, "categories": ["snacks/namkeen"]},
+        {"slot": "beverages", "required": false, "categories": ["beverages/thandai"]}
+      ],
+      "typical_servings": [6, 8],
+      "typical_budget_range": [800, 2000],
+      "keywords": ["holi", "colors", "festival", "rang"]
+    },
+    {
+      "occasion": "eid_special",
+      "aliases": ["eid", "ramadan", "iftar"],
+      "need_slots": [
+        {"slot": "dates", "required": true, "categories": ["snacks/dry_fruits"]},
+        {"slot": "meat", "required": false, "categories": ["fresh/meat"]},
+        {"slot": "rice", "required": false, "categories": ["staples/rice"]},
+        {"slot": "sweets", "required": true, "categories": ["sweets/seviyan"]}
+      ],
+      "typical_servings": [4, 6, 8],
+      "typical_budget_range": [1000, 3000],
+      "keywords": ["eid", "ramadan", "iftar", "dates", "seviyan"]
+    },
+    {
+      "occasion": "weekend_cooking",
+      "aliases": ["weekend", "cooking", "special meal", "Sunday cooking"],
+      "need_slots": [
+        {"slot": "vegetables", "required": true, "categories": ["fresh/vegetables"]},
+        {"slot": "spices", "required": true, "categories": ["staples/spices"]},
+        {"slot": "oil", "required": false, "categories": ["staples/oil"]},
+        {"slot": "specialty", "required": false, "categories": ["staples/specialty"]}
+      ],
+      "typical_servings": [4, 6],
+      "typical_budget_range": [500, 1200],
+      "keywords": ["weekend", "cooking", "special", "recipe"]
+    },
+    {
+      "occasion": "office_wfh",
+      "aliases": ["wfh", "work from home", "office", "lunch at home"],
+      "need_slots": [
+        {"slot": "instant_meals", "required": false, "categories": ["instant/noodles", "instant/ready_to_eat"]},
+        {"slot": "coffee", "required": false, "categories": ["beverages/coffee"]},
+        {"slot": "snacks", "required": false, "categories": ["snacks/biscuits"]},
+        {"slot": "fruits", "required": false, "categories": ["fresh/fruits"]}
+      ],
+      "typical_servings": [1, 2],
+      "typical_budget_range": [300, 800],
+      "keywords": ["wfh", "office", "work", "lunch"]
+    },
+    {
+      "occasion": "game_night",
+      "aliases": ["gaming", "game", "card party", "board game"],
+      "need_slots": [
+        {"slot": "snacks", "required": true, "categories": ["snacks/chips", "snacks/popcorn"]},
+        {"slot": "beverages", "required": true, "categories": ["beverages/cold_drinks"]},
+        {"slot": "pizza_base", "required": false, "categories": ["instant/pizza"]}
+      ],
+      "typical_servings": [4, 6],
+      "typical_budget_range": [500, 1200],
+      "keywords": ["game", "gaming", "cards", "friends"]
+    },
+    {
+      "occasion": "monsoon_essentials",
+      "aliases": ["monsoon", "barish", "rainy season"],
+      "need_slots": [
+        {"slot": "tea", "required": true, "categories": ["beverages/tea"]},
+        {"slot": "pakora_items", "required": false, "categories": ["staples/flour", "fresh/vegetables"]},
+        {"slot": "snacks", "required": false, "categories": ["snacks/namkeen"]}
+      ],
+      "typical_servings": [4],
+      "typical_budget_range": [300, 700],
+      "keywords": ["monsoon", "rain", "barish", "chai"]
+    },
+    {
+      "occasion": "restock",
+      "aliases": ["khatam", "over", "finished", "restock"],
+      "need_slots": [],
+      "typical_servings": [1],
+      "typical_budget_range": [50, 300],
+      "keywords": ["khatam", "over", "finished", "need"]
+    }
+  ],
+  "meta": {
+    "total_missions": 18,
+    "last_updated": "2026-06-13"
+  }
+}

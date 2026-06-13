@@ -4,11 +4,12 @@ import { solve, type SolveInput } from '@/core/solver';
 import type { DraftBasket, MissionSpec } from '@/core/types';
 import type { Repositories } from '@/core/repos';
 import { HttpError } from './http';
-import { servingSizeFor } from './config';
+import { servingSizeFor, occasionMultiplierFor } from './config';
 
 export interface SolveOptions {
   explicitlyAddedIds?: string[];
   sourceTag?: string;
+  userId?: string;
 }
 
 export async function solveMission(
@@ -36,9 +37,11 @@ export async function solveMission(
     products,
     purchases,
     servingSizeFor,
+    occasionMultiplier: occasionMultiplierFor(mission.occasion),
     now,
     explicitlyAddedIds: options.explicitlyAddedIds,
     sourceTag: options.sourceTag,
+    userId: options.userId,
   };
   return solve(input);
 }

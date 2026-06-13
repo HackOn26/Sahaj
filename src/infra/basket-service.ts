@@ -68,7 +68,7 @@ function buildUserLine(o: UserLineOpts): CartLine {
   };
 }
 
-async function priceLookup(repos: Repositories): Promise<(id: string) => number> {
+export async function priceLookup(repos: Repositories): Promise<(id: string) => number> {
   const products = await repos.catalog.listAll();
   const byId = new Map(products.map((p) => [p.product_id, p.price_inr]));
   return (id: string) => byId.get(id) ?? 0;
@@ -134,7 +134,19 @@ export async function swapLine(
   const avoidIds = new Set(rules.filter((r) => r.rule === 'avoid').map((r) => r.product_id));
   const filterCtx = { profile, dietary: buildDietary(profile, []), avoidIds, now };
   const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, purchases);
-  const sameCategory = products.filter((p) => p.category === newProduct.category && passesFilter(p, filterCtx));
+  
+  // Filter same-category products, excluding miscategorized items
+  const sameCategory = products.filter((p) => {
+    if (p.category !== newProduct.category) return false;
+    if (!passesFilter(p, filterCtx)) return false;
+    
+    // Exclude obvious miscategorizations from swaps
+    // e.g., garlic powder miscategorized as "oil" instead of spices
+    if (newProduct.category === 'oil' && p.name.toLowerCase().includes('powder')) return false;
+    if (newProduct.category === 'oil' && p.name.toLowerCase().includes('garlic')) return false;
+    
+    return true;
+  });
 
   const newLine: CartLine = {
     ...line,

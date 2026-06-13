@@ -1,0 +1,11 @@
+{
+  "_comment": "Quantity multipliers for occasions - increases base quantities to realistic amounts",
+  "movie_night": 1.0,
+  "breakfast_essentials": 1.0,
+  "house_party": 2.5,
+  "fever_care": 1.0,
+  "exam_week": 1.5,
+  "guest_dinner": 1.5,
+  "birthday_celebration": 2.0,
+  "restock": 1.0
+}

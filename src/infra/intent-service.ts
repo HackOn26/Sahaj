@@ -14,6 +14,8 @@ import {
 } from '@/core/types';
 import { HttpError } from './http';
 import { solveMission, type SolveOptions } from './solver-service';
+import { priceLookup } from './basket-service';
+import { recomputeAggregates } from '@/core/basket';
 
 export interface IntentRequest {
   text?: string;
@@ -37,12 +39,14 @@ export async function handleIntent(
   householdId: string,
   req: IntentRequest,
   now: Date,
+  opts?: { userId?: string },
 ): Promise<DraftBasket | ParseFailed> {
   const profile = await repos.households.get(householdId);
   if (!profile) throw new HttpError(404, 'household not found');
 
   let mission: MissionSpec;
   const options: SolveOptions = {};
+  if (opts?.userId) options.userId = opts.userId;
 
   if (req.image_b64 !== undefined) {
     const ingredients = await llm.extractIngredients(req.image_b64);
@@ -60,6 +64,131 @@ export async function handleIntent(
   } else if (req.text !== undefined && req.text.trim().length > 0) {
     const parsed = await llm.parseMission(req.text);
     if (isParseFailed(parsed)) return parsed;
+    
+    // Handle "remove all" command (servings=-1)
+    if (parsed.servings === -1) {
+      const draft = await repos.drafts.get(householdId);
+      if (!draft || draft.lines.length === 0) {
+        // If basket is empty but user wants to add something
+        if (parsed.explicit_items.length > 0) {
+          // Fall through to normal add flow
+          parsed.servings = 1;
+        } else {
+          return { 
+            kind: 'parse_failed', 
+            reason: 'no_basket', 
+            clarify: 'Basket is already empty.' 
+          };
+        }
+      } else {
+        // Clear basket
+        const priceOf = await priceLookup(repos);
+        const emptyDraft: DraftBasket = {
+          ...draft,
+          lines: [],
+          ...recomputeAggregates({ ...draft, lines: [] }, priceOf)
+        };
+        
+        // If user wants to add something after clearing
+        if (parsed.explicit_items.length > 0) {
+          await repos.drafts.put(emptyDraft);
+          // Now add the new item
+          parsed.servings = 1;
+          parsed.exclusions_from_rules = [];
+          // Fall through to normal flow
+        } else {
+          await repos.drafts.put(emptyDraft);
+          return emptyDraft;
+        }
+      }
+    }
+    
+    // Handle "remove X and add Y" command (servings=-2)
+    if (parsed.servings === -2) {
+      const draft = await repos.drafts.get(householdId);
+      if (!draft) {
+        return { 
+          kind: 'parse_failed', 
+          reason: 'no_basket', 
+          clarify: 'No items in basket.' 
+        };
+      }
+      
+      // Remove item first
+      const exclusionPattern = parsed.exclusions_from_rules[0].toLowerCase();
+      const products = await repos.catalog.listAll();
+      const productMap = new Map(products.map(p => [p.product_id, p]));
+      
+      const filteredLines = draft.lines.filter(line => {
+        const product = productMap.get(line.product_id);
+        if (!product) return true;
+        
+        const matches = product.name.toLowerCase().includes(exclusionPattern) ||
+                       product.category.toLowerCase().includes(exclusionPattern);
+        return !matches;
+      });
+      
+      // Update draft with removed items
+      const priceOf = await priceLookup(repos);
+      const updatedDraft: DraftBasket = {
+        ...draft,
+        lines: filteredLines,
+        ...recomputeAggregates({ ...draft, lines: filteredLines }, priceOf)
+      };
+      await repos.drafts.put(updatedDraft);
+      
+      // Now add the new item
+      parsed.servings = 1;
+      parsed.exclusions_from_rules = [];
+      parsed.occasion = 'restock';
+      // Fall through to normal flow
+    }
+    
+    // Handle regular negative commands (servings=0)
+    if (parsed.servings === 0 && parsed.exclusions_from_rules.length > 0) {
+      const draft = await repos.drafts.get(householdId);
+      if (!draft) {
+        return { 
+          kind: 'parse_failed', 
+          reason: 'no_basket', 
+          clarify: 'No items in basket to remove.' 
+        };
+      }
+      
+      // Remove items matching exclusion patterns
+      const exclusionPattern = parsed.exclusions_from_rules[0].toLowerCase();
+      const products = await repos.catalog.listAll();
+      const productMap = new Map(products.map(p => [p.product_id, p]));
+      
+      const filteredLines = draft.lines.filter(line => {
+        const product = productMap.get(line.product_id);
+        if (!product) return true;
+        
+        // Check if product name or category matches exclusion
+        const matches = product.name.toLowerCase().includes(exclusionPattern) ||
+                       product.category.toLowerCase().includes(exclusionPattern);
+        return !matches; // Keep lines that DON'T match exclusion
+      });
+      
+      if (filteredLines.length === draft.lines.length) {
+        return {
+          kind: 'parse_failed',
+          reason: 'item_not_found',
+          clarify: `No ${exclusionPattern} found in basket.`
+        };
+      }
+      
+      const priceOf = await priceLookup(repos);
+      const updatedDraft: DraftBasket = {
+        ...draft,
+        lines: filteredLines,
+        ...recomputeAggregates({ ...draft, lines: filteredLines }, priceOf)
+      };
+      
+      await repos.drafts.put(updatedDraft);
+      return updatedDraft;
+    }
+    
     mission = {
       ...parsed,
       source: req.source,
