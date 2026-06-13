@@ -332,26 +332,26 @@ export function DraftBasket() {
                 ⚡ Ready in {assemblySeconds(assemblyMs)}
               </div>
             )}
-            {draft.mission.occasion === 'recipe_dynamic' && (
+            {draft.mission?.occasion === 'recipe_dynamic' && (
               <span className="t-small t-muted">
-                From your reel — {draft.mission.explicit_items.length} ingredients,{' '}
+                From your reel — {draft.mission.explicit_items?.length || 0} ingredients,{' '}
                 {draft.have_already.length} already in your pantry, {draft.lines.length} added.
               </span>
             )}
-            {draft.mission.occasion === 'reorder' && (
+            {draft.mission?.occasion === 'reorder' && (
               <span className="t-small t-muted">Rebuilt from a past order.</span>
             )}
-            {draft.mission.occasion !== 'recipe_dynamic' &&
-              draft.mission.occasion !== 'digest' &&
-              draft.mission.occasion !== 'reorder' && (
+            {draft.mission?.occasion !== 'recipe_dynamic' &&
+              draft.mission?.occasion !== 'digest' &&
+              draft.mission?.occasion !== 'reorder' && (
                 <span className="t-small t-muted">
-                  {draft.mission.occasion.replace(/_/g, ' ')}
-                  {draft.mission.servings ? ` · ${draft.mission.servings} servings` : ''}
+                  {draft.mission?.occasion?.replace(/_/g, ' ')}
+                  {draft.mission?.servings ? ` · ${draft.mission.servings} servings` : ''}
                 </span>
               )}
           </div>
 
-          {draft.mission.constraints.budget_inr != null && (
+          {draft.mission?.constraints?.budget_inr != null && (
             <BudgetBar
               budget={draft.mission.constraints.budget_inr}
               payable={draft.totals.payable}
