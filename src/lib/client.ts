@@ -63,6 +63,16 @@ export const api = {
     if (!res.ok) return { ok: false, error: typeof data?.error === 'string' ? data.error : `add → ${res.status}` };
     return { ok: true, draft: data as DraftBasket };
   },
+  updateQuantity: async (productId: string, quantity: number): Promise<{ ok: boolean; draft?: DraftBasket; error?: string }> => {
+    const res = await fetch('/api/basket/update-quantity', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ productId, quantity }),
+    });
+    const data = await res.json();
+    if (!res.ok) return { ok: false, error: typeof data?.error === 'string' ? data.error : `update → ${res.status}` };
+    return { ok: true, draft: data as DraftBasket };
+  },
   getHousehold: () =>
     getJson<{ profile: HouseholdProfile; pantry: PantryState[]; rules: FeedbackRule[] }>('/api/household'),
   getForecast: (pincode: string) => getJson<OpsForecast>(`/api/ops/forecast?pincode=${encodeURIComponent(pincode)}`),

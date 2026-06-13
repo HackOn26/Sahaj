@@ -175,8 +175,15 @@ export async function addLine(
 ): Promise<DraftBasket> {
   const draft = await repos.drafts.get(householdId);
   if (!draft) throw new HttpError(404, 'no active basket — generate one first');
-  if (draft.lines.some((l) => l.product_id === productId)) {
-    throw new HttpError(409, 'already in your basket');
+  
+  // If product already exists, increment quantity instead
+  const existingLineIndex = draft.lines.findIndex((l) => l.product_id === productId);
+  if (existingLineIndex !== -1) {
+    const lines = [...draft.lines];
+    lines[existingLineIndex] = { ...lines[existingLineIndex], qty: lines[existingLineIndex].qty + 1 };
+    const priceOf = await priceLookup(repos);
+    const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+    return repos.drafts.put(next);
   }
 
   const profile = await repos.households.get(householdId);

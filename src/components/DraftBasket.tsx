@@ -17,6 +17,7 @@ import { BudgetBar } from './BudgetBar';
 import { AddItem } from './AddItem';
 import { HouseholdHeader } from './HouseholdHeader';
 import { FeedbackPrompt } from './FeedbackPrompt';
+import { EmptyState } from './ui/empty-state';
 
 type Catalog = Map<string, ProductLite>;
 const ASSEMBLY_KEY = 'sahaj_assembly_ms';
@@ -120,6 +121,12 @@ export function DraftBasket() {
     if (wasDigest) showToast("Noted — we'll suggest this less often");
   });
   const swap = (lineId: string, swapId: string) => run(async () => setDraft(await api.swap(lineId, swapId)));
+  const updateQuantity = (productId: string, qty: number) => run(async () => {
+    const result = await api.updateQuantity(productId, qty);
+    if (result.ok && result.draft) {
+      setDraft(result.draft);
+    }
+  });
   const resolveBudget = (budgetInr: number) => run(async () => setDraft(await api.resolveBudget(budgetInr)));
   const confirm = () => run(async () => {
     const placed = await api.confirm();
@@ -142,7 +149,7 @@ export function DraftBasket() {
     const p = catalog?.get(id);
     return p && p.perishable && p.expiry_date ? p.expiry_date : null;
   };
-  const hasLines = !!draft && draft.lines.length > 0;
+  const hasLines = !!draft && !!draft.lines && draft.lines.length > 0;
   const lastOrder = orders.length > 0 ? orders[orders.length - 1] : null;
 
   // S5 — the household's own recent purchases, not already in the basket.
@@ -289,13 +296,50 @@ export function DraftBasket() {
                 expiry={expiry}
                 onRemove={() => remove(line.product_id)}
                 onSwap={(swapId) => swap(line.product_id, swapId)}
+                onUpdateQuantity={(qty) => updateQuantity(line.product_id, qty)}
                 disabled={busy}
               />
             ))}
-            {draft.lines.length === 0 && <p className="text-sm text-muted-foreground">Basket is empty.</p>}
+            {draft.lines.length === 0 && (
+              <EmptyState
+                icon="🛒"
+                title="Your basket is empty"
+                subtitle="Add items manually or generate a digest based on your household needs"
+                actions={[
+                  <button
+                    key="generate"
+                    onClick={generate}
+                    disabled={busy}
+                    className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                  >
+                    Generate Digest
+                  </button>,
+                  <a
+                    key="browse"
+                    href="/browse"
+                    className="rounded-md bg-muted px-4 py-2 text-sm font-medium hover:bg-muted/80"
+                  >
+                    Browse Products
+                  </a>
+                ]}
+              />
+            )}
           </div>
 
           {catalog && <AddItem catalog={catalog} recent={recentProducts} onAdded={setDraft} disabled={busy} />}
+
+          {/* Browse Products Link */}
+          <div className="rounded-lg border border-dashed border-border bg-muted/30 p-4 text-center">
+            <div className="text-sm text-muted-foreground mb-2">
+              Can't find what you need?
+            </div>
+            <a
+              href="/browse"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
+              🔍 Browse 2000+ Products
+            </a>
+          </div>
 
           {draft.have_already.length > 0 && (
             <div>
@@ -345,10 +389,11 @@ interface LineCardProps {
   expiry: (id: string) => string | null;
   onRemove: () => void;
   onSwap: (swapId: string) => void;
+  onUpdateQuantity: (qty: number) => void;
   disabled: boolean;
 }
 
-function LineCard({ line, name, price, expiry, onRemove, onSwap, disabled }: LineCardProps) {
+function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantity, disabled }: LineCardProps) {
   const [expanded, setExpanded] = useState(false);
   const bestBefore = expiry(line.product_id);
   return (
@@ -357,7 +402,28 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, disabled }: Lin
         <div className="min-w-0">
           <div className="flex items-baseline gap-1.5">
             <span className="truncate text-sm font-medium">{name(line.product_id)}</span>
-            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">×{line.qty}</span>
+          </div>
+          <div className="flex items-center gap-2 mt-1">
+            <button
+              onClick={() => onUpdateQuantity(Math.max(1, line.qty - 1))}
+              disabled={disabled || line.qty <= 1}
+              className="h-6 w-6 rounded border border-border flex items-center justify-center hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+            <span className="text-sm font-medium tabular-nums min-w-[2ch] text-center">{line.qty}</span>
+            <button
+              onClick={() => onUpdateQuantity(line.qty + 1)}
+              disabled={disabled}
+              className="h-6 w-6 rounded border border-border flex items-center justify-center hover:bg-muted disabled:opacity-50"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+          <div className="text-xs text-green-600 font-medium mt-0.5">
+            🚀 Delivery in 10 minutes
           </div>
           {bestBefore && (
             <div className="mt-0.5 text-[11px] text-muted-foreground">Best before {formatBestBefore(bestBefore)}</div>
