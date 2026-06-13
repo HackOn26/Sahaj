@@ -55,6 +55,14 @@ export function DraftBasket() {
   const [error, setError] = useState<string | null>(null);
   const [assemblyMs, setAssemblyMs] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
+    checkDesktop();
+    window.addEventListener('resize', checkDesktop);
+    return () => window.removeEventListener('resize', checkDesktop);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -175,13 +183,12 @@ export function DraftBasket() {
     <div style={{ background: '#EAEDED', minHeight: 'calc(100vh - 56px)', padding: '16px 20px' }}>
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr',
+        gridTemplateColumns: isDesktop ? '1fr 420px' : '1fr',
         minHeight: '100vh',
         maxWidth: '1200px',
         margin: '0 auto',
         gap: '20px',
-      }}
-      className="md:grid-cols-[1fr_420px]">
+      }}>
         {/* Left: main content */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
       <div>
@@ -475,7 +482,7 @@ export function DraftBasket() {
     </section>
 
     {/* Right: Summary Panel */}
-    {draft && hasLines && (
+    {draft && hasLines && isDesktop && (
       <aside style={{
         position: 'sticky',
         top: '72px',
@@ -485,8 +492,7 @@ export function DraftBasket() {
         borderRadius: '8px',
         padding: '20px',
         margin: '16px 0',
-      }}
-      className="hidden md:block">
+      }}>
         {/* Household context */}
         {profile && (
           <div style={{
@@ -505,8 +511,9 @@ export function DraftBasket() {
               Your household
             </div>
             <div style={{ fontSize: '12px', color: '#075985' }}>
-              {profile.members.length} members{profile.diet && ` · ${profile.diet}`}
-              {profile.allergens && profile.allergens.length > 0 && ` · avoids ${profile.allergens.join(', ')}`}
+              {profile.members.length} members
+              {profile.diet && profile.diet.length > 0 && ` · ${profile.diet.join(', ')}`}
+              {profile.allergies && profile.allergies.length > 0 && ` · avoids ${profile.allergies.join(', ')}`}
             </div>
           </div>
         )}
@@ -686,9 +693,9 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
           alignItems: 'center',
           gap: '4px',
           fontSize: '12px',
-          color: line.confidence === 'high'
+          color: line.confidence >= 80
             ? '#067D62'
-            : line.confidence === 'medium'
+            : line.confidence >= 60
             ? '#B7791F'
             : '#CC0C39',
           fontWeight: '500',
@@ -700,7 +707,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             background: 'currentColor',
             display: 'inline-block',
           }} />
-          {line.confidence} confidence
+          {line.confidence >= 80 ? 'High' : line.confidence >= 60 ? 'Medium' : 'Low'} confidence
         </span>
         {bestBefore && (
           <span style={{ fontSize: '12px', color: '#565959' }}>
@@ -793,7 +800,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
         display: 'flex',
         gap: '6px',
         flexWrap: 'wrap',
-        marginBottom: line.checks.length > 0 ? '10px' : '0',
+        marginBottom: '10px',
       }}>
         <span style={{
           background: '#FFF8F0',
@@ -806,8 +813,8 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
         }}>
           ⚡ 10 minutes
         </span>
-        {line.checks.map((check, i) => (
-          <span key={i} style={{
+        {line.checks?.in_stock && (
+          <span style={{
             background: '#F0FAF4',
             color: '#067D62',
             border: '1px solid #B8E8CC',
@@ -816,9 +823,35 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
             fontSize: '12px',
             fontWeight: '500',
           }}>
-            ✓ {check.name}
+            ✓ In stock
           </span>
-        ))}
+        )}
+        {line.checks?.allergy_safe && (
+          <span style={{
+            background: '#F0FAF4',
+            color: '#067D62',
+            border: '1px solid #B8E8CC',
+            borderRadius: '3px',
+            padding: '2px 8px',
+            fontSize: '12px',
+            fontWeight: '500',
+          }}>
+            ✓ Allergy-safe
+          </span>
+        )}
+        {line.checks?.fresh && (
+          <span style={{
+            background: '#F0FAF4',
+            color: '#067D62',
+            border: '1px solid #B8E8CC',
+            borderRadius: '3px',
+            padding: '2px 8px',
+            fontSize: '12px',
+            fontWeight: '500',
+          }}>
+            ✓ Fresh
+          </span>
+        )}
       </div>
 
       {/* Why text */}
@@ -848,7 +881,7 @@ function LineCard({ line, name, price, expiry, onRemove, onSwap, onUpdateQuantit
       )}
 
       {/* Row 5: Swap chips */}
-      {line.swaps.length > 0 && (
+      {line.swaps && Array.isArray(line.swaps) && line.swaps.length > 0 && (
         <div style={{ display: 'flex', gap: '6px', marginTop: '12px' }}>
           {line.swaps.map((s) => (
             <button
