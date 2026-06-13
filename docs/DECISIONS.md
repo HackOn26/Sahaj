@@ -190,6 +190,62 @@ Ambiguity resolutions and notable technical choices, per CLAUDE.md workflow.
   a grep audit for stray bright-color/emoji/rounded-full classes (clean).
 - Pluralization polish: digest why now says "1 day" / "N days".
 
+## UI build checklist (judge-demo polish, P0–P2)
+
+- **Semantic color is intentional, not decoration.** The judge checklist
+  mandates green/amber/grey confidence and green/red checks — so the otherwise
+  monochrome Notion theme gains a small, consistent semantic scale (tokens in
+  `globals.css`, used identically everywhere). Everything else stays grayscale.
+- **`DraftBasket.repair` surfaces real solver output.** The budget-repair beat
+  needed the pre-repair total + the swap/drop the solver applied. Rather than
+  fabricate, the solver now attaches a `repair` summary (optional field) built
+  from its existing repair result. Cleared on manual edits (stale otherwise).
+- **EcoPlates is the dropped disposable** (complaint 0.02 < filler 0.03) so the
+  budget-repair message names a clean anchor ("Removed EcoPlates Paper Plates
+  6-pack"), not an auto-generated filler name. The final golden basket is
+  unchanged (disposables is dropped either way).
+- **`POST /api/basket/add` is presentation of existing logic.** It composes the
+  existing filter / allergy / brand-lock / warn functions — no new business
+  rules — so the allergy guardrail can be *seen* refusing an item. An allergen
+  add returns 409 "Blocked — household <allergen> rule".
+- **Real measured time-to-cart, not a fabricated "~8s".** The UI measures
+  `performance.now()` around the assemble call and shows the honest sub-second
+  value (carried intent→basket via sessionStorage).
+- **Humanized slot names in copy.** Why-strings map internal slot ids
+  (`snack_main`) to plain words ("the main snack") via `humanizeSlot` — UI never
+  exposes system internals. Golden snapshot regenerated.
+- **Tooling gotcha — don't run smoke + Preview concurrently.** `npm run smoke`
+  spawns its own `next dev`; sharing `.next` with the Preview dev server
+  clobbers compiled route chunks (ENOENT / flash-of-unstyled). Stop the preview
+  before running smoke; clear `.next` if it gets wedged. The code was always
+  fine — production build + smoke (own server) stayed green throughout.
+
+## Strategy add-on (S1–S7)
+
+- **S2 budget labelled "/month", not "/week".** The strategy doc says
+  "~₹{monthly_budget_hint}/week", but the field is `monthly_budget_hint` (a
+  monthly figure). The honesty rule wins over the doc's label — rendering a
+  monthly number as weekly would be a fabricated rate. Shown as
+  "Typical spend ~₹6,000/month".
+- **S1 nudge thresholds.** Only surfaces a SKU with `p_stockout_next_cycle >
+  0.3` AND `est_stock / rate ≤ 4 days`, excluding what was just ordered — so
+  "likely runs low" is honest. Days are computed from real pantry fields, never
+  a stored date.
+- **S4 reorder re-validates, never auto-confirms.** `reorderFromOrder` rebuilds
+  lines from a stored order, dropping any item the current constitution now
+  blocks (avoid/allergy/stock), tags them "reordered", and saves a draft —
+  Confirm is still a separate, explicit tap (invariant #1).
+- **S6 budget slider re-runs the SAME solver.** `resolve-budget` re-posts the
+  draft's existing mission with a new `budget_inr` through `solveMission` — no
+  new selection logic, fully deterministic. The `BudgetBar` now renders whenever
+  the mission has a budget (not only when a repair happened) so the slider never
+  disappears when a higher cap fits everything.
+- **Shared `buildUserLine` helper.** `addLine` and `reorderFromOrder` build cart
+  lines through one helper (real checks + swaps), avoiding duplication.
+- **S3 `expiry_date` added to the catalog projection.** `ProductLite` dropped
+  it; surfaced it (nullable) so the UI shows "Best before" on perishables —
+  real data, not fabricated.
+
 ## M7
 
 - **Feedback resolves to a brand-wide avoid, returned as FeedbackRule[]**: §6

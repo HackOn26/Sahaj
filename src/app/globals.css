@@ -22,7 +22,11 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -51,9 +55,13 @@
   --muted-foreground: #8a857c; /* Notion muted gray */
   --accent: #f1f0ec;
   --accent-foreground: #32302c;
-  --destructive: #b4453a; /* Notion-muted red, used sparingly */
+  --destructive: #b4453a; /* red — failed checks, blocks */
   --destructive-foreground: #ffffff;
-  --success: #4b7a52; /* muted sage, used sparingly */
+  --destructive-soft: #f8e9e7;
+  --success: #2f7d4f; /* green — high confidence, passed checks */
+  --success-soft: #eaf4ee;
+  --warning: #9a6b1e; /* amber — medium confidence */
+  --warning-soft: #f7efe1;
   --border: #ecebe8;
   --input: #e4e2dd;
   --ring: #cbc8c1;
@@ -76,3 +84,37 @@
     background-color: #e9e7e2;
   }
 }
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.28s ease-out;
+}
+.animate-toast {
+  animation: toast-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-toast {
+    animation: none;
+  }
+}
+

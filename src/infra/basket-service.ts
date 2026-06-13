@@ -3,16 +3,70 @@
 // events, refreshes the pantry, and clears the draft.
 import { recomputeAggregates } from '@/core/basket';
 import { buildAffinityIndex } from '@/core/affinity';
-import { computeSwaps, passesFilter, buildDietary } from '@/core/solver';
+import { computeTotals } from '@/core/fees';
+import {
+  FRESHNESS_PENALTY_DAYS,
+  buildDietary,
+  computeSwaps,
+  daysUntilExpiry,
+  passesFilter,
+} from '@/core/solver';
 import {
   type CartLine,
   type DraftBasket,
+  type HouseholdProfile,
+  type MissionSpec,
   type Order,
+  type Product,
   type PurchaseEvent,
 } from '@/core/types';
 import type { Repositories } from '@/core/repos';
 import { HttpError } from './http';
 import { recomputePantry } from './pantry-service';
+import { solveMission } from './solver-service';
+
+const SOURCE_TAGS: Partial<Record<string, string>> = {
+  screenshot: 'from your reel',
+  whatsapp: 'from Ghar group',
+};
+
+interface UserLineOpts {
+  product: Product;
+  qty: number;
+  sourceTag: string;
+  why: string;
+  profile: HouseholdProfile;
+  sameCategory: Product[];
+  timesBought: (id: string) => number;
+  mostBoughtBrand: (category: string) => string | null;
+  now: Date;
+  warnReason?: string;
+}
+
+/** Build a cart line for a user-chosen item (add / reorder), with real checks + swaps. */
+function buildUserLine(o: UserLineOpts): CartLine {
+  const fresh = (() => {
+    if (!o.product.perishable) return true;
+    const days = daysUntilExpiry(o.product, o.now);
+    return days === null || days >= FRESHNESS_PENALTY_DAYS;
+  })();
+  return {
+    product_id: o.product.product_id,
+    qty: o.qty,
+    why: o.why,
+    confidence: o.product.rating >= 4.3 ? 0.7 : 0.6,
+    channel: 'add',
+    checks: { in_stock: o.product.stock_at_store > 0, allergy_safe: true, budget_fit: true, fresh },
+    swaps: computeSwaps(o.product, o.sameCategory, {
+      policy: o.profile.substitution_policy,
+      qty: o.qty,
+      timesBought: o.timesBought,
+      mostBoughtBrand: o.mostBoughtBrand,
+    }),
+    source_tag: o.sourceTag,
+    ...(o.warnReason ? { warn: { reason: o.warnReason } } : {}),
+  };
+}
 
 async function priceLookup(repos: Repositories): Promise<(id: string) => number> {
   const products = await repos.catalog.listAll();
@@ -40,7 +94,8 @@ export async function removeLine(
 
   const lines = draft.lines.filter((l) => l.product_id !== productId);
   const priceOf = await priceLookup(repos);
-  const next: DraftBasket = { ...draft, lines, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  // Drop the budget-repair summary — it described the original solve, not this edit.
+  const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
   return repos.drafts.put(next);
 }
 
@@ -95,7 +150,152 @@ export async function swapLine(
 
   const lines = draft.lines.map((l) => (l.product_id === lineProductId ? newLine : l));
   const priceOf = await priceLookup(repos);
-  const next: DraftBasket = { ...draft, lines, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  // Drop the budget-repair summary — it described the original solve, not this edit.
+  const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  return repos.drafts.put(next);
+}
+
+export async function addLine(
+  repos: Repositories,
+  householdId: string,
+  productId: string,
+  now: Date,
+): Promise<DraftBasket> {
+  const draft = await repos.drafts.get(householdId);
+  if (!draft) throw new HttpError(404, 'no active basket — generate one first');
+  if (draft.lines.some((l) => l.product_id === productId)) {
+    throw new HttpError(409, 'already in your basket');
+  }
+
+  const profile = await repos.households.get(householdId);
+  if (!profile) throw new HttpError(404, 'household not found');
+  const [products, rules, purchases] = await Promise.all([
+    repos.catalog.listAll(),
+    repos.rules.listByHousehold(householdId),
+    repos.purchases.listByHousehold(householdId),
+  ]);
+  const product = products.find((p) => p.product_id === productId);
+  if (!product) throw new HttpError(404, 'item not found');
+
+  // Allergy gate first, with a specific, visible message (the demo moment).
+  const conflict = product.allergen_tags.find((a) => profile.allergies.includes(a));
+  if (conflict) {
+    throw new HttpError(409, `Blocked — household ${conflict} rule`);
+  }
+  // Then the rest of the constitution (diet, brand lock, stock, freshness).
+  const avoidIds = new Set(rules.filter((r) => r.rule === 'avoid').map((r) => r.product_id));
+  const filterCtx = { profile, dietary: buildDietary(profile, []), avoidIds, now };
+  if (!passesFilter(product, filterCtx)) {
+    const lockedBrand = profile.brand_locks[product.category];
+    if (lockedBrand && product.brand !== lockedBrand) {
+      throw new HttpError(409, `Blocked — ${product.category} is locked to ${lockedBrand}`);
+    }
+    throw new HttpError(409, 'Blocked — not available for this household');
+  }
+
+  const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, purchases);
+  const sameCategory = products.filter((p) => p.category === product.category && passesFilter(p, filterCtx));
+  const warnRule = rules.find((r) => r.rule === 'warn' && r.product_id === productId);
+
+  const line = buildUserLine({
+    product,
+    qty: 1,
+    sourceTag: 'added by you',
+    why: 'You added this.',
+    profile,
+    sameCategory,
+    timesBought,
+    mostBoughtBrand,
+    now,
+    warnReason: warnRule?.reason,
+  });
+
+  const lines = [...draft.lines, line];
+  const priceOf = await priceLookup(repos);
+  const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  return repos.drafts.put(next);
+}
+
+export async function reorderFromOrder(
+  repos: Repositories,
+  householdId: string,
+  orderId: string,
+  now: Date,
+): Promise<DraftBasket> {
+  const order = await repos.orders.get(orderId);
+  if (!order) throw new HttpError(404, 'order not found');
+  const profile = await repos.households.get(householdId);
+  if (!profile) throw new HttpError(404, 'household not found');
+
+  const [products, rules, purchases] = await Promise.all([
+    repos.catalog.listAll(),
+    repos.rules.listByHousehold(householdId),
+    repos.purchases.listByHousehold(householdId),
+  ]);
+  const avoidIds = new Set(rules.filter((r) => r.rule === 'avoid').map((r) => r.product_id));
+  const filterCtx = { profile, dietary: buildDietary(profile, []), avoidIds, now };
+  const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, purchases);
+  const byId = new Map(products.map((p) => [p.product_id, p]));
+
+  const lines: CartLine[] = [];
+  for (const ol of order.lines) {
+    const product = byId.get(ol.product_id);
+    if (!product) continue;
+    if (!passesFilter(product, filterCtx)) continue; // skip items now blocked by the constitution
+    const warnRule = rules.find((r) => r.rule === 'warn' && r.product_id === product.product_id);
+    const sameCategory = products.filter((p) => p.category === product.category && passesFilter(p, filterCtx));
+    lines.push(
+      buildUserLine({
+        product,
+        qty: ol.qty,
+        sourceTag: 'reordered',
+        why: 'From a past order of yours.',
+        profile,
+        sameCategory,
+        timesBought,
+        mostBoughtBrand,
+        now,
+        warnReason: warnRule?.reason,
+      }),
+    );
+  }
+  if (lines.length === 0) throw new HttpError(409, 'none of that order is available right now');
+
+  const mission: MissionSpec = {
+    occasion: 'reorder',
+    constraints: { dietary: profile.diet },
+    explicit_items: [],
+    exclusions_from_rules: [],
+    source: 'in_app_text',
+  };
+  const itemsTotal = lines.reduce((sum, l) => sum + (byId.get(l.product_id)?.price_inr ?? 0) * l.qty, 0);
+  const draft: DraftBasket = {
+    household_id: householdId,
+    mission,
+    lines,
+    have_already: [],
+    completeness_pct: 100,
+    totals: computeTotals(itemsTotal),
+    created_at: now.toISOString(),
+  };
+  return repos.drafts.put(draft);
+}
+
+export async function resolveBudget(
+  repos: Repositories,
+  householdId: string,
+  budgetInr: number,
+  now: Date,
+): Promise<DraftBasket> {
+  const draft = await repos.drafts.get(householdId);
+  if (!draft) throw new HttpError(404, 'no active basket');
+  // Re-run the SAME deterministic solver with a new budget cap — no new logic.
+  const mission: MissionSpec = {
+    ...draft.mission,
+    constraints: { ...draft.mission.constraints, budget_inr: budgetInr },
+  };
+  const tag = SOURCE_TAGS[mission.source];
+  const next = await solveMission(repos, householdId, mission, now, tag ? { sourceTag: tag } : {});
   return repos.drafts.put(next);
 }
 

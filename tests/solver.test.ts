@@ -99,6 +99,15 @@ describe('golden movie_night basket (§9 M3 AC)', () => {
   it('created_at is pinned to SEED_NOW (deterministic clock)', () => {
     expect(draft.created_at).toBe(NOW.toISOString());
   });
+
+  it('surfaces the budget-repair summary (dropped to fit ₹800)', () => {
+    expect(draft.repair).toBeDefined();
+    expect(draft.repair?.budget_inr).toBe(800);
+    expect(draft.repair?.pre_payable).toBeGreaterThan(800);
+    expect(draft.repair?.dropped.length).toBeGreaterThan(0);
+    // The dropped item is the EcoPlates disposables anchor.
+    expect(draft.repair?.dropped[0]?.name).toContain('EcoPlates');
+  });
 });
 
 describe('allergy dual gate (invariant #4)', () => {

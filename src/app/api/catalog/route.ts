@@ -15,6 +15,7 @@ export async function GET(): Promise<Response> {
       price_inr: p.price_inr,
       unit_size: p.unit_size,
       perishable: p.perishable,
+      expiry_date: p.expiry_date ?? null,
     }));
     return jsonOk(lite);
   } catch (err) {

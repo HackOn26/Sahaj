@@ -12,7 +12,16 @@ import {
 } from '@/infra/memory/repos';
 import { recomputePantry } from '@/infra/pantry-service';
 import { generateDigest } from '@/infra/digest-service';
-import { confirmDraft, removeLine, swapLine } from '@/infra/basket-service';
+import {
+  addLine,
+  confirmDraft,
+  removeLine,
+  reorderFromOrder,
+  resolveBudget,
+  swapLine,
+} from '@/infra/basket-service';
+import { solveMission } from '@/infra/solver-service';
+import type { MissionSpec } from '@/core/types';
 import { seedNow } from '@/core/time';
 import { buildSeed } from '../data/build-seed';
 
@@ -131,6 +140,79 @@ describe('autopilot off empties the digest for a category', () => {
     });
     const draft = await generateDigest(repos, HID, NOW);
     expect(draft.lines.map((l) => l.product_id)).not.toContain(MILK);
+  });
+});
+
+describe('reorder a past order (S4)', () => {
+  it('rebuilds a draft from a stored order without auto-confirming', async () => {
+    const repos = await freshRepos();
+    await generateDigest(repos, HID, NOW);
+    await removeLine(repos, HID, BREAD, NOW);
+    const order = await confirmDraft(repos, HID, NOW); // order with milk
+    const ordersBefore = (await repos.orders.listByHousehold(HID)).length;
+
+    const draft = await reorderFromOrder(repos, HID, order.order_id, NOW);
+    expect(draft.mission.occasion).toBe('reorder');
+    expect(draft.lines.map((l) => l.product_id)).toContain(MILK);
+    expect(draft.lines.every((l) => l.source_tag === 'reordered')).toBe(true);
+    // Never auto-confirms — no new order was created.
+    expect((await repos.orders.listByHousehold(HID)).length).toBe(ordersBefore);
+  });
+
+  it('throws for an unknown order', async () => {
+    const repos = await freshRepos();
+    await expect(reorderFromOrder(repos, HID, 'nope', NOW)).rejects.toThrow();
+  });
+});
+
+describe('live budget re-solve (S6)', () => {
+  const movieMission: MissionSpec = {
+    occasion: 'movie_night',
+    servings: 6,
+    constraints: { budget_inr: 800, dietary: ['vegetarian'] },
+    explicit_items: [],
+    exclusions_from_rules: [],
+    source: 'in_app_text',
+  };
+
+  it('re-solves to a smaller basket at a lower cap, larger at a higher cap', async () => {
+    const repos = await freshRepos();
+    const d800 = await solveMission(repos, HID, movieMission, NOW);
+    await repos.drafts.put(d800);
+
+    const d500 = await resolveBudget(repos, HID, 500, NOW);
+    expect(d500.totals.payable).toBeLessThanOrEqual(d800.totals.payable);
+    expect(d500.lines.length).toBeLessThanOrEqual(d800.lines.length);
+    expect(d500.mission.constraints.budget_inr).toBe(500);
+
+    const d1000 = await resolveBudget(repos, HID, 1000, NOW);
+    expect(d1000.totals.payable).toBeGreaterThanOrEqual(d500.totals.payable);
+  });
+});
+
+describe('add item enforces the constitution (P1.3)', () => {
+  it('blocks an allergen (peanut) SKU with a clear message', async () => {
+    const repos = await freshRepos();
+    await generateDigest(repos, HID, NOW);
+    await expect(
+      addLine(repos, HID, 'p-namkeen-haldiram-peanut-sev-200g', NOW),
+    ).rejects.toThrow(/peanut/i);
+  });
+
+  it('blocks a non-locked milk brand with a brand-lock message', async () => {
+    const repos = await freshRepos();
+    await generateDigest(repos, HID, NOW);
+    await expect(addLine(repos, HID, 'p-milk-mother-dairy-1l', NOW)).rejects.toThrow(/lock/i);
+  });
+
+  it('adds an allergy-safe item, tagged "added by you"', async () => {
+    const repos = await freshRepos();
+    await generateDigest(repos, HID, NOW);
+    const draft = await addLine(repos, HID, 'p-chips-lays-classic-90g', NOW);
+    const line = draft.lines.find((l) => l.product_id === 'p-chips-lays-classic-90g');
+    expect(line).toBeDefined();
+    expect(line?.source_tag).toBe('added by you');
+    expect(line?.checks.allergy_safe).toBe(true);
   });
 });
 

@@ -17,6 +17,7 @@ export interface ProductLite {
   price_inr: number;
   unit_size: string;
   perishable: boolean;
+  expiry_date: string | null;
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -52,9 +53,22 @@ export const api = {
       swap_product_id: swapProductId,
     }),
   confirm: () => postJson<Order>('/api/basket/confirm', { confirm: true }),
+  addItem: async (productId: string): Promise<{ ok: boolean; draft?: DraftBasket; error?: string }> => {
+    const res = await fetch('/api/basket/add', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ product_id: productId }),
+    });
+    const data = await res.json();
+    if (!res.ok) return { ok: false, error: typeof data?.error === 'string' ? data.error : `add → ${res.status}` };
+    return { ok: true, draft: data as DraftBasket };
+  },
   getHousehold: () =>
     getJson<{ profile: HouseholdProfile; pantry: PantryState[]; rules: FeedbackRule[] }>('/api/household'),
   getForecast: (pincode: string) => getJson<OpsForecast>(`/api/ops/forecast?pincode=${encodeURIComponent(pincode)}`),
+  getOrders: () => getJson<Order[]>('/api/orders'),
+  reorder: (orderId: string) => postJson<DraftBasket>('/api/basket/reorder', { order_id: orderId }),
+  resolveBudget: (budgetInr: number) => postJson<DraftBasket>('/api/basket/resolve-budget', { budget_inr: budgetInr }),
   putHousehold: async (profile: HouseholdProfile): Promise<HouseholdProfile> => {
     const res = await fetch('/api/household', {
       method: 'PUT',

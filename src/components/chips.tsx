@@ -1,18 +1,26 @@
-// Draft-basket presentational vocabulary — monochrome, restrained. Confidence
-// reads as a filled/half/empty dot; checks as small marks; tags as hairline
-// badges; the simulated label as a quiet uppercase tag. No bright colors.
+// Draft-basket presentational vocabulary. Defined once, reused everywhere.
+// Confidence: high = green, medium = amber, low = grey. Checks: pass = green
+// tick, fail = red. Source tags: one neutral pill, label differentiates.
 import { Check, X, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { confidenceLevel } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import type { CartChecks } from '@/core/types';
 
+const CONFIDENCE_STYLES = {
+  High: { pill: 'bg-success-soft text-success', dot: 'bg-success' },
+  Medium: { pill: 'bg-warning-soft text-warning', dot: 'bg-warning' },
+  Low: { pill: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+} as const;
+
 export function ConfidenceChip({ value }: { value: number }) {
   const level = confidenceLevel(value);
-  const fill = level === 'High' ? 'opacity-100' : level === 'Medium' ? 'opacity-50' : 'opacity-20';
+  const style = CONFIDENCE_STYLES[level];
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-      <span className={cn('h-1.5 w-1.5 rounded-full bg-foreground', fill)} />
+    <span
+      className={cn('inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] font-medium', style.pill)}
+    >
+      <span className={cn('h-1.5 w-1.5 rounded-full', style.dot)} />
       {level} confidence
     </span>
   );
@@ -23,10 +31,10 @@ export function SourceTag({ tag }: { tag: string }) {
 }
 
 const CHECK_LABELS: Record<keyof CartChecks, string> = {
-  in_stock: 'stock',
-  allergy_safe: 'allergy-safe',
-  budget_fit: 'budget',
-  fresh: 'fresh',
+  in_stock: 'In stock',
+  allergy_safe: 'Allergy-safe',
+  budget_fit: 'Budget fit',
+  fresh: 'Fresh',
 };
 
 export function CheckBadges({ checks }: { checks: CartChecks }) {
@@ -35,12 +43,9 @@ export function CheckBadges({ checks }: { checks: CartChecks }) {
       {(Object.keys(CHECK_LABELS) as Array<keyof CartChecks>).map((key) => {
         const passed = checks[key];
         return (
-          <span
-            key={key}
-            className={cn('inline-flex items-center gap-1', passed ? 'text-muted-foreground' : 'text-destructive')}
-          >
+          <span key={key} className={cn('inline-flex items-center gap-1', passed ? 'text-success' : 'text-destructive')}>
             {passed ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
-            {CHECK_LABELS[key]}
+            <span className={passed ? 'text-muted-foreground' : 'text-destructive'}>{CHECK_LABELS[key]}</span>
           </span>
         );
       })}
@@ -50,8 +55,8 @@ export function CheckBadges({ checks }: { checks: CartChecks }) {
 
 export function WarnBanner({ reason }: { reason: string }) {
   return (
-    <div className="flex items-start gap-2 rounded-md border border-border bg-muted px-2.5 py-1.5 text-[11px] text-foreground">
-      <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-destructive" />
+    <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning-soft px-2.5 py-1.5 text-[11px] text-warning">
+      <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
       <span>{reason}</span>
     </div>
   );
@@ -61,12 +66,11 @@ export function CompletenessBar({ pct }: { pct: number }) {
   return (
     <div className="space-y-1.5">
       <div className="flex justify-between text-[11px] text-muted-foreground">
-        <span>Mission completeness</span>
-        <span className="tabular-nums text-foreground">{pct}%</span>
+        <span>Mission {pct}% covered</span>
       </div>
       <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-foreground transition-all"
+          className="h-full rounded-full bg-foreground transition-[width] duration-500 ease-out motion-reduce:transition-none"
           style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
         />
       </div>

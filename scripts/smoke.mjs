@@ -188,6 +188,21 @@ async function m6_reelAndGoldenIntent() {
   );
   ok('golden lines carry whys + confidence + checks', hasWhysAndChips);
   ok('golden lines offer swaps', (golden.lines ?? []).some((l) => (l.swaps ?? []).length > 0));
+
+  // P1.1 — budget-repair summary surfaced for the UI.
+  ok('golden has budget-repair summary', !!golden.repair, 'no repair field');
+  ok('repair pre-payable exceeded the ₹800 cap', golden.repair && golden.repair.pre_payable > 800);
+  ok('repair dropped at least one line', golden.repair && (golden.repair.dropped ?? []).length > 0);
+
+  // P1.3 — add-item enforces the allergy guardrail (visible block).
+  const blocked = await postJson('/api/basket/add', { product_id: 'p-namkeen-haldiram-peanut-sev-200g' });
+  ok('add peanut item blocked (409)', blocked.status === 409, `got ${blocked.status}`);
+  const blockedBody = await blocked.json();
+  ok('block message cites the peanut rule', typeof blockedBody.error === 'string' && /peanut/i.test(blockedBody.error));
+  const added = await postJson('/api/basket/add', { product_id: 'p-stationery-classmate-notebook' });
+  ok('add allergy-safe item succeeds (200)', added.status === 200, `got ${added.status}`);
+  const addedBody = await added.json();
+  ok('added line is tagged "added by you"', (addedBody.lines ?? []).some((l) => l.source_tag === 'added by you'));
 }
 
 async function m7_feedbackGharOps() {
@@ -220,6 +235,35 @@ async function m7_feedbackGharOps() {
   ok('ops bands p10 ≤ expected ≤ p90', (forecast.sku_demand ?? []).every((d) => d.p10 <= d.expected_units && d.expected_units <= d.p90));
 }
 
+async function s_strategyFeatures() {
+  console.log('S: expiry · reorder · live budget re-solve');
+
+  // S3 — catalog projection surfaces expiry_date on perishables.
+  const catalog = await (await fetch(`${BASE}/api/catalog`)).json();
+  const perishable = (catalog ?? []).find((p) => p.perishable && p.expiry_date);
+  ok('catalog perishable carries expiry_date', !!perishable, 'no perishable with expiry');
+
+  // S4 — reorder a past order rebuilds a draft (an order exists from M5 confirm).
+  const ords = await (await fetch(`${BASE}/api/orders`)).json();
+  ok('an order exists to reorder', Array.isArray(ords) && ords.length > 0);
+  if (Array.isArray(ords) && ords.length > 0) {
+    const last = ords[ords.length - 1];
+    const re = await postJson('/api/basket/reorder', { order_id: last.order_id });
+    ok('reorder → 200', re.status === 200, `got ${re.status}`);
+    const reDraft = await re.json();
+    ok('reorder draft occasion is "reorder"', reDraft.mission?.occasion === 'reorder');
+    ok('reorder lines tagged "reordered"', (reDraft.lines ?? []).every((l) => l.source_tag === 'reordered'));
+  }
+
+  // S6 — live budget re-solve via the existing solver.
+  const golden = await (await postJson('/api/intent', { text: 'Movie night for 6 under ₹800', source: 'in_app_text' })).json();
+  const tighter = await (await postJson('/api/basket/resolve-budget', { budget_inr: 500 })).json();
+  ok('resolve-budget 500 ≤ original payable', tighter.totals?.payable <= golden.totals?.payable);
+  ok('resolve-budget echoes the new cap', tighter.mission?.constraints?.budget_inr === 500);
+  const looser = await (await postJson('/api/basket/resolve-budget', { budget_inr: 1000 })).json();
+  ok('resolve-budget 1000 ≥ tighter payable', looser.totals?.payable >= tighter.totals?.payable);
+}
+
 async function main() {
   console.log(`Starting dev server on :${PORT} …`);
   const server = spawn('npx', ['next', 'dev', '--port', PORT], {
@@ -239,6 +283,7 @@ async function main() {
     await m5_digestFlow();
     await m6_reelAndGoldenIntent();
     await m7_feedbackGharOps();
+    await s_strategyFeatures();
   } catch (err) {
     failed += 1;
     failures.push({ name: 'harness', detail: String(err) });

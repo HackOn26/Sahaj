@@ -476,7 +476,9 @@ export const ANCHORS: AnchorSpec[] = [
     diet_tags: VEGAN,
     allergen_tags: [],
     rating: 4.0,
-    complaint_rate: 0.04,
+    // Best (lowest complaint) in the disposables slot, so it's the line the
+    // movie-night budget repair drops — a clean, named item in the UI message.
+    complaint_rate: 0.02,
   },
   // --- Peanut-allergen SKUs (must be filtered for this household) ---------
   {

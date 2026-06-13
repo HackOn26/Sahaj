@@ -10,6 +10,7 @@ import type { ParseFailed } from '@/core/types';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const EXAMPLES = ['Movie night for 6 under ₹800', 'Breakfast for the week'];
 
@@ -31,8 +32,10 @@ export function IntentScreen() {
     setClarify(null);
     setError(null);
     try {
+      const t0 = performance.now();
       const result = await api.postIntent(body);
       if (result.ok) {
+        sessionStorage.setItem('sahaj_assembly_ms', String(Math.round(performance.now() - t0)));
         router.push('/');
       } else if (result.parseFailed) {
         setClarify(result.parseFailed);
@@ -110,7 +113,21 @@ export function IntentScreen() {
         </p>
       </div>
 
-      {busy && <p className="text-sm text-muted-foreground">Compiling…</p>}
+      {busy && (
+        <div className="space-y-2.5" aria-busy="true" aria-label="Building your basket">
+          <p className="text-sm text-muted-foreground">Building your basket…</p>
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-2 rounded-lg border border-border p-3.5">
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-4 w-2/5" />
+                <Skeleton className="h-4 w-10" />
+              </div>
+              <Skeleton className="h-3 w-1/4" />
+              <Skeleton className="h-3 w-3/4" />
+            </div>
+          ))}
+        </div>
+      )}
 
       {clarify && (
         <div className="rounded-md border border-border bg-muted px-3 py-2.5 text-sm">

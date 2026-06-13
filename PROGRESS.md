@@ -439,3 +439,93 @@ seed.json (generated).
 reel, feedback, ops, scaffold (+ `__snapshots__/solver.test.ts.snap`).
 
 `scripts/smoke.mjs`. Docs: `PROGRESS.md`, `docs/DECISIONS.md`.
+
+---
+
+# UI build checklist (judge-demo polish)
+
+## P0 — done ✅ (all verified at 390px, check + smoke green)
+
+- **P0.1** Why-string on every line (humanized — no internal slot ids) +
+  colored confidence chip (high=green / medium=amber / low=grey). Why truncates
+  to one line, tap-to-expand (keyboard-focusable, `aria-expanded`).
+- **P0.2** Four check badges per line — pass = green tick, fail = red X.
+- **P0.3** "Already have — not buying" greyed/struck section, each with the real
+  pantry note ("You have ~2 packs", from `est_stock_units`).
+- **P0.4** All-in price breakdown, always expanded (items + delivery + handling
+  + platform = payable).
+- **P0.5** Sticky bottom "Confirm order · ₹X" (thumb-reachable) → animated green
+  "Order confirmed" card + transient toast, basket clears. Server still the only
+  charge path.
+- **P0.6** Real measured "Ready in 0.3s" badge (client `performance.now()`
+  around the assemble call; carried across the intent→basket nav via
+  sessionStorage). Honest measured time, not a fabricated number.
+- **P0.7** "Simulated" badges on Ghar + Ops (already present, kept).
+
+Design tokens defined once in `globals.css` (confidence/check semantic colors +
+soft backgrounds, motion-safe keyframes). `prefers-reduced-motion` respected.
+
+## P1 — done ✅ (all verified at 390px, check + smoke green)
+
+- **P1.1** Animated budget bar (`BudgetBar.tsx`). Real solver data: added an
+  optional `repair` field to `DraftBasket` (pre_payable, budget, swaps,
+  dropped). On mount the bar fills past the ₹800 cap, then drops under it; shows
+  "Removed EcoPlates Paper Plates 6-pack to fit ₹800" + "Adjusted −₹60".
+  Reduced-motion shows the end state. (Top-5 demo beat.)
+- **P1.2** Swap chips with friendly labels (Cheaper / Premium / Your usual /
+  Bigger pack) + ₹ delta, calling `/api/basket/swap`.
+- **P1.3** Allergy block as a visible interaction: an "Add an item" search
+  (`AddItem.tsx`) + `POST /api/basket/add` that enforces the SAME constitution
+  gates as the solver. Adding a peanut SKU shows "Blocked — household peanut
+  rule" (verified live); brand-locked / non-veg items blocked too. Warn-rule
+  items render the warn banner.
+- **P1.4** Source-tag chips ("Running low" / "From Ghar group" / "From your
+  reel" / "added by you").
+- **P1.5** Completeness as "Mission N% covered".
+- **P1.6** Intent compile shows a skeleton basket (`ui/skeleton.tsx`), not a
+  spinner.
+- **P1.7** Ops heatmap with p10/p90 bands (kept).
+
+## P2 — done ✅
+
+- **P2.1 / P2.5** Before/after intro + empty-state direction: the basket empty
+  state is a "Shopping, inverted" card (20–30 min labelled illustrative) with a
+  Generate CTA and an intent hint; intent screen keeps its examples.
+- **P2.2** Per-category autopilot controls on Settings (off / suggest /
+  pre-fill); suggest-channel lines render an explicit "Add?" affordance.
+- **P2.3** Pantry detail in the digest why: "Running low — about N days left,
+  from your order history" (honest; days-left is real from the state engine).
+- **P2.4** Skip acknowledgement toast ("Noted — we'll suggest this less often")
+  when a digest line is removed, reflecting the real skip event.
+
+**Gotcha learned:** never run `npm run smoke` (which spawns its own `next dev`)
+while the Preview dev server is running — both share `.next` and clobber each
+other's compiled chunks (ENOENT on route.js / FOUC). Stop the preview before
+smoke. Recorded in docs/DECISIONS.md.
+
+## Strategy add-on S1–S7 — done ✅ (all verified at 390px; 104 tests, 66 smoke)
+
+- **S1** Predictive nudge after confirm — re-fetches the pantry, picks the
+  nearest predicted stockout NOT in the order, days = est_stock /
+  consumption_rate. Verified: "Heads up — Surf Excel Easy Wash 1kg likely runs
+  low in ~1 day." (`DraftBasket.tsx`, real `GET /api/household` data.)
+- **S2** `HouseholdHeader.tsx` — members, diet, "avoids peanut", "Your usual:
+  Amul Taaza · Colgate" (brand_locks), "Typical spend ~₹6,000/month". All real
+  fields. (Labelled /month, not /week — honest, since the field is
+  `monthly_budget_hint`; see DECISIONS.)
+- **S3** Best-before on perishable lines — added `expiry_date` to the catalog
+  projection + `ProductLite`; renders "Best before 21 Jun" only for perishables.
+- **S4** `POST /api/basket/reorder {order_id}` rebuilds a draft from a stored
+  order (re-validated against the constitution; never auto-confirms). "Reorder
+  last order · ₹405" button in the empty state.
+- **S5** Recent-bought pills in `AddItem` — the household's own purchases from
+  `GET /api/orders`, one-tap re-add via the existing `/api/basket/add`.
+- **S6** Live budget slider — `BudgetBar` now renders whenever the mission has a
+  budget; dragging ₹500–₹1000 re-runs the SAME solver via
+  `POST /api/basket/resolve-budget`. Verified: ₹800→₹500 dropped Lay's + ice
+  cream + EcoPlates live ("Adjusted −₹440"). Reduced-motion safe.
+- **S7** `FeedbackPrompt` on the receipt — quiet "Anything wrong with that
+  order?" → existing `/api/feedback` (real avoid/warn rules).
+
+New tests: reorder (rebuild + no auto-confirm), live budget re-solve. New smoke:
+catalog expiry, reorder, resolve-budget. All real data — nothing fabricated.

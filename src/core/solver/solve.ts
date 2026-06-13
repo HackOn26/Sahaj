@@ -3,6 +3,7 @@
 // swaps → warns → explanations → totals. The LLM never reaches here; it only
 // produces the MissionSpec that feeds it (invariant #2).
 import {
+  type BudgetRepair,
   type CartChecks,
   type CartLine,
   type DraftBasket,
@@ -117,7 +118,12 @@ export function solve(input: SolveInput): DraftBasket {
       return st !== undefined && st.p_stockout_next_cycle < 0.2 && st.est_stock_units >= qtyFor(p.category);
     });
     if (covered) {
-      haveAlready.push({ product_id: covered.product_id, note: 'you have this' });
+      const st = pantryBySku.get(covered.product_id);
+      const packs = st ? Math.max(1, Math.round(st.est_stock_units)) : 1;
+      haveAlready.push({
+        product_id: covered.product_id,
+        note: `You have ~${packs} pack${packs === 1 ? '' : 's'}`,
+      });
       usedIds.add(covered.product_id);
       coveredSlots.add(slot.id);
       continue;
@@ -167,6 +173,13 @@ export function solve(input: SolveInput): DraftBasket {
   const repairedProductBySlot = new Map(repair.lines.map((l) => [l.slotId, l.product]));
   for (const slotId of repair.droppedSlotIds) coveredSlots.delete(slotId);
 
+  // Capture the pre-repair state so the UI can show what the repair changed.
+  const preRepairLines = solvedLines;
+  const preRepairItemsTotal = preRepairLines.reduce(
+    (sum, l) => sum + l.product.price_inr * l.qty,
+    0,
+  );
+
   solvedLines = solvedLines
     .filter((l) => survivingSlotIds.has(l.slot.id))
     .map((l) => {
@@ -184,6 +197,24 @@ export function solve(input: SolveInput): DraftBasket {
     });
 
   const withinBudget = repair.withinBudget;
+
+  // Budget-repair summary for the UI (only when a repair actually happened).
+  let repairMeta: BudgetRepair | undefined;
+  if (budget !== null && (repair.repairs.length > 0 || repair.droppedSlotIds.length > 0)) {
+    const droppedSet = new Set(repair.droppedSlotIds);
+    repairMeta = {
+      pre_payable: computeTotals(preRepairItemsTotal).payable,
+      budget_inr: budget,
+      swaps: repair.repairs.map((r) => ({
+        from_name: productById.get(r.fromId)?.name ?? r.fromId,
+        to_name: productById.get(r.toId)?.name ?? r.toId,
+        saved: r.saved,
+      })),
+      dropped: preRepairLines
+        .filter((l) => droppedSet.has(l.slot.id))
+        .map((l) => ({ name: l.product.name })),
+    };
+  }
 
   // Build final cart lines.
   const lines: CartLine[] = solvedLines.map((l) => {
@@ -258,6 +289,7 @@ export function solve(input: SolveInput): DraftBasket {
     completeness_pct: completeness,
     totals: computeTotals(itemsTotal),
     created_at: now.toISOString(),
+    ...(repairMeta ? { repair: repairMeta } : {}),
   };
   return DraftBasketSchema.parse(draft);
 }

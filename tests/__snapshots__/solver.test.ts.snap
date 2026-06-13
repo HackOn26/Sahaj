@@ -31,7 +31,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         },
       ],
       "warn": undefined,
-      "why": "Covers snack_main for 6. Fits ₹800.",
+      "why": "Covers the main snack for 6. Fits ₹800.",
     },
     {
       "channel": "add",
@@ -59,7 +59,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         },
       ],
       "warn": undefined,
-      "why": "Covers beverage for 6. Fits ₹800.",
+      "why": "Covers drinks for 6. Fits ₹800.",
     },
     {
       "channel": "add",
@@ -87,7 +87,7 @@ exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`]
         },
       ],
       "warn": undefined,
-      "why": "Covers snack_secondary for 6. Fits ₹800.",
+      "why": "Covers a side snack for 6. Fits ₹800.",
     },
     {
       "channel": "add",

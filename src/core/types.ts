@@ -216,6 +216,19 @@ export const Totals = z.object({
 });
 export type Totals = z.infer<typeof Totals>;
 
+/**
+ * Budget-repair summary (§5.3 step 5) — what the solver changed to fit the
+ * mission budget. Surfaced so the UI can show the repair, not fabricate it.
+ */
+export const BudgetRepair = z.object({
+  /** Payable before any repair (over budget). */
+  pre_payable: z.number(),
+  budget_inr: z.number(),
+  swaps: z.array(z.object({ from_name: z.string(), to_name: z.string(), saved: z.number() })),
+  dropped: z.array(z.object({ name: z.string() })),
+});
+export type BudgetRepair = z.infer<typeof BudgetRepair>;
+
 export const DraftBasket = z.object({
   household_id: z.string(),
   mission: MissionSpec,
@@ -224,6 +237,7 @@ export const DraftBasket = z.object({
   completeness_pct: z.number(),
   totals: Totals,
   created_at: ISODate,
+  repair: BudgetRepair.optional(),
 });
 export type DraftBasket = z.infer<typeof DraftBasket>;
 
