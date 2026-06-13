@@ -19,7 +19,20 @@ interface Bubble {
 
 export function GharScreen() {
   const [catalog, setCatalog] = useState<Map<string, ProductLite> | null>(null);
-  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [bubbles, setBubbles] = useState<Bubble[]>(() => {
+    // Load from localStorage on mount
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('ghar_chat_bubbles');
+      if (saved) {
+        try {
+          return JSON.parse(saved) as Bubble[];
+        } catch {
+          return [];
+        }
+      }
+    }
+    return [];
+  });
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -27,6 +40,13 @@ export function GharScreen() {
   useEffect(() => {
     void api.getCatalog().then((products) => setCatalog(new Map(products.map((p) => [p.product_id, p]))));
   }, []);
+
+  // Save to localStorage whenever bubbles change
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('ghar_chat_bubbles', JSON.stringify(bubbles));
+    }
+  }, [bubbles]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });

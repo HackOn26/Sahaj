@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 const LINKS = [
   { href: '/', label: 'Basket' },
   { href: '/intent', label: 'Intent' },
+  { href: '/browse', label: 'Browse' },
   { href: '/settings', label: 'Settings' },
   { href: '/ghar', label: 'Ghar' },
   { href: '/ops', label: 'Ops' },
