@@ -377,7 +377,7 @@ export function DraftBasket() {
                 disabled={busy}
               />
             ))}
-            {draft.lines.length === 0 && (
+            {draft.lines && draft.lines.length === 0 && (
               <EmptyState
                 icon="🛒"
                 title="Your basket is empty"
