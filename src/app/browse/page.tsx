@@ -323,79 +323,105 @@ export default function BrowsePage() {
       {/* Product Grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(2, 1fr)',
-        gap: 'var(--space-3)',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+        gap: '16px',
         paddingBottom: '80px',
       }}>
         {displayProducts.map((product) => (
           <div
             key={product.product_id}
-            className="swiss-card"
             style={{
-              padding: 'var(--space-3)',
+              background: '#FFFFFF',
+              border: '1px solid #E7E7E7',
+              borderRadius: '8px',
+              padding: '12px',
               display: 'flex',
               flexDirection: 'column',
-              gap: 'var(--space-2)',
+              gap: '8px',
               transition: 'box-shadow 0.15s',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 1px 4px rgba(0, 0, 0, 0.08)'}
+            onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)'}
             onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
           >
             {/* Placeholder for image */}
             <div style={{
               aspectRatio: '1',
-              borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-tertiary)',
+              borderRadius: '6px',
+              background: '#F7F8F8',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '32px',
+              fontSize: '48px',
             }}>
               {getCategoryEmoji(product.category)}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-              <div className="t-body" style={{
-                fontWeight: '500',
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div style={{
+                fontSize: '14px',
+                fontWeight: '400',
                 lineHeight: '1.3',
+                color: '#0F1111',
                 display: '-webkit-box',
                 WebkitLineClamp: 2,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
+                minHeight: '36px',
               }}>
                 {product.name}
               </div>
-              <div className="t-small t-subtle" style={{
+              <div style={{
+                fontSize: '12px',
+                color: '#565959',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
               }}>
                 {product.brand} • {product.unit_size}
               </div>
-              <div className="badge badge-success" style={{
+              <div style={{
+                background: '#FFF8F0',
+                color: '#B7791F',
+                border: '1px solid #FAC775',
+                borderRadius: '3px',
+                padding: '2px 6px',
+                fontSize: '11px',
+                fontWeight: '500',
                 display: 'inline-flex',
                 alignSelf: 'flex-start',
               }}>
-                🚀 Delivery in 10 minutes
+                ⚡ 10 min
               </div>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                paddingTop: 'var(--space-1)',
+                marginTop: '4px',
               }}>
-                <span className="t-body" style={{ fontWeight: '500', fontFamily: 'var(--font-mono)' }}>
+                <span style={{
+                  fontSize: '16px',
+                  fontWeight: '500',
+                  color: '#0F1111',
+                  fontFamily: 'monospace',
+                }}>
                   ₹{product.price_inr}
                 </span>
                 <button
                   onClick={() => addToBasket(product.product_id)}
                   disabled={adding === product.product_id}
-                  className="btn-primary"
                   style={{
-                    padding: '6px 12px',
-                    fontSize: '12px',
-                    background: adding === product.product_id ? 'var(--status-success-text)' : 'var(--accent-amazon)',
+                    padding: '6px 14px',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    background: adding === product.product_id ? '#067D62' : '#FF9900',
+                    color: adding === product.product_id ? '#FFFFFF' : '#0F1111',
+                    border: `1px solid ${adding === product.product_id ? '#067D62' : '#FFA41C'}`,
+                    borderRadius: '6px',
+                    cursor: adding === product.product_id ? 'default' : 'pointer',
+                    transition: 'background 0.15s',
                   }}
+                  onMouseEnter={(e) => !adding && (e.currentTarget.style.background = '#FA8900')}
+                  onMouseLeave={(e) => !adding && (e.currentTarget.style.background = '#FF9900')}
                 >
                   {adding === product.product_id ? '✓ Added' : 'Add'}
                 </button>
