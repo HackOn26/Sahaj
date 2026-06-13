@@ -76,34 +76,56 @@ export function GharScreen() {
   };
 
   return (
-    <section className="space-y-4">
-      <div className="space-y-2">
-        <h1 className="text-lg font-semibold tracking-tight">Ghar group</h1>
+    <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+        <h1 className="t-h2">Ghar group</h1>
         <SimulatedLabel note="adapter — no real WhatsApp" />
       </div>
 
-      <div className="min-h-[260px] space-y-2.5 rounded-lg border border-border bg-muted/40 p-3">
+      <div style={{
+        minHeight: '260px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--space-3)',
+        borderRadius: 'var(--radius-lg)',
+        border: '1px solid var(--border-default)',
+        background: 'var(--bg-secondary)',
+        padding: 'var(--space-3)',
+      }}>
         {bubbles.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Try typing <span className="font-medium text-foreground">doodh khatam</span> — Sahaj adds
+          <p className="t-body t-muted">
+            Try typing <span style={{ fontWeight: '500', color: 'var(--text-primary)' }}>doodh khatam</span> — Sahaj adds
             milk to your draft, tagged from the group.
           </p>
         )}
         {bubbles.map((b, i) => (
-          <div key={i} className={cn('flex', b.from === 'you' ? 'justify-end' : 'justify-start')}>
-            <div
-              className={cn(
-                'max-w-[82%] rounded-lg px-3 py-2 text-sm',
-                b.from === 'you'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'border border-border bg-background',
-              )}
-            >
+          <div key={i} style={{
+            display: 'flex',
+            justifyContent: b.from === 'you' ? 'flex-end' : 'flex-start',
+          }}>
+            <div style={{
+              maxWidth: '82%',
+              borderRadius: 'var(--radius-lg)',
+              padding: 'var(--space-2) var(--space-3)',
+              fontSize: '14px',
+              background: b.from === 'you' ? 'var(--text-primary)' : 'var(--bg-primary)',
+              color: b.from === 'you' ? 'var(--text-inverse)' : 'var(--text-primary)',
+              border: b.from === 'you' ? 'none' : '1px solid var(--border-default)',
+            }}>
               <div>{b.text}</div>
               {b.lines && (
-                <ul className="mt-2 space-y-1.5">
+                <ul style={{
+                  marginTop: 'var(--space-2)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--space-2)',
+                }}>
                   {b.lines.map((l, j) => (
-                    <li key={j} className="flex items-center gap-2 text-xs">
+                    <li key={j} className="t-small" style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 'var(--space-2)',
+                    }}>
                       <span>{l.name}</span>
                       {l.tag && <SourceTag tag={l.tag} />}
                     </li>
@@ -116,7 +138,7 @@ export function GharScreen() {
         <div ref={endRef} />
       </div>
 
-      <div className="flex gap-2">
+      <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
         <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -124,16 +146,24 @@ export function GharScreen() {
             if (e.key === 'Enter') void send(text);
           }}
           placeholder="Message the group…"
+          style={{ flex: 1 }}
         />
-        <Button variant="secondary" size="sm" onClick={() => send('doodh khatam')} disabled={busy}>
+        <button className="btn-secondary" onClick={() => send('doodh khatam')} disabled={busy}>
           doodh khatam
-        </Button>
-        <Button size="sm" onClick={() => send(text)} disabled={busy || !text.trim()}>
+        </button>
+        <button className="btn-primary" onClick={() => send(text)} disabled={busy || !text.trim()}>
           Send
-        </Button>
+        </button>
       </div>
 
-      <Link href="/" className="block text-center text-xs text-muted-foreground hover:text-foreground">
+      <Link href="/" className="t-small t-muted" style={{
+        display: 'block',
+        textAlign: 'center',
+        textDecoration: 'none',
+        transition: 'color 0.15s',
+      }}
+      onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'}
+      onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}>
         View draft basket
       </Link>
     </section>

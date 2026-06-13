@@ -117,10 +117,10 @@ export default function BrowsePage() {
     return (
       <>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-        <div className="space-y-4">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
           <SearchBarSkeleton />
           <CategoryPillsSkeleton />
-          <div className="h-4" /> {/* Spacer for header */}
+          <div style={{ height: 'var(--space-4)' }} /> {/* Spacer for header */}
           <ProductGridSkeleton count={8} />
         </div>
       </>
@@ -132,16 +132,34 @@ export default function BrowsePage() {
   return (
     <>
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-      <div className="space-y-4">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
       {/* Header with Basket Link */}
       {basketCount > 0 && (
-        <div className="sticky top-0 z-20 bg-primary text-primary-foreground py-2 px-4 rounded-lg flex items-center justify-between">
-          <span className="text-sm font-medium">
+        <div style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 20,
+          background: 'var(--text-primary)',
+          color: 'var(--text-inverse)',
+          padding: 'var(--space-2) var(--space-4)',
+          borderRadius: 'var(--radius-lg)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+          <span className="t-body" style={{ fontWeight: '500' }}>
             {basketCount} {basketCount === 1 ? 'item' : 'items'} in basket
           </span>
           <a
             href="/"
-            className="rounded-md bg-primary-foreground text-primary px-3 py-1 text-xs font-medium hover:opacity-90"
+            className="btn-primary"
+            style={{
+              background: 'var(--text-inverse)',
+              color: 'var(--text-primary)',
+              padding: '4px 12px',
+              fontSize: '12px',
+              textDecoration: 'none',
+            }}
           >
             View Basket →
           </a>
@@ -149,19 +167,49 @@ export default function BrowsePage() {
       )}
 
       {/* Search Bar */}
-      <div className="sticky top-0 z-10 bg-background pt-2 pb-3 border-b">
-        <div className="relative">
+      <div style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 10,
+        background: 'var(--bg-secondary)',
+        paddingTop: 'var(--space-2)',
+        paddingBottom: 'var(--space-3)',
+        borderBottom: `1px solid var(--border-default)`,
+      }}>
+        <div style={{ position: 'relative' }}>
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`🔍 Search ${products.length.toLocaleString()}+ products...`}
-            className="w-full rounded-lg border border-border bg-background px-4 py-2.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+            style={{
+              width: '100%',
+              borderRadius: 'var(--radius-lg)',
+              border: `1px solid var(--border-default)`,
+              background: 'var(--bg-primary)',
+              padding: '10px 40px 10px 16px',
+              fontSize: '14px',
+              outline: 'none',
+              transition: 'border-color 0.15s',
+            }}
+            onFocus={(e) => e.currentTarget.style.borderColor = 'var(--border-strong)'}
+            onBlur={(e) => e.currentTarget.style.borderColor = 'var(--border-default)'}
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              style={{
+                position: 'absolute',
+                right: '12px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: 'var(--text-secondary)',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '16px',
+                padding: '4px',
+              }}
             >
               ✕
             </button>
@@ -169,7 +217,19 @@ export default function BrowsePage() {
           
           {/* Autocomplete Dropdown */}
           {suggestions.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-border rounded-lg shadow-lg overflow-hidden z-20">
+            <div style={{
+              position: 'absolute',
+              top: '100%',
+              left: 0,
+              right: 0,
+              marginTop: '4px',
+              background: 'var(--bg-primary)',
+              border: `1px solid var(--border-default)`,
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+              overflow: 'hidden',
+              zIndex: 20,
+            }}>
               {suggestions.map((suggestion, i) => (
                 <button
                   key={i}
@@ -177,9 +237,23 @@ export default function BrowsePage() {
                     setSearch(suggestion);
                     setDebouncedSearch(suggestion);
                   }}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-muted transition-colors flex items-center gap-2"
+                  className="t-body"
+                  style={{
+                    width: '100%',
+                    padding: 'var(--space-2) var(--space-4)',
+                    textAlign: 'left',
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 'var(--space-2)',
+                    transition: 'background 0.15s',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-secondary)'}
+                  onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
                 >
-                  <span className="text-muted-foreground">🔍</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>🔍</span>
                   <span>{suggestion}</span>
                 </button>
               ))}
@@ -187,23 +261,35 @@ export default function BrowsePage() {
           )}
         </div>
         {debouncedSearch && (
-          <div className="mt-1.5 text-xs text-muted-foreground">
+          <div className="t-small t-subtle" style={{ marginTop: '6px' }}>
             {filtered.length} results
           </div>
         )}
       </div>
 
       {/* Category Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+      <div style={{
+        display: 'flex',
+        gap: 'var(--space-2)',
+        overflowX: 'auto',
+        paddingBottom: 'var(--space-2)',
+      }}>
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-              selectedCategory === cat
-                ? 'bg-primary text-primary-foreground'
-                : 'bg-muted text-muted-foreground hover:bg-muted/80'
-            }`}
+            style={{
+              flexShrink: 0,
+              borderRadius: '16px',
+              padding: '6px 12px',
+              fontSize: '12px',
+              fontWeight: '500',
+              transition: 'background 0.15s, color 0.15s',
+              background: selectedCategory === cat ? 'var(--text-primary)' : 'var(--bg-tertiary)',
+              color: selectedCategory === cat ? 'var(--text-inverse)' : 'var(--text-secondary)',
+              border: 'none',
+              cursor: 'pointer',
+            }}
           >
             {cat === 'all' ? '🏠 All' : cat}
           </button>
@@ -212,62 +298,104 @@ export default function BrowsePage() {
 
       {/* Section Header */}
       {!debouncedSearch && selectedCategory === 'all' && (
-        <div className="flex items-baseline justify-between">
-          <div className="text-sm font-semibold text-foreground">
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+          <div className="t-body" style={{ fontWeight: '500' }}>
             Popular Products
           </div>
-          <div className="text-xs text-muted-foreground">
+          <div className="t-small t-subtle">
             {products.length.toLocaleString()} products available
           </div>
         </div>
       )}
 
       {debouncedSearch && (
-        <div className="text-sm font-semibold text-foreground">
+        <div className="t-body" style={{ fontWeight: '500' }}>
           {filtered.length.toLocaleString()} results for "{debouncedSearch}"
         </div>
       )}
 
       {selectedCategory !== 'all' && !debouncedSearch && (
-        <div className="text-sm font-semibold text-foreground">
+        <div className="t-body" style={{ fontWeight: '500' }}>
           {filtered.length.toLocaleString()} products in {selectedCategory}
         </div>
       )}
 
       {/* Product Grid */}
-      <div className="grid grid-cols-2 gap-3 pb-20">
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, 1fr)',
+        gap: 'var(--space-3)',
+        paddingBottom: '80px',
+      }}>
         {displayProducts.map((product) => (
           <div
             key={product.product_id}
-            className="rounded-lg border border-border bg-card p-3 space-y-2 hover:shadow-sm transition-shadow"
+            className="swiss-card"
+            style={{
+              padding: 'var(--space-3)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--space-2)',
+              transition: 'box-shadow 0.15s',
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 1px 4px rgba(0, 0, 0, 0.08)'}
+            onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
           >
             {/* Placeholder for image */}
-            <div className="aspect-square rounded bg-muted flex items-center justify-center text-3xl">
+            <div style={{
+              aspectRatio: '1',
+              borderRadius: 'var(--radius-md)',
+              background: 'var(--bg-tertiary)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '32px',
+            }}>
               {getCategoryEmoji(product.category)}
             </div>
 
-            <div className="space-y-1">
-              <div className="text-sm font-medium line-clamp-2 leading-tight">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
+              <div className="t-body" style={{
+                fontWeight: '500',
+                lineHeight: '1.3',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}>
                 {product.name}
               </div>
-              <div className="text-xs text-muted-foreground truncate">
+              <div className="t-small t-subtle" style={{
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}>
                 {product.brand} • {product.unit_size}
               </div>
-              <div className="text-xs text-green-600 font-medium">
+              <div className="badge badge-success" style={{
+                display: 'inline-flex',
+                alignSelf: 'flex-start',
+              }}>
                 🚀 Delivery in 10 minutes
               </div>
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-sm font-semibold">
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingTop: 'var(--space-1)',
+              }}>
+                <span className="t-body" style={{ fontWeight: '500', fontFamily: 'var(--font-mono)' }}>
                   ₹{product.price_inr}
                 </span>
                 <button
                   onClick={() => addToBasket(product.product_id)}
                   disabled={adding === product.product_id}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                    adding === product.product_id
-                      ? 'bg-green-500 text-white'
-                      : 'bg-primary text-primary-foreground hover:bg-primary/90'
-                  }`}
+                  className="btn-primary"
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    background: adding === product.product_id ? 'var(--status-success-text)' : 'var(--accent-amazon)',
+                  }}
                 >
                   {adding === product.product_id ? '✓ Added' : 'Add'}
                 </button>
@@ -290,7 +418,7 @@ export default function BrowsePage() {
                 setDebouncedSearch('');
                 setSelectedCategory('all');
               }}
-              className="rounded-md bg-muted px-4 py-2 text-sm font-medium hover:bg-muted/80"
+              className="btn-secondary"
             >
               Clear Search
             </button>,
@@ -303,7 +431,8 @@ export default function BrowsePage() {
                 setDebouncedSearch('');
                 setSelectedCategory('all');
               }}
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className="btn-primary"
+              style={{ textDecoration: 'none' }}
             >
               Browse All
             </a>

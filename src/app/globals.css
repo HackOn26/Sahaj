@@ -1,10 +1,12 @@
 @import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import '../styles/swiss-overrides.css';
 
 /*
- * Design tokens (shadcn/ui convention, mapped for Tailwind v4 via @theme inline).
- * Palette: Notion-style warm monochrome — near-black text on white, hairline
- * borders, a single restrained accent. No bright colors.
+ * Swiss International Typographic Style Design System
+ * Grid discipline + typographic hierarchy + functional color only
  */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -35,53 +37,133 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --font-sans:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter',
-    'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #32302c; /* Notion warm near-black */
-  --card: #ffffff;
-  --card-foreground: #32302c;
-  --popover: #ffffff;
-  --popover-foreground: #32302c;
-  --primary: #32302c;
-  --primary-foreground: #ffffff;
-  --secondary: #f6f5f3;
-  --secondary-foreground: #32302c;
-  --muted: #f7f6f4;
-  --muted-foreground: #8a857c; /* Notion muted gray */
-  --accent: #f1f0ec;
-  --accent-foreground: #32302c;
-  --destructive: #b4453a; /* red — failed checks, blocks */
-  --destructive-foreground: #ffffff;
-  --destructive-soft: #f8e9e7;
-  --success: #2f7d4f; /* green — high confidence, passed checks */
-  --success-soft: #eaf4ee;
-  --warning: #9a6b1e; /* amber — medium confidence */
-  --warning-soft: #f7efe1;
-  --border: #ecebe8;
-  --input: #e4e2dd;
-  --ring: #cbc8c1;
+  /* Backgrounds */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F7F6;
+  --bg-tertiary: #EFEFED;
+  --bg-overlay: rgba(0, 0, 0, 0.04);
 
-  --radius: 0.5rem;
+  /* Text */
+  --text-primary: #0A0A09;
+  --text-secondary: #6B6B66;
+  --text-tertiary: #9B9B96;
+  --text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-default: #E2E2DF;
+  --border-strong: #C8C8C4;
+  --border-subtle: #EFEFED;
+
+  /* Status — used ONLY for semantic meaning */
+  --status-success-bg: #F0FAF4;
+  --status-success-text: #1A6B3C;
+  --status-success-border: #B8E8CC;
+
+  --status-warning-bg: #FFFBEB;
+  --status-warning-text: #854F0B;
+  --status-warning-border: #FAC775;
+
+  --status-danger-bg: #FEF2F2;
+  --status-danger-text: #991B1B;
+  --status-danger-border: #FECACA;
+
+  --status-info-bg: #F0F6FF;
+  --status-info-text: #1E3A5F;
+  --status-info-border: #BFDBFE;
+
+  /* Amazon accent — used ONLY on primary CTA buttons */
+  --accent-amazon: #FF9900;
+  --accent-amazon-hover: #E88800;
+  --accent-amazon-text: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Spacing base unit = 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border radius — minimal, operational */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+
+  /* Legacy compatibility */
+  --background: #ffffff;
+  --foreground: #0A0A09;
+  --card: #ffffff;
+  --card-foreground: #0A0A09;
+  --popover: #ffffff;
+  --popover-foreground: #0A0A09;
+  --primary: #0A0A09;
+  --primary-foreground: #ffffff;
+  --secondary: #F7F7F6;
+  --secondary-foreground: #0A0A09;
+  --muted: #EFEFED;
+  --muted-foreground: #6B6B66;
+  --accent: #EFEFED;
+  --accent-foreground: #0A0A09;
+  --destructive: #991B1B;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #FEF2F2;
+  --success: #1A6B3C;
+  --success-soft: #F0FAF4;
+  --warning: #854F0B;
+  --warning-soft: #FFFBEB;
+  --border: #E2E2DF;
+  --input: #E2E2DF;
+  --ring: #FF9900;
+
+  --radius: 7px;
 }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Swiss typography scale — do not deviate */
+.t-hero    { font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.t-h1      { font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.t-h2      { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.t-h3      { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.t-body    { font-size: 14px; font-weight: 400; line-height: 1.6; }
+.t-small   { font-size: 12px; font-weight: 400; line-height: 1.5; }
+.t-label   { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.t-mono    { font-family: var(--font-mono); font-size: 13px; }
+.t-muted   { color: var(--text-secondary); }
+.t-subtle  { color: var(--text-tertiary); }
 
 @layer base {
   * {
-    border-color: var(--border);
-  }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    border-color: var(--border-default);
   }
   ::selection {
-    background-color: #e9e7e2;
+    background-color: var(--bg-tertiary);
   }
 }
 
