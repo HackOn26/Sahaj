@@ -364,7 +364,7 @@ export function DraftBasket() {
           <CompletenessBar pct={draft.completeness_pct} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-            {draft.lines.map((line) => (
+            {draft.lines && draft.lines.map((line) => (
               <LineCard
                 key={line.product_id}
                 line={line}
