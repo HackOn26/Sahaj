@@ -1,14 +1,15 @@
 'use client';
 
-// Screen 2 — intent input. A text box, canned example chips, and a reel /
-// screenshot upload. On success the draft is persisted server-side and we
-// navigate to the basket to review it. A ParseFailed renders an inline clarify
-// chip (the LLM never guesses). In mock mode any uploaded image yields the
-// seeded biryani extraction.
+// Screen 2 — intent input. A text box, example chips, and a reel/screenshot
+// upload. On success the draft is persisted and we move to the basket. A
+// ParseFailed renders an inline clarify note (the LLM never guesses).
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
 import type { ParseFailed } from '@/core/types';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
 const EXAMPLES = ['Movie night for 6 under ₹800', 'Breakfast for the week'];
 
@@ -53,48 +54,39 @@ export function IntentScreen() {
   };
 
   return (
-    <section className="space-y-5">
-      <h1 className="text-xl font-semibold">What do you need?</h1>
+    <section className="space-y-7">
+      <div>
+        <h1 className="text-lg font-semibold tracking-tight">What do you need?</h1>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Type it, pick an example, or share a recipe reel.
+        </p>
+      </div>
 
-      <div className="space-y-2">
-        <textarea
+      <div className="space-y-2.5">
+        <Textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="e.g. Movie night for 6 under ₹800, or doodh khatam"
           rows={3}
-          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
         />
-        <button
-          onClick={() => submitText(text)}
-          disabled={busy || !text.trim()}
-          className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
+        <Button onClick={() => submitText(text)} disabled={busy || !text.trim()}>
           Compile to basket
-        </button>
+        </Button>
       </div>
 
-      <div className="space-y-2">
-        <div className="text-xs font-medium uppercase tracking-wide text-stone-400">
-          Try an example
-        </div>
+      <div className="space-y-2.5">
+        <Label>Examples</Label>
         <div className="flex flex-wrap gap-2">
           {EXAMPLES.map((ex) => (
-            <button
-              key={ex}
-              onClick={() => submitText(ex)}
-              disabled={busy}
-              className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700 hover:bg-stone-200 disabled:opacity-50"
-            >
+            <Button key={ex} variant="secondary" size="sm" onClick={() => submitText(ex)} disabled={busy}>
               {ex}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
 
-      <div className="space-y-2">
-        <div className="text-xs font-medium uppercase tracking-wide text-stone-400">
-          Share a recipe reel
-        </div>
+      <div className="space-y-2.5">
+        <Label>Recipe reel</Label>
         <input
           ref={fileRef}
           type="file"
@@ -105,38 +97,30 @@ export function IntentScreen() {
             if (file) onFile(file);
           }}
         />
-        <div className="flex gap-2">
-          <button
-            onClick={() => fileRef.current?.click()}
-            disabled={busy}
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm text-stone-700 disabled:opacity-50"
-          >
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={busy}>
             Upload screenshot
-          </button>
-          <button
-            onClick={() => submit({ image_b64: 'sample-reel', source: 'screenshot' })}
-            disabled={busy}
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm text-stone-700 disabled:opacity-50"
-          >
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => submit({ image_b64: 'sample-reel', source: 'screenshot' })} disabled={busy}>
             Use sample reel
-          </button>
+          </Button>
         </div>
-        <p className="text-[11px] text-stone-400">
+        <p className="text-[11px] text-muted-foreground">
           Mock mode extracts the seeded veg-biryani recipe from any image.
         </p>
       </div>
 
-      {busy && <p className="text-sm text-stone-500">Compiling…</p>}
+      {busy && <p className="text-sm text-muted-foreground">Compiling…</p>}
 
       {clarify && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <div className="rounded-md border border-border bg-muted px-3 py-2.5 text-sm">
           <div className="font-medium">Need a bit more</div>
-          <div className="text-xs">{clarify.clarify}</div>
+          <div className="mt-0.5 text-xs text-muted-foreground">{clarify.clarify}</div>
         </div>
       )}
 
       {error && (
-        <div className="rounded-md border border-rose-300 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+        <div className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-destructive">
           {error}
         </div>
       )}

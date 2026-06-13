@@ -1,11 +1,78 @@
 @import 'tailwindcss';
 
-:root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+/*
+ * Design tokens (shadcn/ui convention, mapped for Tailwind v4 via @theme inline).
+ * Palette: Notion-style warm monochrome — near-black text on white, hairline
+ * borders, a single restrained accent. No bright colors.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter',
+    'Helvetica Neue', Arial, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+:root {
+  --background: #ffffff;
+  --foreground: #32302c; /* Notion warm near-black */
+  --card: #ffffff;
+  --card-foreground: #32302c;
+  --popover: #ffffff;
+  --popover-foreground: #32302c;
+  --primary: #32302c;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f5f3;
+  --secondary-foreground: #32302c;
+  --muted: #f7f6f4;
+  --muted-foreground: #8a857c; /* Notion muted gray */
+  --accent: #f1f0ec;
+  --accent-foreground: #32302c;
+  --destructive: #b4453a; /* Notion-muted red, used sparingly */
+  --destructive-foreground: #ffffff;
+  --success: #4b7a52; /* muted sage, used sparingly */
+  --border: #ecebe8;
+  --input: #e4e2dd;
+  --ring: #cbc8c1;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: #e9e7e2;
+  }
 }

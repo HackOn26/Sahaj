@@ -1,12 +1,15 @@
 'use client';
 
 // Screen 4 — the simulated Ghar (family WhatsApp) group adapter. There is NO
-// real WhatsApp integration; this posts to a local webhook. A message like
-// "doodh khatam" becomes a restock draft line tagged "from Ghar group".
+// real WhatsApp integration; this posts to a local webhook. "doodh khatam"
+// becomes a restock draft line tagged "from Ghar group".
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api, type ProductLite } from '@/lib/client';
-import { SimulatedLabel } from './chips';
+import { cn } from '@/lib/utils';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { SimulatedLabel, SourceTag } from './chips';
 
 interface Bubble {
   from: 'you' | 'sahaj';
@@ -53,37 +56,36 @@ export function GharScreen() {
   };
 
   return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Ghar group</h1>
+    <section className="space-y-4">
+      <div className="space-y-2">
+        <h1 className="text-lg font-semibold tracking-tight">Ghar group</h1>
+        <SimulatedLabel note="adapter — no real WhatsApp" />
       </div>
-      <SimulatedLabel note="Ghar group adapter (no real WhatsApp)" />
 
-      <div className="min-h-[240px] space-y-2 rounded-lg bg-stone-50 p-3">
+      <div className="min-h-[260px] space-y-2.5 rounded-lg border border-border bg-muted/40 p-3">
         {bubbles.length === 0 && (
-          <p className="text-sm text-stone-400">
-            Try typing <span className="font-medium">doodh khatam</span> — Sahaj
-            adds milk to your draft, tagged from the group.
+          <p className="text-sm text-muted-foreground">
+            Try typing <span className="font-medium text-foreground">doodh khatam</span> — Sahaj adds
+            milk to your draft, tagged from the group.
           </p>
         )}
         {bubbles.map((b, i) => (
-          <div key={i} className={`flex ${b.from === 'you' ? 'justify-end' : 'justify-start'}`}>
+          <div key={i} className={cn('flex', b.from === 'you' ? 'justify-end' : 'justify-start')}>
             <div
-              className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${
-                b.from === 'you' ? 'bg-emerald-600 text-white' : 'bg-white text-stone-800 shadow-sm'
-              }`}
+              className={cn(
+                'max-w-[82%] rounded-lg px-3 py-2 text-sm',
+                b.from === 'you'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'border border-border bg-background',
+              )}
             >
               <div>{b.text}</div>
               {b.lines && (
-                <ul className="mt-1 space-y-1">
+                <ul className="mt-2 space-y-1.5">
                   {b.lines.map((l, j) => (
-                    <li key={j} className="text-xs">
-                      • {l.name}
-                      {l.tag && (
-                        <span className="ml-1 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] text-sky-800">
-                          {l.tag}
-                        </span>
-                      )}
+                    <li key={j} className="flex items-center gap-2 text-xs">
+                      <span>{l.name}</span>
+                      {l.tag && <SourceTag tag={l.tag} />}
                     </li>
                   ))}
                 </ul>
@@ -95,33 +97,24 @@ export function GharScreen() {
       </div>
 
       <div className="flex gap-2">
-        <input
+        <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') void send(text);
           }}
           placeholder="Message the group…"
-          className="flex-1 rounded-full border border-stone-300 px-3 py-2 text-sm"
         />
-        <button
-          onClick={() => send('doodh khatam')}
-          disabled={busy}
-          className="rounded-full bg-stone-100 px-3 py-2 text-xs text-stone-700 disabled:opacity-50"
-        >
+        <Button variant="secondary" size="sm" onClick={() => send('doodh khatam')} disabled={busy}>
           doodh khatam
-        </button>
-        <button
-          onClick={() => send(text)}
-          disabled={busy || !text.trim()}
-          className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
+        </Button>
+        <Button size="sm" onClick={() => send(text)} disabled={busy || !text.trim()}>
           Send
-        </button>
+        </Button>
       </div>
 
-      <Link href="/" className="block text-center text-xs text-emerald-700">
-        View draft basket →
+      <Link href="/" className="block text-center text-xs text-muted-foreground hover:text-foreground">
+        View draft basket
       </Link>
     </section>
   );

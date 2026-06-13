@@ -27,7 +27,7 @@ export function explainMissionLine(facts: MissionLineFacts): string {
 
 export function explainDigestLine(daysLeft: number): string {
   const days = Number.isFinite(daysLeft) ? Math.max(0, Math.round(daysLeft)) : 0;
-  return `Running low — est. ${days} days left.`;
+  return `Running low — est. ${days} ${days === 1 ? 'day' : 'days'} left.`;
 }
 
 export function appendSwapRepair(

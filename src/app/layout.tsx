@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Nav } from '@/components/Nav';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -7,41 +7,23 @@ export const metadata: Metadata = {
   description: 'Push shopping for quick commerce — draft baskets that build themselves.',
 };
 
-const NAV_LINKS = [
-  { href: '/', label: 'Basket' },
-  { href: '/intent', label: 'Intent' },
-  { href: '/settings', label: 'Settings' },
-  { href: '/ghar', label: 'Ghar' },
-  { href: '/ops', label: 'Ops' },
-] as const;
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">
-        <div className="mx-auto flex min-h-screen max-w-md flex-col border-x border-stone-200 bg-white">
-          <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 px-4 py-3 backdrop-blur">
-            <div className="flex items-center justify-between">
-              <Link href="/" className="text-lg font-bold tracking-tight text-emerald-700">
-                Sahaj
-              </Link>
-              <span className="text-xs text-stone-400">prototype · mock mode</span>
+      <body className="min-h-screen">
+        <div className="mx-auto flex min-h-screen max-w-md flex-col border-x border-border bg-background">
+          <header className="sticky top-0 z-10 border-b border-border bg-background/95 px-5 pt-4 backdrop-blur-sm">
+            <div className="flex items-baseline justify-between">
+              <span className="text-base font-semibold tracking-tight">Sahaj</span>
+              <span className="text-[11px] text-muted-foreground">push shopping · mock</span>
             </div>
-            <nav className="mt-2 flex gap-1 text-sm">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-full px-3 py-1 text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+            <div className="mt-3 border-b border-border">
+              <Nav />
+            </div>
           </header>
-          <main className="flex-1 px-4 py-4">{children}</main>
+          <main className="flex-1 px-5 py-6">{children}</main>
         </div>
       </body>
     </html>

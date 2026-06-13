@@ -1,10 +1,7 @@
 'use client';
 
-// Screen 3 — the household constitution editor. Diet, allergies, brand locks,
-// substitution policy, and per-category autopilot. Saving PUTs /api/household,
-// the only constitution-mutation path (invariant #6). Changes flow into the
-// next solve/digest (e.g. setting a category's autopilot to "off" drops it
-// from the digest). The feedback box lands in M7.
+// Screen 3 — the household constitution editor. Saving PUTs /api/household
+// (the only constitution-mutation path). Changes flow into the next solve.
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/client';
 import type {
@@ -14,14 +11,15 @@ import type {
   HouseholdProfile,
   SubstitutionPolicy,
 } from '@/core/types';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Select } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 
 const DIETS: Diet[] = ['vegetarian', 'vegan', 'eggetarian', 'non_vegetarian', 'jain'];
-const POLICIES: SubstitutionPolicy[] = [
-  'exact_only',
-  'same_brand',
-  'cheaper_ok',
-  'ask_before_substitute',
-];
+const POLICIES: SubstitutionPolicy[] = ['exact_only', 'same_brand', 'cheaper_ok', 'ask_before_substitute'];
 const AUTOPILOT: AutopilotLevel[] = ['off', 'suggest', 'prefill'];
 
 export function SettingsEditor() {
@@ -78,7 +76,7 @@ export function SettingsEditor() {
   };
 
   if (!profile) {
-    return <p className="text-sm text-stone-500">{status ?? 'Loading constitution…'}</p>;
+    return <p className="text-sm text-muted-foreground">{status ?? 'Loading constitution…'}</p>;
   }
 
   const toggleDiet = (d: Diet) =>
@@ -92,150 +90,123 @@ export function SettingsEditor() {
   ].sort();
 
   return (
-    <section className="space-y-5">
-      <h1 className="text-xl font-semibold">Constitution</h1>
+    <section className="space-y-7">
+      <h1 className="text-lg font-semibold tracking-tight">Constitution</h1>
 
       <Field label="Diet">
         <div className="flex flex-wrap gap-2">
           {DIETS.map((d) => (
-            <button
+            <Button
               key={d}
+              size="sm"
+              variant={profile.diet.includes(d) ? 'default' : 'secondary'}
               onClick={() => toggleDiet(d)}
-              className={`rounded-full px-3 py-1 text-sm ${
-                profile.diet.includes(d)
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-stone-100 text-stone-600'
-              }`}
             >
               {d.replace(/_/g, ' ')}
-            </button>
+            </Button>
           ))}
         </div>
       </Field>
 
-      <Field label="Allergies (comma separated)">
-        <input
+      <Field label="Allergies">
+        <Input
           value={profile.allergies.join(', ')}
           onChange={(e) =>
             setProfile({
               ...profile,
-              allergies: e.target.value
-                .split(',')
-                .map((s) => s.trim())
-                .filter(Boolean),
+              allergies: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
             })
           }
-          className="w-full rounded-md border border-stone-300 px-2 py-1.5 text-sm"
+          placeholder="comma separated"
         />
       </Field>
 
       <Field label="Substitution policy">
-        <select
+        <Select
           value={profile.substitution_policy}
-          onChange={(e) =>
-            setProfile({ ...profile, substitution_policy: e.target.value as SubstitutionPolicy })
-          }
-          className="w-full rounded-md border border-stone-300 px-2 py-1.5 text-sm"
+          onChange={(e) => setProfile({ ...profile, substitution_policy: e.target.value as SubstitutionPolicy })}
         >
           {POLICIES.map((p) => (
             <option key={p} value={p}>
               {p.replace(/_/g, ' ')}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       <Field label="Brand locks">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {Object.entries(profile.brand_locks).map(([category, brand]) => (
-            <div key={category} className="flex items-center gap-2 text-sm">
-              <span className="w-24 shrink-0 text-stone-500">{category}</span>
-              <input
+            <div key={category} className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-sm text-muted-foreground">{category}</span>
+              <Input
                 value={brand}
                 onChange={(e) =>
-                  setProfile({
-                    ...profile,
-                    brand_locks: { ...profile.brand_locks, [category]: e.target.value },
-                  })
+                  setProfile({ ...profile, brand_locks: { ...profile.brand_locks, [category]: e.target.value } })
                 }
-                className="flex-1 rounded-md border border-stone-300 px-2 py-1 text-sm"
               />
             </div>
           ))}
         </div>
       </Field>
 
-      <Field label="Autopilot per category">
-        <div className="grid grid-cols-2 gap-2">
-          {autopilotCategories.map((category) => {
-            const value = profile.autopilot[category] ?? 'prefill';
-            return (
-              <label key={category} className="flex items-center justify-between gap-2 text-sm">
-                <span className="truncate text-stone-600">{category}</span>
-                <select
-                  value={value}
+      <Field label="Autopilot">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {autopilotCategories.map((category) => (
+            <div key={category} className="flex items-center justify-between gap-3">
+              <span className="truncate text-sm text-muted-foreground">{category}</span>
+              <div className="w-28 shrink-0">
+                <Select
+                  value={profile.autopilot[category] ?? 'prefill'}
                   onChange={(e) =>
-                    setProfile({
-                      ...profile,
-                      autopilot: { ...profile.autopilot, [category]: e.target.value as AutopilotLevel },
-                    })
+                    setProfile({ ...profile, autopilot: { ...profile.autopilot, [category]: e.target.value as AutopilotLevel } })
                   }
-                  className="rounded-md border border-stone-300 px-1.5 py-1 text-xs"
                 >
                   {AUTOPILOT.map((a) => (
                     <option key={a} value={a}>
                       {a}
                     </option>
                   ))}
-                </select>
-              </label>
-            );
-          })}
+                </Select>
+              </div>
+            </div>
+          ))}
         </div>
       </Field>
 
       <div className="flex items-center gap-3">
-        <button
-          onClick={save}
-          disabled={busy}
-          className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
+        <Button onClick={save} disabled={busy}>
           Save constitution
-        </button>
-        {status && <span className="text-xs text-stone-500">{status}</span>}
+        </Button>
+        {status && <span className="text-xs text-muted-foreground">{status}</span>}
       </div>
 
+      <div className="h-px bg-border" />
+
       <Field label="Tell Sahaj about a past order">
-        <textarea
+        <Textarea
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}
           placeholder="e.g. this bread was stale — never again"
           rows={2}
-          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
         />
-        <button
-          onClick={sendFeedback}
-          disabled={busy || !feedback.trim()}
-          className="mt-1 rounded-lg border border-stone-300 px-4 py-2 text-sm text-stone-700 disabled:opacity-50"
-        >
+        <Button variant="outline" size="sm" className="mt-2" onClick={sendFeedback} disabled={busy || !feedback.trim()}>
           Send feedback
-        </button>
-        {feedbackStatus && <p className="mt-1 text-xs text-emerald-700">{feedbackStatus}</p>}
+        </Button>
+        {feedbackStatus && <p className="mt-2 text-xs text-muted-foreground">{feedbackStatus}</p>}
       </Field>
 
       {rules.length > 0 && (
         <Field label="Learned rules">
-          <ul className="space-y-1">
+          <ul className="space-y-2">
             {rules.map((r, i) => (
-              <li key={`${r.product_id}-${i}`} className="text-xs text-stone-600">
-                <span
-                  className={`mr-1 rounded px-1.5 py-0.5 font-medium ${
-                    r.rule === 'avoid' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'
-                  }`}
-                >
+              <li key={`${r.product_id}-${i}`} className="flex items-start gap-2 text-xs text-muted-foreground">
+                <Badge variant="outline" className={r.rule === 'avoid' ? 'text-destructive' : ''}>
                   {r.rule}
+                </Badge>
+                <span className="leading-relaxed">
+                  {r.reason} <span className="text-muted-foreground/70">({r.product_id})</span>
                 </span>
-                {r.reason} <span className="text-stone-400">({r.product_id})</span>
               </li>
             ))}
           </ul>
@@ -247,8 +218,8 @@ export function SettingsEditor() {
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1.5">
-      <div className="text-xs font-medium uppercase tracking-wide text-stone-400">{label}</div>
+    <div className="space-y-2">
+      <Label>{label}</Label>
       {children}
     </div>
   );

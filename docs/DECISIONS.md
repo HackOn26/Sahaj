@@ -164,6 +164,32 @@ Ambiguity resolutions and notable technical choices, per CLAUDE.md workflow.
   the UI routes to `/` to review it interactively, rather than rendering a
   second basket surface on the intent page.
 
+## UI redesign (Notion-style monochrome on a shadcn/ui foundation)
+
+- **Design system, not ad-hoc classes.** Added shadcn-convention tokens to
+  `globals.css` (CSS variables mapped via Tailwind v4 `@theme inline`), a `cn()`
+  util (`clsx` + `tailwind-merge`), and `cva` primitives in
+  `src/components/ui/` (Button, Card, Badge, Input, Textarea, Label, Select,
+  Separator). Deps added: clsx, tailwind-merge, class-variance-authority,
+  lucide-react (all standard shadcn; lucide-react@1.18.0 verified as the real
+  package — registry `latest`).
+- **Palette: Notion warm monochrome.** Near-black warm text (#32302c) on white,
+  hairline borders (#ecebe8), one muted accent for hover, a muted red used only
+  for failed checks / destructive. No bright multi-color accents. Light only
+  ("black and white" = monochrome, not a dark-mode toggle — out of scope).
+- **Removed the AI-tells.** No emoji (was ⚙ ⚠ ✓ • →), no `rounded-full` pill
+  overload (kept only for the confidence dot + progress bar), no bright color
+  utilities, restrained copy, left-aligned document-like layout. Icons are a
+  small monochrome lucide set (Check/X/AlertTriangle/ChevronDown) used sparingly.
+- **Behavior preserved.** Every screen kept its exact hooks, fetch calls,
+  handlers, and props — only presentation changed. Verified by `npm run check`
+  (97 tests), `npm run build`, `npm run smoke` (51), plus a Preview-MCP visual
+  pass screenshotting all five screens at mobile width.
+- **Authored single-hand, not fanned out**, because the goal was cross-screen
+  visual coherence + exact behavior preservation; verified with screenshots and
+  a grep audit for stray bright-color/emoji/rounded-full classes (clean).
+- Pluralization polish: digest why now says "1 day" / "N days".
+
 ## M7
 
 - **Feedback resolves to a brand-wide avoid, returned as FeedbackRule[]**: §6

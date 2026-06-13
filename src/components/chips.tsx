@@ -1,30 +1,25 @@
-// Small presentational pieces for the draft basket: confidence chip, check
-// badges, source tag, warn banner, completeness bar, and the Simulated label
-// required on every simulated surface (invariant #7).
+// Draft-basket presentational vocabulary — monochrome, restrained. Confidence
+// reads as a filled/half/empty dot; checks as small marks; tags as hairline
+// badges; the simulated label as a quiet uppercase tag. No bright colors.
+import { Check, X, AlertTriangle } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { confidenceLevel } from '@/lib/format';
+import { Badge } from '@/components/ui/badge';
 import type { CartChecks } from '@/core/types';
 
 export function ConfidenceChip({ value }: { value: number }) {
   const level = confidenceLevel(value);
-  const color =
-    level === 'High'
-      ? 'bg-emerald-100 text-emerald-800'
-      : level === 'Medium'
-        ? 'bg-amber-100 text-amber-800'
-        : 'bg-stone-200 text-stone-700';
+  const fill = level === 'High' ? 'opacity-100' : level === 'Medium' ? 'opacity-50' : 'opacity-20';
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${color}`}>
+    <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+      <span className={cn('h-1.5 w-1.5 rounded-full bg-foreground', fill)} />
       {level} confidence
     </span>
   );
 }
 
 export function SourceTag({ tag }: { tag: string }) {
-  return (
-    <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-medium text-sky-800">
-      {tag}
-    </span>
-  );
+  return <Badge variant="outline">{tag}</Badge>;
 }
 
 const CHECK_LABELS: Record<keyof CartChecks, string> = {
@@ -36,17 +31,16 @@ const CHECK_LABELS: Record<keyof CartChecks, string> = {
 
 export function CheckBadges({ checks }: { checks: CartChecks }) {
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
       {(Object.keys(CHECK_LABELS) as Array<keyof CartChecks>).map((key) => {
         const passed = checks[key];
         return (
           <span
             key={key}
-            className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
-              passed ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
-            }`}
+            className={cn('inline-flex items-center gap-1', passed ? 'text-muted-foreground' : 'text-destructive')}
           >
-            {passed ? '✓' : '✕'} {CHECK_LABELS[key]}
+            {passed ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
+            {CHECK_LABELS[key]}
           </span>
         );
       })}
@@ -56,22 +50,23 @@ export function CheckBadges({ checks }: { checks: CartChecks }) {
 
 export function WarnBanner({ reason }: { reason: string }) {
   return (
-    <div className="rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
-      ⚠ {reason}
+    <div className="flex items-start gap-2 rounded-md border border-border bg-muted px-2.5 py-1.5 text-[11px] text-foreground">
+      <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-destructive" />
+      <span>{reason}</span>
     </div>
   );
 }
 
 export function CompletenessBar({ pct }: { pct: number }) {
   return (
-    <div className="space-y-1">
-      <div className="flex justify-between text-xs text-stone-500">
+    <div className="space-y-1.5">
+      <div className="flex justify-between text-[11px] text-muted-foreground">
         <span>Mission completeness</span>
-        <span>{pct}%</span>
+        <span className="tabular-nums text-foreground">{pct}%</span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-stone-200">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-emerald-500 transition-all"
+          className="h-full rounded-full bg-foreground transition-all"
           style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
         />
       </div>
@@ -81,8 +76,11 @@ export function CompletenessBar({ pct }: { pct: number }) {
 
 export function SimulatedLabel({ note }: { note?: string }) {
   return (
-    <div className="rounded-md border border-dashed border-violet-300 bg-violet-50 px-2 py-1 text-[11px] font-medium text-violet-700">
-      ⚙ Simulated{note ? ` — ${note}` : ''}
+    <div className="flex items-center gap-2">
+      <Badge variant="outline" className="uppercase tracking-wider">
+        Simulated
+      </Badge>
+      {note && <span className="text-[11px] text-muted-foreground">{note}</span>}
     </div>
   );
 }
