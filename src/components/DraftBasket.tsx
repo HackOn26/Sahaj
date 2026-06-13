@@ -335,7 +335,7 @@ export function DraftBasket() {
             {draft.mission?.occasion === 'recipe_dynamic' && (
               <span className="t-small t-muted">
                 From your reel — {draft.mission.explicit_items?.length || 0} ingredients,{' '}
-                {draft.have_already.length} already in your pantry, {draft.lines.length} added.
+                {draft.have_already?.length || 0} already in your pantry, {draft.lines?.length || 0} added.
               </span>
             )}
             {draft.mission?.occasion === 'reorder' && (
@@ -354,14 +354,14 @@ export function DraftBasket() {
           {draft.mission?.constraints?.budget_inr != null && (
             <BudgetBar
               budget={draft.mission.constraints.budget_inr}
-              payable={draft.totals.payable}
+              payable={draft.totals?.payable || 0}
               repair={draft.repair}
               onResolve={resolveBudget}
               disabled={busy}
             />
           )}
 
-          <CompletenessBar pct={draft.completeness_pct} />
+          <CompletenessBar pct={draft.completeness_pct || 0} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {draft.lines && draft.lines.map((line) => (
@@ -430,7 +430,7 @@ export function DraftBasket() {
             </a>
           </div>
 
-          {draft.have_already.length > 0 && (
+          {draft.have_already && draft.have_already.length > 0 && (
             <div>
               <div className="swiss-section-label">Already have — not buying</div>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
@@ -539,7 +539,7 @@ export function DraftBasket() {
               fontWeight: '600',
               color: '#067D62',
             }}>
-              {draft.completeness_pct}%
+              {draft.completeness_pct || 0}%
             </span>
           </div>
           <div style={{
@@ -550,7 +550,7 @@ export function DraftBasket() {
           }}>
             <div style={{
               height: '100%',
-              width: `${draft.completeness_pct}%`,
+              width: `${draft.completeness_pct || 0}%`,
               background: '#067D62',
               borderRadius: '2px',
               transition: 'width 0.3s',
@@ -565,9 +565,9 @@ export function DraftBasket() {
           marginBottom: '16px',
         }}>
           {[
-            { label: 'Items', value: `₹${draft.totals.items}` },
-            { label: 'Delivery', value: `₹${draft.totals.delivery_fee}` },
-            { label: 'Handling', value: `₹${draft.totals.handling_fee}` },
+            { label: 'Items', value: `₹${draft.totals?.items || 0}` },
+            { label: 'Delivery', value: `₹${draft.totals?.delivery_fee || 0}` },
+            { label: 'Handling', value: `₹${draft.totals?.handling_fee || 0}` },
           ].map(row => (
             <div key={row.label} style={{
               display: 'flex',
@@ -589,7 +589,7 @@ export function DraftBasket() {
               Order total
             </span>
             <span style={{ fontSize: '16px', fontWeight: '700', color: '#0F1111' }}>
-              ₹{draft.totals.payable}
+              ₹{draft.totals?.payable || 0}
             </span>
           </div>
           <div style={{ fontSize: '12px', color: '#565959', marginTop: '4px' }}>
@@ -617,7 +617,7 @@ export function DraftBasket() {
           onMouseEnter={e => !busy && (e.currentTarget.style.background = '#FA8900')}
           onMouseLeave={e => !busy && (e.currentTarget.style.background = '#FF9900')}
         >
-          Confirm order · ₹{draft.totals.payable}
+          Confirm order · ₹{draft.totals?.payable || 0}
         </button>
 
         {/* Trust line */}
