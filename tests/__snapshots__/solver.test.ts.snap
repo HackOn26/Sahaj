@@ -1,0 +1,134 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden movie_night basket (§9 M3 AC) > matches the golden snapshot 1`] = `
+{
+  "completeness_pct": 100,
+  "have_already": [],
+  "lines": [
+    {
+      "channel": "add",
+      "checks": {
+        "allergy_safe": true,
+        "budget_fit": true,
+        "fresh": true,
+        "in_stock": true,
+      },
+      "confidence": 0.7999999999999999,
+      "product_id": "p-popcorn-act2-butter-90g",
+      "qty": 3,
+      "slot": "movie_night.snack_main",
+      "source_tag": undefined,
+      "swaps": [
+        {
+          "axis": "cheaper",
+          "delta_inr": -183,
+          "product_id": "f-chips-bingo-52-g",
+        },
+        {
+          "axis": "premium",
+          "delta_inr": 54,
+          "product_id": "f-namkeen-lehar-400-g",
+        },
+      ],
+      "warn": undefined,
+      "why": "Covers snack_main for 6. Fits ₹800.",
+    },
+    {
+      "channel": "add",
+      "checks": {
+        "allergy_safe": true,
+        "budget_fit": true,
+        "fresh": true,
+        "in_stock": true,
+      },
+      "confidence": 0.7999999999999999,
+      "product_id": "p-soft_drink-coca-cola-2l",
+      "qty": 1,
+      "slot": "movie_night.beverage",
+      "source_tag": undefined,
+      "swaps": [
+        {
+          "axis": "cheaper",
+          "delta_inr": -59,
+          "product_id": "f-soft_drink-limca-750-ml",
+        },
+        {
+          "axis": "premium",
+          "delta_inr": 6,
+          "product_id": "f-soft_drink-sprite-2-l",
+        },
+      ],
+      "warn": undefined,
+      "why": "Covers beverage for 6. Fits ₹800.",
+    },
+    {
+      "channel": "add",
+      "checks": {
+        "allergy_safe": true,
+        "budget_fit": true,
+        "fresh": true,
+        "in_stock": true,
+      },
+      "confidence": 0.7,
+      "product_id": "p-chips-lays-classic-90g",
+      "qty": 2,
+      "slot": "movie_night.snack_secondary",
+      "source_tag": undefined,
+      "swaps": [
+        {
+          "axis": "cheaper",
+          "delta_inr": -42,
+          "product_id": "f-chips-bingo-52-g",
+        },
+        {
+          "axis": "premium",
+          "delta_inr": 12,
+          "product_id": "f-namkeen-balaji-200-g",
+        },
+      ],
+      "warn": undefined,
+      "why": "Covers snack_secondary for 6. Fits ₹800.",
+    },
+    {
+      "channel": "add",
+      "checks": {
+        "allergy_safe": true,
+        "budget_fit": true,
+        "fresh": true,
+        "in_stock": true,
+      },
+      "confidence": 0.7,
+      "product_id": "p-ice_cream-amul-vanilla-1l",
+      "qty": 2,
+      "slot": "movie_night.dessert",
+      "source_tag": undefined,
+      "swaps": [
+        {
+          "axis": "cheaper",
+          "delta_inr": -120,
+          "product_id": "f-chocolate-amul-regular-pack",
+        },
+        {
+          "axis": "premium",
+          "delta_inr": 44,
+          "product_id": "f-dessert-gits-regular-pack",
+        },
+        {
+          "axis": "bigger_pack",
+          "delta_inr": 20,
+          "product_id": "f-chocolate-amul-family-pack",
+        },
+      ],
+      "warn": undefined,
+      "why": "Covers dessert for 6. Fits ₹800.",
+    },
+  ],
+  "totals": {
+    "delivery_fee": 25,
+    "handling_fee": 10,
+    "items": 745,
+    "payable": 785,
+    "platform_fee": 5,
+  },
+}
+`;

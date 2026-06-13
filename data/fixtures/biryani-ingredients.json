@@ -1,0 +1,17 @@
+{
+  "_comment": "Canned multimodal extraction for the demo recipe reel (§5.4). Exactly 11 ingredients; the seed pantry covers 6 of them (Basmati Rice, Onion, Potato, Curd, Paneer, Ghee) so the M6 reel demo yields 6 greyed + 5 cart lines.",
+  "dish": "Veg Dum Biryani",
+  "ingredients": [
+    "Basmati Rice",
+    "Onion",
+    "Tomato",
+    "Potato",
+    "Curd",
+    "Paneer",
+    "Ginger Garlic Paste",
+    "Biryani Masala",
+    "Mint Leaves",
+    "Coriander Leaves",
+    "Ghee"
+  ]
+}

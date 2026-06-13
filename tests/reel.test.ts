@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { solve } from '@/core/solver';
+import { computeHouseholdPantry } from '@/core/state-engine';
+import type { MissionSpec } from '@/core/types';
+import { seedNow } from '@/core/time';
+import { servingSizeFor, cohortRateFor } from '@/infra/config';
+import { buildSeed } from '../data/build-seed';
+import { DEMO_HOUSEHOLD } from '../data/household';
+import biryani from '../data/fixtures/biryani-ingredients.json';
+
+const NOW = seedNow();
+const seed = buildSeed();
+const PANTRY = computeHouseholdPantry({
+  household_id: 'home_001',
+  purchases: seed.order_history,
+  skipCounts: {},
+  cohortRateFor: (c) => cohortRateFor(c),
+  now: NOW,
+});
+
+const reelMission: MissionSpec = {
+  occasion: 'recipe_dynamic',
+  constraints: { dietary: ['vegetarian'] },
+  explicit_items: biryani.ingredients,
+  exclusions_from_rules: [],
+  source: 'screenshot',
+};
+
+describe('biryani reel (§9 M6 AC)', () => {
+  const draft = solve({
+    mission: reelMission,
+    profile: DEMO_HOUSEHOLD,
+    rules: [],
+    pantry: PANTRY,
+    products: seed.products,
+    purchases: seed.order_history,
+    servingSizeFor,
+    now: NOW,
+    sourceTag: 'from your reel',
+  });
+
+  it('extracts 11 ingredients', () => {
+    expect(reelMission.explicit_items).toHaveLength(11);
+  });
+
+  it('greys 6 already-stocked ingredients into have_already', () => {
+    expect(draft.have_already).toHaveLength(6);
+    const have = draft.have_already.map((h) => h.product_id);
+    expect(have).toContain('p-rice-india-gate-basmati-5kg');
+    expect(have).toContain('p-oil-amul-ghee-1l');
+    expect(have).toContain('p-curd-amul-400g');
+    expect(have).toContain('p-paneer-amul-200g');
+    expect(have).toContain('p-vegetable-onion-1kg');
+    expect(have).toContain('p-vegetable-potato-1kg');
+  });
+
+  it('leaves a 5-line cart for the missing ingredients', () => {
+    expect(draft.lines).toHaveLength(5);
+    const cartIds = draft.lines.map((l) => l.product_id);
+    expect(cartIds).toContain('p-vegetable-tomato-1kg');
+    expect(cartIds).toContain('p-spread-ginger-garlic-paste-200g');
+    expect(cartIds).toContain('p-spread-everest-biryani-masala-50g');
+    expect(cartIds).toContain('p-vegetable-mint-100g');
+    expect(cartIds).toContain('p-vegetable-coriander-100g');
+  });
+
+  it('tags cart lines with the reel source and reaches 100% completeness', () => {
+    for (const line of draft.lines) expect(line.source_tag).toBe('from your reel');
+    expect(draft.completeness_pct).toBe(100);
+  });
+});

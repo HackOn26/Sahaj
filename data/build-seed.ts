@@ -1,0 +1,21 @@
+// Assembles the full seed object from the deterministic generators. Used both
+// by `npm run seed` (writes data/seed.json) and as an in-memory fallback when
+// the app boots without a generated seed file.
+import { SeedFile } from '../src/core/types';
+import { seedNow } from '../src/core/time';
+import { buildCatalog } from './catalog';
+import { buildOrderHistory } from './history';
+import { DEMO_HOUSEHOLD } from './household';
+
+export function buildSeed(): SeedFile {
+  const now = seedNow();
+  const seed: SeedFile = {
+    generated_at: now.toISOString(),
+    seed_now: now.toISOString(),
+    products: buildCatalog(now),
+    households: [DEMO_HOUSEHOLD],
+    order_history: buildOrderHistory(now),
+  };
+  // Validate the whole artifact against the source-of-truth schema before use.
+  return SeedFile.parse(seed);
+}
