@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { api, type ProductLite } from '@/lib/client';
 import { rupees } from '@/lib/format';
-import { Input } from '@/components/ui/input';
 import type { DraftBasket } from '@/core/types';
 
 interface AddItemProps {
@@ -44,28 +43,59 @@ export function AddItem({ catalog, recent, onAdded, disabled }: AddItemProps) {
   };
 
   return (
-    <div className="space-y-2">
-      <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Add an item</div>
+    <div>
+      <div style={{
+        fontSize: '11px',
+        fontWeight: '600',
+        color: '#565959',
+        letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+        marginBottom: '10px',
+      }}>
+        Add an item
+      </div>
+      
       {recent.length > 0 && (
-        <div className="space-y-1.5">
-          <div className="text-[11px] text-muted-foreground">From your recent orders</div>
-          <div className="flex flex-wrap gap-1.5">
+        <div style={{ marginBottom: '12px' }}>
+          <div style={{ fontSize: '12px', color: '#565959', marginBottom: '8px' }}>
+            From your recent orders
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {recent.map((p) => (
               <button
                 key={p.product_id}
                 onClick={() => add(p.product_id)}
                 disabled={busy || disabled}
                 title={p.name}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none disabled:opacity-50"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '4px 10px',
+                  border: '1px solid #D5D9D9',
+                  borderRadius: '16px',
+                  background: '#FFFFFF',
+                  fontSize: '12px',
+                  color: '#007185',
+                  cursor: (busy || disabled) ? 'not-allowed' : 'pointer',
+                  opacity: (busy || disabled) ? 0.5 : 1,
+                  transition: 'all 0.15s',
+                }}
+                onMouseEnter={e => !(busy || disabled) && (e.currentTarget.style.background = '#F0F2F2')}
+                onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
               >
-                <Plus className="h-3 w-3 text-muted-foreground" />
-                <span className="max-w-[140px] truncate">{p.name}</span>
+                <Plus style={{ width: '12px', height: '12px' }} />
+                <span style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {p.name}
+                </span>
               </button>
             ))}
           </div>
         </div>
       )}
-      <Input
+      
+      <input
+        type="text"
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);
@@ -73,34 +103,95 @@ export function AddItem({ catalog, recent, onAdded, disabled }: AddItemProps) {
         }}
         placeholder="Search by name…"
         disabled={disabled}
+        style={{
+          width: '100%',
+          padding: '8px 12px',
+          fontSize: '14px',
+          color: '#0F1111',
+          border: '1px solid #D5D9D9',
+          borderRadius: '4px',
+          background: '#FFFFFF',
+          outline: 'none',
+          marginBottom: '8px',
+        }}
+        onFocus={e => e.currentTarget.style.borderColor = '#FF9900'}
+        onBlur={e => e.currentTarget.style.borderColor = '#D5D9D9'}
       />
+      
       {block && (
-        <div
-          role="alert"
-          className="flex items-center gap-1.5 rounded-md border border-destructive/30 bg-destructive-soft px-2.5 py-1.5 text-xs font-medium text-destructive"
-        >
-          <X className="h-3.5 w-3.5 shrink-0" />
+        <div role="alert" style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          padding: '8px 12px',
+          background: '#FEF2F2',
+          border: '1px solid #FECACA',
+          borderRadius: '6px',
+          fontSize: '13px',
+          fontWeight: '500',
+          color: '#CC0C39',
+          marginBottom: '8px',
+        }}>
+          <X style={{ width: '14px', height: '14px', flexShrink: 0 }} />
           {block}
         </div>
       )}
+      
       {results.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-md border border-border">
-          {results.map((p) => (
-            <li key={p.product_id}>
-              <button
-                onClick={() => add(p.product_id)}
-                disabled={busy || disabled}
-                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none disabled:opacity-50"
-              >
-                <span className="min-w-0 truncate">{p.name}</span>
-                <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                  <span className="tabular-nums">{rupees(p.price_inr)}</span>
-                  <Plus className="h-3.5 w-3.5" />
-                </span>
-              </button>
-            </li>
+        <div style={{
+          border: '1px solid #E7E7E7',
+          borderRadius: '8px',
+          overflow: 'hidden',
+          background: '#FFFFFF',
+        }}>
+          {results.map((p, i) => (
+            <button
+              key={p.product_id}
+              onClick={() => add(p.product_id)}
+              disabled={busy || disabled}
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                padding: '12px 16px',
+                borderBottom: i < results.length - 1 ? '1px solid #F0F2F2' : 'none',
+                background: 'none',
+                border: 'none',
+                borderBottom: i < results.length - 1 ? '1px solid #F0F2F2' : 'none',
+                textAlign: 'left',
+                fontSize: '14px',
+                cursor: (busy || disabled) ? 'not-allowed' : 'pointer',
+                opacity: (busy || disabled) ? 0.5 : 1,
+                transition: 'background 0.15s',
+              }}
+              onMouseEnter={e => !(busy || disabled) && (e.currentTarget.style.background = '#F7F8F8')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'none')}
+            >
+              <span style={{
+                minWidth: 0,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+                color: '#0F1111',
+              }}>
+                {p.name}
+              </span>
+              <span style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                flexShrink: 0,
+                fontSize: '13px',
+                color: '#565959',
+              }}>
+                <span style={{ fontFamily: 'monospace' }}>{rupees(p.price_inr)}</span>
+                <Plus style={{ width: '14px', height: '14px' }} />
+              </span>
+            </button>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

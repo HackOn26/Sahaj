@@ -4,12 +4,8 @@
 // real WhatsApp integration; this posts to a local webhook. "doodh khatam"
 // becomes a restock draft line tagged "from Ghar group".
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { api, type ProductLite } from '@/lib/client';
-import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { SimulatedLabel, SourceTag } from './chips';
+import { SourceTag } from './chips';
 
 interface Bubble {
   from: 'you' | 'sahaj';
@@ -76,34 +72,89 @@ export function GharScreen() {
   };
 
   return (
-    <section className="space-y-4">
-      <div className="space-y-2">
-        <h1 className="text-lg font-semibold tracking-tight">Ghar group</h1>
-        <SimulatedLabel note="adapter — no real WhatsApp" />
+    <div style={{
+      maxWidth: '900px',
+      margin: '0 auto',
+      padding: '24px 20px',
+    }}>
+      <h1 style={{
+        fontSize: '24px',
+        fontWeight: '400',
+        color: '#0F1111',
+        marginBottom: '8px',
+      }}>
+        Ghar group
+      </h1>
+      <div style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        background: '#F7F8F8',
+        border: '1px solid #E7E7E7',
+        borderRadius: '4px',
+        padding: '4px 10px',
+        marginBottom: '16px',
+      }}>
+        <span style={{ fontSize: '11px', fontWeight: '500', color: '#565959', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          Simulated
+        </span>
+        <span style={{ fontSize: '12px', color: '#9B9B96' }}>
+          · no real WhatsApp
+        </span>
       </div>
 
-      <div className="min-h-[260px] space-y-2.5 rounded-lg border border-border bg-muted/40 p-3">
+      <div style={{
+        minHeight: '260px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px',
+        borderRadius: '8px',
+        border: '1px solid #E7E7E7',
+        background: '#FFFFFF',
+        padding: '16px',
+        marginBottom: '16px',
+      }}>
         {bubbles.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Try typing <span className="font-medium text-foreground">doodh khatam</span> — Sahaj adds
+          <p style={{
+            fontSize: '14px',
+            color: '#565959',
+            lineHeight: '1.6',
+          }}>
+            Try typing <span style={{ fontWeight: '500', color: '#0F1111' }}>doodh khatam</span> — Sahaj adds
             milk to your draft, tagged from the group.
           </p>
         )}
         {bubbles.map((b, i) => (
-          <div key={i} className={cn('flex', b.from === 'you' ? 'justify-end' : 'justify-start')}>
-            <div
-              className={cn(
-                'max-w-[82%] rounded-lg px-3 py-2 text-sm',
-                b.from === 'you'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'border border-border bg-background',
-              )}
-            >
+          <div key={i} style={{
+            display: 'flex',
+            justifyContent: b.from === 'you' ? 'flex-end' : 'flex-start',
+          }}>
+            <div style={{
+              maxWidth: '82%',
+              borderRadius: '8px',
+              padding: '10px 14px',
+              fontSize: '14px',
+              background: b.from === 'you' ? '#FF9900' : '#F7F8F8',
+              color: b.from === 'you' ? '#FFFFFF' : '#0F1111',
+              border: b.from === 'you' ? 'none' : '1px solid #E7E7E7',
+            }}>
               <div>{b.text}</div>
               {b.lines && (
-                <ul className="mt-2 space-y-1.5">
+                <ul style={{
+                  marginTop: '10px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  listStyle: 'none',
+                  padding: 0,
+                }}>
                   {b.lines.map((l, j) => (
-                    <li key={j} className="flex items-center gap-2 text-xs">
+                    <li key={j} style={{
+                      fontSize: '13px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                    }}>
                       <span>{l.name}</span>
                       {l.tag && <SourceTag tag={l.tag} />}
                     </li>
@@ -116,26 +167,83 @@ export function GharScreen() {
         <div ref={endRef} />
       </div>
 
-      <div className="flex gap-2">
-        <Input
+      <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+        <input
+          type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') void send(text);
           }}
           placeholder="Message the group…"
+          style={{
+            flex: 1,
+            padding: '8px 12px',
+            fontSize: '14px',
+            color: '#0F1111',
+            border: '1px solid #D5D9D9',
+            borderRadius: '6px',
+            background: '#FFFFFF',
+            outline: 'none',
+          }}
+          onFocus={e => e.currentTarget.style.borderColor = '#FF9900'}
+          onBlur={e => e.currentTarget.style.borderColor = '#D5D9D9'}
         />
-        <Button variant="secondary" size="sm" onClick={() => send('doodh khatam')} disabled={busy}>
+        <button
+          onClick={() => send('doodh khatam')}
+          disabled={busy}
+          style={{
+            padding: '8px 16px',
+            background: '#FFFFFF',
+            color: '#0F1111',
+            border: '1px solid #D5D9D9',
+            borderRadius: '6px',
+            fontSize: '13px',
+            fontWeight: '500',
+            cursor: busy ? 'not-allowed' : 'pointer',
+            transition: 'all 0.15s',
+            whiteSpace: 'nowrap',
+            opacity: busy ? 0.5 : 1,
+          }}
+          onMouseEnter={e => !busy && (e.currentTarget.style.background = '#F0F2F2')}
+          onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
+        >
           doodh khatam
-        </Button>
-        <Button size="sm" onClick={() => send(text)} disabled={busy || !text.trim()}>
+        </button>
+        <button
+          onClick={() => send(text)}
+          disabled={busy || !text.trim()}
+          style={{
+            padding: '8px 20px',
+            background: '#FF9900',
+            color: '#0F1111',
+            border: '1px solid #FFA41C',
+            borderRadius: '6px',
+            fontSize: '13px',
+            fontWeight: '600',
+            cursor: (busy || !text.trim()) ? 'not-allowed' : 'pointer',
+            transition: 'background 0.15s',
+            opacity: (busy || !text.trim()) ? 0.6 : 1,
+          }}
+          onMouseEnter={e => !busy && text.trim() && (e.currentTarget.style.background = '#FA8900')}
+          onMouseLeave={e => (e.currentTarget.style.background = '#FF9900')}
+        >
           Send
-        </Button>
+        </button>
       </div>
 
-      <Link href="/" className="block text-center text-xs text-muted-foreground hover:text-foreground">
+      <a
+        href="/"
+        style={{
+          display: 'block',
+          textAlign: 'center',
+          fontSize: '13px',
+          color: '#007185',
+          textDecoration: 'none',
+        }}
+      >
         View draft basket
-      </Link>
-    </section>
+      </a>
+    </div>
   );
 }

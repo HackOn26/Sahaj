@@ -9,9 +9,27 @@ export function HouseholdHeader({ profile }: { profile: HouseholdProfile }) {
   const spend = profile.monthly_budget_hint.toLocaleString('en-IN');
 
   return (
-    <div className="rounded-lg border border-border bg-muted/40 p-3">
-      <div className="text-sm font-medium">Your household</div>
-      <div className="mt-1 flex flex-col gap-0.5 text-xs text-muted-foreground">
+    <div style={{
+      background: '#F0F9FF',
+      border: '1px solid #BAE6FD',
+      borderRadius: '6px',
+      padding: '12px 16px',
+    }}>
+      <div style={{
+        fontSize: '13px',
+        fontWeight: '500',
+        color: '#0C4A6E',
+        marginBottom: '6px',
+      }}>
+        Your household
+      </div>
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '4px',
+        fontSize: '12px',
+        color: '#075985',
+      }}>
         <span>
           {members} {members === 1 ? 'member' : 'members'} · {profile.diet.join(', ')}
           {profile.allergies.length > 0 ? ` · avoids ${profile.allergies.join(', ')}` : ''}
