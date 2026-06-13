@@ -446,26 +446,59 @@ export default function BrowsePage() {
 
 function getCategoryEmoji(category: string): string {
   const map: Record<string, string> = {
+    // Dairy & Eggs
     milk: '🥛',
-    bread: '🍞',
-    chocolate: '🍫',
-    chips: '🍟',
-    biscuits: '🍪',
+    curd: '🥛',
+    butter: '🧈',
+    cheese: '🧀',
+    eggs: '🥚',
+    paneer: '🧀',
+    
+    // Beverages
     juice: '🧃',
     soft_drink: '🥤',
     water: '💧',
     coffee: '☕',
     tea: '🍵',
+    
+    // Snacks
+    chips: '🍟',
+    biscuits: '🍪',
+    chocolate: '🍫',
+    namkeen: '🥨',
+    
+    // Staples
     rice: '🍚',
+    atta: '🌾',
+    dal: '🫘',
     oil: '🛢️',
-    butter: '🧈',
-    cheese: '🧀',
-    curd: '🥛',
-    eggs: '🥚',
-    ice_cream: '🍦',
+    salt: '🧂',
+    sugar: '🍬',
+    
+    // Fresh
     fruit: '🍎',
     vegetable: '🥬',
+    
+    // Bakery
+    bread: '🍞',
+    
+    // Frozen
+    ice_cream: '🍦',
+    
+    // Spices & Condiments
+    spices: '🌶️',
+    masala: '🌶️',
+    
+    // Personal Care & Household
+    soap: '🧼',
+    shampoo: '🧴',
+    detergent: '🧺',
+    
+    // Others
+    noodles: '🍜',
+    sauce: '🥫',
+    pickle: '🥒',
   };
-  return map[category] || '🛒';
+  return map[category.toLowerCase()] || '🛒';
 }
 

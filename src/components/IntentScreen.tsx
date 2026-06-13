@@ -7,9 +7,6 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
 import type { ParseFailed } from '@/core/types';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const EXAMPLES = ['Movie night for 6 under ₹800', 'Breakfast for the week'];
@@ -57,72 +54,207 @@ export function IntentScreen() {
   };
 
   return (
-    <section className="space-y-7">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight">What do you need?</h1>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          Type it, pick an example, or share a recipe reel.
-        </p>
-      </div>
+    <div style={{
+      maxWidth: '900px',
+      margin: '0 auto',
+      padding: '24px 20px',
+    }}>
+      <h1 style={{
+        fontSize: '24px',
+        fontWeight: '400',
+        color: '#0F1111',
+        marginBottom: '8px',
+      }}>
+        What do you need?
+      </h1>
+      <p style={{
+        fontSize: '14px',
+        color: '#565959',
+        marginBottom: '24px',
+      }}>
+        Type it, pick an example, or share a recipe reel.
+      </p>
 
-      <div className="space-y-2.5">
-        <Textarea
+      {/* Intent Input */}
+      <div style={{
+        background: '#FFFFFF',
+        border: '1px solid #E7E7E7',
+        borderRadius: '8px',
+        padding: '16px',
+        marginBottom: '16px',
+      }}>
+        <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="e.g. Movie night for 6 under ₹800, or doodh khatam"
           rows={3}
+          style={{
+            width: '100%',
+            padding: '10px 12px',
+            fontSize: '14px',
+            color: '#0F1111',
+            border: '1px solid #D5D9D9',
+            borderRadius: '6px',
+            background: '#FFFFFF',
+            resize: 'vertical',
+            outline: 'none',
+            fontFamily: 'inherit',
+            lineHeight: '1.5',
+            marginBottom: '12px',
+          }}
+          onFocus={e => e.currentTarget.style.borderColor = '#FF9900'}
+          onBlur={e => e.currentTarget.style.borderColor = '#D5D9D9'}
         />
-        <Button onClick={() => submitText(text)} disabled={busy || !text.trim()}>
+        <button
+          onClick={() => submitText(text)}
+          disabled={busy || !text.trim()}
+          style={{
+            width: '100%',
+            padding: '10px 24px',
+            background: '#FF9900',
+            color: '#0F1111',
+            border: '1px solid #FFA41C',
+            borderRadius: '8px',
+            fontSize: '14px',
+            fontWeight: '600',
+            cursor: (busy || !text.trim()) ? 'not-allowed' : 'pointer',
+            transition: 'background 0.15s',
+            opacity: (busy || !text.trim()) ? 0.6 : 1,
+          }}
+          onMouseEnter={e => !busy && text.trim() && (e.currentTarget.style.background = '#FA8900')}
+          onMouseLeave={e => !busy && (e.currentTarget.style.background = '#FF9900')}
+        >
           Compile to basket
-        </Button>
+        </button>
       </div>
 
-      <div className="space-y-2.5">
-        <Label>Examples</Label>
-        <div className="flex flex-wrap gap-2">
+      {/* Examples */}
+      <div style={{ marginBottom: '16px' }}>
+        <div style={{
+          fontSize: '11px',
+          fontWeight: '600',
+          color: '#565959',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          marginBottom: '10px',
+        }}>
+          Examples
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {EXAMPLES.map((ex) => (
-            <Button key={ex} variant="secondary" size="sm" onClick={() => submitText(ex)} disabled={busy}>
+            <button
+              key={ex}
+              onClick={() => submitText(ex)}
+              disabled={busy}
+              style={{
+                padding: '8px 16px',
+                background: '#FFFFFF',
+                color: '#0F1111',
+                border: '1px solid #D5D9D9',
+                borderRadius: '6px',
+                fontSize: '13px',
+                fontWeight: '500',
+                cursor: busy ? 'not-allowed' : 'pointer',
+                transition: 'all 0.15s',
+                opacity: busy ? 0.5 : 1,
+              }}
+              onMouseEnter={e => !busy && (e.currentTarget.style.background = '#F0F2F2')}
+              onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
+            >
               {ex}
-            </Button>
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="space-y-2.5">
-        <Label>Recipe reel</Label>
+      {/* Recipe Reel */}
+      <div>
+        <div style={{
+          fontSize: '11px',
+          fontWeight: '600',
+          color: '#565959',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          marginBottom: '10px',
+        }}>
+          Recipe reel
+        </div>
         <input
           ref={fileRef}
           type="file"
           accept="image/*"
-          className="hidden"
+          style={{ display: 'none' }}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) onFile(file);
           }}
         />
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={busy}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+          <button
+            onClick={() => fileRef.current?.click()}
+            disabled={busy}
+            style={{
+              padding: '8px 16px',
+              background: '#FFFFFF',
+              color: '#0F1111',
+              border: '1px solid #D5D9D9',
+              borderRadius: '6px',
+              fontSize: '13px',
+              fontWeight: '500',
+              cursor: busy ? 'not-allowed' : 'pointer',
+              transition: 'all 0.15s',
+              opacity: busy ? 0.5 : 1,
+            }}
+            onMouseEnter={e => !busy && (e.currentTarget.style.background = '#F0F2F2')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
+          >
             Upload screenshot
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => submit({ image_b64: 'sample-reel', source: 'screenshot' })} disabled={busy}>
+          </button>
+          <button
+            onClick={() => submit({ image_b64: 'sample-reel', source: 'screenshot' })}
+            disabled={busy}
+            style={{
+              padding: '8px 16px',
+              background: '#FFFFFF',
+              color: '#0F1111',
+              border: '1px solid #D5D9D9',
+              borderRadius: '6px',
+              fontSize: '13px',
+              fontWeight: '500',
+              cursor: busy ? 'not-allowed' : 'pointer',
+              transition: 'all 0.15s',
+              opacity: busy ? 0.5 : 1,
+            }}
+            onMouseEnter={e => !busy && (e.currentTarget.style.background = '#F0F2F2')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#FFFFFF')}
+          >
             Use sample reel
-          </Button>
+          </button>
         </div>
-        <p className="text-[11px] text-muted-foreground">
+        <p style={{
+          fontSize: '12px',
+          color: '#565959',
+        }}>
           Mock mode extracts the seeded veg-biryani recipe from any image.
         </p>
       </div>
 
       {busy && (
-        <div className="space-y-2.5" aria-busy="true" aria-label="Building your basket">
-          <p className="text-sm text-muted-foreground">Building your basket…</p>
+        <div style={{ marginTop: '24px' }}>
+          <p style={{ fontSize: '14px', color: '#565959', marginBottom: '16px' }}>Building your basket…</p>
           {[0, 1, 2].map((i) => (
-            <div key={i} className="space-y-2 rounded-lg border border-border p-3.5">
-              <div className="flex items-center justify-between">
+            <div key={i} style={{
+              background: '#FFFFFF',
+              border: '1px solid #E7E7E7',
+              borderRadius: '8px',
+              padding: '14px',
+              marginBottom: '12px',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <Skeleton className="h-4 w-2/5" />
                 <Skeleton className="h-4 w-10" />
               </div>
-              <Skeleton className="h-3 w-1/4" />
+              <Skeleton className="h-3 w-1/4" style={{ marginBottom: '6px' }} />
               <Skeleton className="h-3 w-3/4" />
             </div>
           ))}
@@ -130,17 +262,31 @@ export function IntentScreen() {
       )}
 
       {clarify && (
-        <div className="rounded-md border border-border bg-muted px-3 py-2.5 text-sm">
-          <div className="font-medium">Need a bit more</div>
-          <div className="mt-0.5 text-xs text-muted-foreground">{clarify.clarify}</div>
+        <div style={{
+          marginTop: '16px',
+          background: '#FFFBEB',
+          border: '1px solid #FAC775',
+          borderRadius: '8px',
+          padding: '12px 16px',
+        }}>
+          <div style={{ fontSize: '14px', fontWeight: '500', color: '#854F0B' }}>Need a bit more</div>
+          <div style={{ fontSize: '13px', color: '#854F0B', marginTop: '4px', opacity: 0.9 }}>{clarify.clarify}</div>
         </div>
       )}
 
       {error && (
-        <div className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-destructive">
+        <div style={{
+          marginTop: '16px',
+          background: '#FEF2F2',
+          border: '1px solid #FECACA',
+          borderRadius: '8px',
+          padding: '12px 16px',
+          fontSize: '14px',
+          color: '#CC0C39',
+        }}>
           {error}
         </div>
       )}
-    </section>
+    </div>
   );
 }
