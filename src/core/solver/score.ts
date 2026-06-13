@@ -16,17 +16,26 @@ export function freshnessFactor(product: Product, now: Date): number {
   return 1.0;
 }
 
-/** utility = weight × affinity × freshness − complaint_rate × 2 (§5.3 step 3). */
+/** utility = weight × affinity × freshness − complaint_rate × 2 (§5.3 step 3). 
+ * For large occasions (multiplier > 1.5), add price bonus to prefer premium/bulk items. */
 export function utility(
   product: Product,
   slot: Slot,
   timesBought: number,
   now: Date,
+  occasionMultiplier = 1.0,
 ): number {
-  return (
+  const baseUtility = 
     slot.weight * affinity(timesBought) * freshnessFactor(product, now) -
-    product.complaint_rate * 2
-  );
+    product.complaint_rate * 2;
+  
+  // For large occasions, prefer higher-value items (better quality/larger packs)
+  if (occasionMultiplier > 1.5) {
+    const priceBonus = Math.min(product.price_inr / 100, 0.5); // Up to +0.5 for expensive items
+    return baseUtility + priceBonus;
+  }
+  
+  return baseUtility;
 }
 
 /**

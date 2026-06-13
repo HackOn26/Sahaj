@@ -1,7 +1,9 @@
 // LLM client factory. MOCK_MODE (the default) returns the offline fixtures
-// client; the Bedrock client is wired in M8 behind MOCK_MODE=false.
+// client; real LLM selected by LLM_PROVIDER env var.
 import type { LlmClient } from '@/core/llm';
 import { MockLlmClient } from './mock';
+import { BedrockLlmClient } from './bedrock';
+import { GroqLlmClient } from './groq';
 
 let cached: LlmClient | undefined;
 
@@ -11,8 +13,23 @@ export function isMockMode(): boolean {
 
 export function getLlmClient(): LlmClient {
   if (!cached) {
-    // M8: if (!isMockMode()) cached = new BedrockLlmClient(...);
-    cached = new MockLlmClient();
+    if (!isMockMode()) {
+      const provider = process.env.LLM_PROVIDER || 'groq';
+      
+      if (provider === 'groq') {
+        console.log('[LLM] Using Groq client');
+        cached = new GroqLlmClient();
+      } else if (provider === 'bedrock') {
+        console.log('[LLM] Using Bedrock client');
+        cached = new BedrockLlmClient();
+      } else {
+        console.log('[LLM] Unknown provider, falling back to mock');
+        cached = new MockLlmClient();
+      }
+    } else {
+      console.log('[LLM] Using mock client');
+      cached = new MockLlmClient();
+    }
   }
   return cached;
 }

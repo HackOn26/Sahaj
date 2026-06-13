@@ -3,7 +3,26 @@ import type { HouseholdProfile } from '../src/core/types';
 
 export const DEMO_HOUSEHOLD: HouseholdProfile = {
   household_id: 'home_001',
-  members: ['user_1', 'user_2', 'user_3'],
+  members: [
+    {
+      user_id: 'user_1',
+      name: 'Mom',
+      diet: ['vegetarian'],
+      allergies: ['peanut'],
+      spending_limit: 2000,
+    },
+    {
+      user_id: 'user_2',
+      name: 'Dad',
+      allergies: [],
+    },
+    {
+      user_id: 'user_3',
+      name: 'Son',
+      diet: ['vegetarian'],
+      spending_limit: 500,
+    },
+  ],
   diet: ['vegetarian'],
   allergies: ['peanut'],
   brand_locks: {

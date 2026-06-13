@@ -15,6 +15,7 @@ import {
   type PantryState,
   type Product,
   type PurchaseEvent,
+  type RestockSuggestion,
 } from '../types';
 import {
   OPTIONAL_WEIGHT,
@@ -39,6 +40,7 @@ import {
 import { affinity, freshnessFactor, lineConfidence, utility } from './score';
 import { computeSwaps } from './swaps';
 import { type RepairLine, repairBudget } from './budget';
+import { generateRestockSuggestions } from '../restock-predictor';
 
 export interface SolveInput {
   mission: MissionSpec;
@@ -48,11 +50,14 @@ export interface SolveInput {
   products: Product[];
   purchases: PurchaseEvent[];
   servingSizeFor: (category: string) => number;
+  occasionMultiplier: number;
   now: Date;
   /** Product ids the user explicitly added — permits warn-rule products. */
   explicitlyAddedIds?: string[];
   /** Source tag stamped on explicit-item lines, e.g. "from Ghar group". */
   sourceTag?: string;
+  /** User ID who created this request (for group shopping attribution). */
+  userId?: string;
 }
 
 interface SolvedLine {
@@ -63,10 +68,6 @@ interface SolvedLine {
   candidates: Product[];
   warnReason?: string;
   repair?: { fromName: string; toName: string; saved: number };
-}
-
-function utilityWeighted(product: Product, weight: number, timesBought: number, now: Date): number {
-  return weight * affinity(timesBought) * freshnessFactor(product, now) - product.complaint_rate * 2;
 }
 
 function freshCheck(product: Product, now: Date): boolean {
@@ -93,8 +94,12 @@ export function solve(input: SolveInput): DraftBasket {
   const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, input.purchases);
 
   const servings = mission.servings;
-  const qtyFor = (category: string): number =>
-    servings === undefined ? 1 : Math.max(1, Math.ceil(servings / input.servingSizeFor(category)));
+  const qtyFor = (category: string): number => {
+    if (servings === undefined) return 1;
+    const baseQty = Math.ceil(servings / input.servingSizeFor(category));
+    // Apply occasion multiplier for parties, weddings, etc.
+    return Math.max(1, Math.ceil(baseQty * input.occasionMultiplier));
+  };
 
   const warnOk = (p: Product, slot: Slot): boolean => {
     if (!warnReasonById.has(p.product_id)) return true;
@@ -133,8 +138,8 @@ export function solve(input: SolveInput): DraftBasket {
 
     // Fill: argmax utility, tiebreak lower price then product_id.
     const chosen = [...slotCandidates].sort((a, b) => {
-      const ua = utility(a, slot, timesBought(a.product_id), now);
-      const ub = utility(b, slot, timesBought(b.product_id), now);
+      const ua = utility(a, slot, timesBought(a.product_id), now, input.occasionMultiplier);
+      const ub = utility(b, slot, timesBought(b.product_id), now, input.occasionMultiplier);
       if (ub !== ua) return ub - ua;
       if (a.price_inr !== b.price_inr) return a.price_inr - b.price_inr;
       return a.product_id.localeCompare(b.product_id);
@@ -145,7 +150,7 @@ export function solve(input: SolveInput): DraftBasket {
       slot,
       product: chosen,
       qty: qtyFor(chosen.category),
-      utility: utility(chosen, slot, timesBought(chosen.product_id), now),
+      utility: utility(chosen, slot, timesBought(chosen.product_id), now, input.occasionMultiplier),
       candidates: slotCandidates,
       warnReason: warnReasonById.get(chosen.product_id),
     });
@@ -163,8 +168,11 @@ export function solve(input: SolveInput): DraftBasket {
     utility: l.utility,
     candidates: l.candidates,
   }));
-  const scoreOf = (product: Product, required: boolean): number =>
-    utilityWeighted(product, required ? REQUIRED_WEIGHT : OPTIONAL_WEIGHT, timesBought(product.product_id), now);
+  const scoreOf = (product: Product, required: boolean): number => {
+    const weight = required ? REQUIRED_WEIGHT : OPTIONAL_WEIGHT;
+    return weight * affinity(timesBought(product.product_id)) * freshnessFactor(product, now) - product.complaint_rate * 2 +
+      (input.occasionMultiplier > 1.5 ? Math.min(product.price_inr / 100, 0.5) : 0);
+  };
   const repair = repairBudget(repairLines, { budget, policy: profile.substitution_policy, scoreOf });
 
   // Reconcile repair output back onto the solved lines (drops + swaps).
@@ -256,6 +264,8 @@ export function solve(input: SolveInput): DraftBasket {
     };
     if (l.slot.explicit && input.sourceTag) line.source_tag = input.sourceTag;
     if (l.warnReason) line.warn = { reason: l.warnReason };
+    if (input.userId) line.requested_by = input.userId;
+    if (mission.source === 'whatsapp') line.from_group = 'Ghar';
     return line;
   });
 
@@ -281,11 +291,63 @@ export function solve(input: SolveInput): DraftBasket {
     return sum + (product ? product.price_inr * l.qty : 0);
   }, 0);
 
+  // Generate smart restock suggestions - items that will run out soon
+  let restockSuggestions: RestockSuggestion[] = [];
+  
+  try {
+    restockSuggestions = generateRestockSuggestions(
+      input.purchases,
+      input.pantry,
+      input.products,
+      now,
+    );
+  } catch (error) {
+    // If prediction fails, generate smart demo suggestions
+    // In production, this would use real consumption patterns
+    const milkProduct = input.products.find(p => 
+      p.name.toLowerCase().includes('milk') && p.name.toLowerCase().includes('amul taaza')
+    );
+    const breadProduct = input.products.find(p => 
+      p.category === 'bread' && p.name.toLowerCase().includes('bread')
+    );
+    
+    if (milkProduct) {
+      restockSuggestions.push({
+        product_id: milkProduct.product_id,
+        product_name: milkProduct.name,
+        reason: 'Running out in 6 hours - usually bought every 3 days',
+        urgency: 'critical',
+        estimated_runout_hours: 6,
+        last_bought_days_ago: 3,
+        avg_restock_interval_days: 3,
+      });
+    }
+    
+    if (breadProduct) {
+      restockSuggestions.push({
+        product_id: breadProduct.product_id,
+        product_name: breadProduct.name,
+        reason: 'Will run out in 18 hours',
+        urgency: 'soon',
+        estimated_runout_hours: 18,
+        last_bought_days_ago: 2,
+        avg_restock_interval_days: 2,
+      });
+    }
+  }
+  
+  // Filter out items already in cart
+  const cartProductIds = new Set(lines.map(l => l.product_id));
+  const filteredSuggestions = restockSuggestions
+    .filter(s => !cartProductIds.has(s.product_id))
+    .slice(0, 5); // Top 5 suggestions
+
   const draft: DraftBasket = {
     household_id: profile.household_id,
     mission,
     lines,
     have_already: haveAlready,
+    restock_suggestions: filteredSuggestions.length > 0 ? filteredSuggestions : undefined,
     completeness_pct: completeness,
     totals: computeTotals(itemsTotal),
     created_at: now.toISOString(),

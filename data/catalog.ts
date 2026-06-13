@@ -1,9 +1,9 @@
-// Deterministic catalog generator (no randomness). Produces ≥300 products
-// across every §7 category. "Anchor" products have fixed ids that fixtures,
-// the golden movie-night snapshot, and later milestones depend on — never
-// renumber them. Filler products top the catalog up to 300+.
+// Catalog loader - loads real product data from catalog-final.json
+// Falls back to built-in catalog if file doesn't exist
 import type { Category, Diet, Product } from '../src/core/types';
 import { CATEGORIES } from '../src/core/types';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 // Which mission need-slots a product of a given category can fill (§5.2).
 const CATEGORY_SLOTS: Record<Category, string[]> = {
@@ -901,4 +901,78 @@ export function buildCatalog(seedNow: Date): Product[] {
   }
 
   return products;
+}
+
+/** Load real catalog from catalog-final.json if available */
+function loadRealCatalog(seedNow: Date): Product[] {
+  try {
+    const catalogPath = join(import.meta.dirname, 'catalog-final.json');
+    const data = JSON.parse(readFileSync(catalogPath, 'utf-8'));
+    
+    console.log(`✅ Loaded ${data.products.length} products from catalog-final.json`);
+    
+    // Convert to Product format
+    return data.products.map((p: any) => ({
+      product_id: p.product_id,
+      name: p.name,
+      category: mapCategory(p.category),
+      need_slots: p.need_slots || [],
+      brand: p.brand,
+      price_inr: p.price_inr,
+      unit_size: p.unit_size,
+      pack_units: 1.0,
+      stock_at_store: p.stock_at_store || 50,
+      perishable: p.typical_shelf_life_days < 30,
+      diet_tags: p.diet_tags || ['vegetarian'],
+      allergen_tags: p.allergen_tags || [],
+      rating: p.rating || 4.0,
+      complaint_rate: 0.02,
+    } as Product));
+  } catch (error) {
+    console.log(`⚠️  Could not load catalog-final.json: ${error}`);
+    return [];
+  }
+}
+
+/** Map BigBasket categories to our Category type */
+function mapCategory(category: string): Category {
+  const cat = category.toLowerCase();
+  
+  // Direct mappings
+  if (cat.includes('snack') || cat.includes('branded')) return 'chips';
+  if (cat.includes('beverage') || cat.includes('drink')) return 'soft_drink';
+  if (cat.includes('dairy') || cat.includes('milk')) return 'milk';
+  if (cat.includes('bread') || cat.includes('bakery')) return 'bread';
+  if (cat.includes('butter')) return 'butter';
+  if (cat.includes('cheese')) return 'cheese';
+  if (cat.includes('curd') || cat.includes('yogurt')) return 'curd';
+  if (cat.includes('paneer')) return 'paneer';
+  if (cat.includes('egg')) return 'eggs';
+  if (cat.includes('beauty') || cat.includes('hygiene') || cat.includes('soap')) return 'soap';
+  if (cat.includes('clean') || cat.includes('detergent')) return 'cleaner';
+  if (cat.includes('staple') || cat.includes('flour') || cat.includes('atta')) return 'atta';
+  if (cat.includes('rice')) return 'rice';
+  if (cat.includes('oil')) return 'oil';
+  if (cat.includes('biscuit') || cat.includes('cookie')) return 'biscuits';
+  if (cat.includes('chocolate')) return 'chocolate';
+  if (cat.includes('namkeen')) return 'namkeen';
+  if (cat.includes('juice')) return 'juice';
+  if (cat.includes('water')) return 'water';
+  if (cat.includes('tea')) return 'tea';
+  if (cat.includes('coffee')) return 'coffee';
+  
+  return 'chips'; // Default fallback
+}
+
+/** Enhanced buildCatalog that uses real data when available */
+export function buildCatalogEnhanced(seedNow: Date): Product[] {
+  const realProducts = loadRealCatalog(seedNow);
+  
+  // If we have real products, use them
+  if (realProducts.length > 0) {
+    return realProducts;
+  }
+  
+  // Otherwise fall back to generated
+  return buildCatalog(seedNow);
 }

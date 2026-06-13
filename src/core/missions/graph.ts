@@ -26,7 +26,7 @@ interface SlotDef {
   required: boolean;
 }
 
-// The six fixed occasions, in slot order. `*` in §5.2 = required.
+// The fixed occasions, in slot order. `*` in §5.2 = required.
 const OCCASIONS: Record<string, SlotDef[]> = {
   movie_night: [
     { slot: 'snack_main', required: true },
@@ -70,6 +70,14 @@ const OCCASIONS: Record<string, SlotDef[]> = {
     { slot: 'dessert', required: false },
     { slot: 'beverage', required: false },
   ],
+  birthday_celebration: [
+    { slot: 'cake', required: true },
+    { slot: 'snacks', required: true },
+    { slot: 'beverages', required: true },
+    { slot: 'disposables', required: true },
+    { slot: 'candles', required: false },
+  ],
+  // Note: 'restock' removed - falls through to explicit_items matching
 };
 
 export function isKnownOccasion(occasion: string): boolean {
@@ -88,6 +96,22 @@ const INGREDIENT_CATEGORY: Record<string, string> = {
   yogurt: 'curd',
   dahi: 'curd',
   milk: 'milk',
+  doodh: 'milk',
+  snacks: 'chips',
+  namkeen: 'namkeen',
+  biscuits: 'biscuits',
+  biscuit: 'biscuits',
+  chips: 'chips',
+  // Don't map chocolate to chips - too broad, will match all 954 chip products
+  // chocolate: 'chips',
+  cold_drinks: 'soft_drink',
+  'cold drinks': 'soft_drink',
+  drinks: 'soft_drink',
+  juice: 'juice',
+  water: 'water',
+  // sweets: 'chips',  // Also don't map sweets to chips
+  'dry fruits': 'dryfruit',
+  'dry_fruits': 'dryfruit',
 };
 
 function norm(s: string): string {
@@ -104,7 +128,11 @@ function ingredientMatcher(ingredient: string): (p: Product) => boolean {
   // Whole-word match so "milk" matches "…Toned Milk" but not "Milky Mist".
   const wordRe = new RegExp(`\\b${escapeRegex(needle)}\\b`, 'i');
   return (p: Product) => {
+    // Strong match: exact word in product name
     if (wordRe.test(p.name)) return true;
+    // Also check if name contains the word (for partial matches like "choc" in "chocolate")
+    if (norm(p.name).includes(needle)) return true;
+    // Fallback: category synonym match
     if (synonymCategory && p.category === synonymCategory) return true;
     return false;
   };

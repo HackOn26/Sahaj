@@ -15,8 +15,10 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1068.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "groq-sdk": "^1.2.1",
     "lucide-react": "^1.18.0",
     "next": "^15.3.3",
     "react": "^19.1.0",

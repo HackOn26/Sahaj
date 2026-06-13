@@ -3,7 +3,7 @@
 // the app boots without a generated seed file.
 import { SeedFile } from '../src/core/types';
 import { seedNow } from '../src/core/time';
-import { buildCatalog } from './catalog';
+import { buildCatalogEnhanced } from './catalog';
 import { buildOrderHistory } from './history';
 import { DEMO_HOUSEHOLD } from './household';
 
@@ -12,7 +12,7 @@ export function buildSeed(): SeedFile {
   const seed: SeedFile = {
     generated_at: now.toISOString(),
     seed_now: now.toISOString(),
-    products: buildCatalog(now),
+    products: buildCatalogEnhanced(now),
     households: [DEMO_HOUSEHOLD],
     order_history: buildOrderHistory(now),
   };

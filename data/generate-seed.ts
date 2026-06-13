@@ -12,7 +12,7 @@ const seed = buildSeed();
 const productCount = seed.products.length;
 const peanutSkus = seed.products.filter((p) => p.allergen_tags.includes('peanut'));
 const lockedMilk = seed.products.filter(
-  (p) => p.category === 'milk' && p.brand === 'Amul Taaza',
+  (p) => p.category === 'milk' && p.name.includes('Amul Taaza'),
 );
 const historyDays = new Set(
   seed.order_history.map((e) => e.purchased_at.slice(0, 10)),
