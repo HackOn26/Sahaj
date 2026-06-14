@@ -11,7 +11,7 @@ import type { ParseFailed } from '@/core/types';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const EXAMPLES = ['Movie night for 6 under ₹800', 'Breakfast for the week'];
+const EXAMPLES = ['Movie night for 6 under ₹800', 'Breakfast items for 4 people'];
 
 // Minimal typing for the browser SpeechRecognition API (not in lib.dom).
 interface SpeechResultEvent {

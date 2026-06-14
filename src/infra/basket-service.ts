@@ -244,8 +244,32 @@ export async function addLine(
   productId: string,
   now: Date,
 ): Promise<DraftBasket> {
-  const draft = await repos.drafts.get(householdId);
-  if (!draft) throw new HttpError(404, 'no active basket — generate one first');
+  let draft = await repos.drafts.get(householdId);
+  
+  // Create empty basket if none exists
+  if (!draft) {
+    const profile = await repos.households.get(householdId);
+    if (!profile) throw new HttpError(404, 'household not found');
+    
+    draft = {
+      household_id: householdId,
+      mission: {
+        occasion: 'browse',
+        constraints: { dietary: profile.diet, budget_inr: profile.monthly_budget_hint },
+        explicit_items: [],
+        exclusions_from_rules: [],
+        source: 'browse',
+      },
+      lines: [],
+      have_already: [],
+      suggestions: [],
+      subtotal_inr: 0,
+      delivery_inr: 0,
+      total_inr: 0,
+      created_at: now.toISOString(),
+    };
+    await repos.drafts.put(draft);
+  }
   
   // If product already exists, increment quantity instead
   const existingLineIndex = draft.lines.findIndex((l) => l.product_id === productId);

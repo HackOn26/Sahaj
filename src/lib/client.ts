@@ -262,6 +262,14 @@ export const api = {
     if (!res.ok) throw new Error(`PUT /api/household → ${res.status}`);
     return (await res.json()) as HouseholdProfile;
   },
+  initBasket: async (): Promise<DraftBasket> => {
+    const res = await fetch('/api/basket/init', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+    });
+    if (!res.ok) throw new Error(`POST /api/basket/init → ${res.status}`);
+    return (await res.json()) as DraftBasket;
+  },
   postIntent: async (body: {
     text?: string;
     image_b64?: string;

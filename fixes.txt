@@ -1,0 +1,18 @@
+1: What do you need?
+Type it, pick an example, or share a recipe reel.
+
+birthday party for 30 people in 30000
+Compile to basket
+
+Examples
+Movie night for 6 under ₹800
+Breakfast for the week--> this logic is again broken need to be fixed 
+
+
+2: on clicking add for smart clicks , its triggering (no active basket — generate one first )which is a fault 
+
+3: again cant increase or decrease the quantity in the basket .
+
+4: on a created basket if i go to the browse page, the basket is disapperaing.
+
+5: on selectig items directly from browse , its asking to first create a basket which is not always necessary 
