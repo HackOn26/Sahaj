@@ -11,7 +11,7 @@ interface LogoProps {
 
 export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
   return (
-    <span className={cn('flex items-center gap-2', className)}>
+    <span className={cn('flex items-center gap-3', className)}>
       <svg
         width={size}
         height={size}
@@ -20,7 +20,7 @@ export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
         aria-hidden
         className="shrink-0"
       >
-        <rect width="28" height="28" rx="8" fill="var(--brand)" />
+        <rect width="28" height="28" fill="#FF3000" />
         {/* leaf */}
         <path
           d="M14 6.2c4.8 2.7 5.7 8.5 0 14.6-5.7-6.1-4.8-11.9 0-14.6Z"
@@ -29,13 +29,13 @@ export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
         {/* vein */}
         <path
           d="M14 8.6v10"
-          stroke="var(--brand)"
+          stroke="#FF3000"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
       </svg>
       {!markOnly && (
-        <span className="text-[18px] font-semibold leading-none tracking-tight text-foreground">
+        <span className="text-[20px] font-black leading-none tracking-tighter uppercase text-foreground">
           Sahaj
         </span>
       )}

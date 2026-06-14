@@ -16,12 +16,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-          <div className="mx-auto grid h-14 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6">
+        <header className="sticky top-0 z-50 border-b-4 border-black bg-white">
+          <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6">
             {/* Wordmark */}
             <Link
               href="/"
-              className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3000] focus-visible:ring-offset-2"
               aria-label="Sahaj home"
             >
               <Logo />
@@ -39,12 +39,12 @@ export default function RootLayout({
           </div>
 
           {/* Mobile nav row — horizontally scrollable, no overflow at 360px */}
-          <div className="border-t border-border px-2 py-1 md:hidden">
+          <div className="border-t-2 border-black px-2 py-1 md:hidden">
             <Nav />
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
       </body>
     </html>
   );
