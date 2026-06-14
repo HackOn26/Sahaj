@@ -255,6 +255,42 @@ export function SettingsEditor() {
 
       {/* Autopilot */}
       <Section title="Autopilot">
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-secondary px-4 py-3">
+          <span className="t-small t-muted">Quick set all categories:</span>
+          <button
+            onClick={() => {
+              const updated = { ...profile.autopilot };
+              autopilotCategories.forEach(cat => { updated[cat] = 'off'; });
+              setProfile({ ...profile, autopilot: updated });
+            }}
+            className="rounded border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:bg-muted"
+            style={{ color: autopilotColor('off') }}
+          >
+            All Off
+          </button>
+          <button
+            onClick={() => {
+              const updated = { ...profile.autopilot };
+              autopilotCategories.forEach(cat => { updated[cat] = 'suggest'; });
+              setProfile({ ...profile, autopilot: updated });
+            }}
+            className="rounded border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:bg-muted"
+            style={{ color: autopilotColor('suggest') }}
+          >
+            All Suggest
+          </button>
+          <button
+            onClick={() => {
+              const updated = { ...profile.autopilot };
+              autopilotCategories.forEach(cat => { updated[cat] = 'prefill'; });
+              setProfile({ ...profile, autopilot: updated });
+            }}
+            className="rounded border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:bg-muted"
+            style={{ color: autopilotColor('prefill') }}
+          >
+            All Prefill
+          </button>
+        </div>
         <div className="overflow-hidden rounded-lg border border-border bg-card">
           <div className="grid grid-cols-[1fr_130px] gap-3 bg-secondary px-4 py-2.5">
             <span className="t-label t-muted">Category</span>
