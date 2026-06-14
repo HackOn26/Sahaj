@@ -97,7 +97,45 @@ A why-string is a single sentence explaining why a specific product was chosen f
 Why hallucination cannot reach the cart in this architecture: The LLM only produces a MissionSpec, which is validated. The LLM never sees product IDs or prices. The solver picks products using a deterministic scoring function over real catalog data. Every product in the catalog exists and has a real price. The solver cannot invent a product that does not exist. The solver cannot assign a price that is wrong. The LLM output never becomes a product choice. The boundary is absolute.
 
 
-## SECTION 6 — Single Person vs Group Cart
+---
+
+## SECTION 6 — Behavioral Intelligence and Learning
+
+The behavioral intelligence system solves the problem that generic recommendation engines cannot distinguish between what a household actually buys versus what they tried once and never bought again. This is the difference between "suggested for you" and "what you actually want."
+
+**What behavioral memory captures that purchase history alone cannot:** Purchase history tells you a household bought Thums Up twelve times. Behavioral memory tells you they bought Thums Up twelve times specifically for movie night occasions, they rejected Pepsi three times by removing it from movie night carts, they always keep cold drinks stocked at twenty percent levels, and the primary shopper Jannik drives sixty percent of purchase decisions while Priya rarely shops. This is contextual intelligence, not just frequency counts.
+
+**The five intelligence tables and what each one learns:**
+
+The household_affinity table stores one row per household per product with affinity_score as a float from zero to one, order_count as the number of times purchased, last_ordered_at as timestamp, and reorder_rate as the ratio of orders containing this product to total orders. The affinity score is calculated as order_count divided by ten times point four plus recency score times point three plus reorder_rate times point two plus average rating times point one. A product with affinity zero point nine four means the household orders it frequently, recently, and consistently. This table answers which products does this household actually like.
+
+The occasion_memory table stores one row per household per occasion per product with appearance_count tracking how many times the product appeared in carts for this occasion, removal_count tracking how many times the user removed it, and signal as an enum with values always_add, suggest, or never_add. The signal is computed as always_add if appearance_count is two or more and removal_count is zero, suggest if appearance_count is one or more and removal_count is zero, never_add if removal_count is two or more or removal_count exceeds appearance_count. This table answers what does this household want for movie night versus birthday party.
+
+The substitution_signals table stores one row per household per rejected product with rejected_product_id, chosen_product_id, and count tracking how many times the user swapped from rejected to chosen. If a household swaps Pepsi for Thums Up three times, this table records that revealed preference. Future carts will penalize Pepsi with minus twenty-five points and boost Thums Up with plus twenty points. This table answers what did they choose when given options.
+
+The pantry_estimates table stores one row per household per category with avg_order_interval_days tracking typical restocking cadence, last_ordered_at timestamp, and estimated_stock_remaining as a float from zero to one. If cold drinks are ordered every seven days and were last ordered five days ago, estimated stock remaining is approximately point three. This table answers what do they likely have at home already.
+
+The member_weights table stores one row per household per member with order_initiation_count tracking how many orders this member started, item_addition_count tracking how many items they added, and weight as a float from zero to one calculated as their activity divided by total household activity. This table answers who actually shops in this household.
+
+**How behavioral scoring replaces generic scoring:** The old affinity formula was one plus point one times purchase count, capped at one point five, giving a maximum five-tenths boost. The new behavioral scoring uses affinity scores worth zero to forty points, occasion memory worth up to thirty-five points, substitution signals worth plus or minus twenty-five points, and pantry awareness worth minus twenty points for optional items when well-stocked. The total range is zero to ninety points instead of zero to five. High-affinity products with always_add signals can score seventy points before any quality factors. Generic products with no history score near zero. The spread is massive. This makes personalization dominant over generic popularity.
+
+**How occasion memory creates household-specific carts:** When a user says movie night for six, the solver loads occasion_memory for this household and occasion. Products with signal always_add get thirty-five bonus points. Products with signal never_add get negative nine hundred ninety-nine points, a hard exclude. Products with signal suggest get fifteen bonus points. For a household that always orders Thums Up and Lays for movie night and always removes Pepsi, the cart will contain Thums Up and Lays and will never contain Pepsi. Another household with different occasion memory for movie night gets a completely different cart. Same occasion, different households, different products. This is true personalization.
+
+**How substitution signals teach revealed preference:** When a user clicks the Cheaper or Premium swap chip, the frontend sends a POST to /api/signal/substitute with rejected_product_id, chosen_product_id, occasion, and reason detected from price comparison. The signal endpoint logs this and would update the substitution_signals table with count incremented. Next cart build, the solver loads these signals and applies minus twenty-five points to rejected products and plus twenty points to chosen products. If Pepsi was rejected three times, it accumulates minus seventy-five points total. If Thums Up was chosen three times, it accumulates plus sixty points. Over time, Pepsi stops appearing and Thums Up dominates. The household taught the system through action, not through forms.
+
+**How the learning job updates intelligence after every order:** When an order is confirmed, the system calls learnFromOrder with household_id, order object, occasion, and member_id. The learner runs five update passes. Pass one updates household_affinity for every product in the order, incrementing order_count, setting last_ordered_at to now, recalculating recency score, and recomputing affinity_score. Pass two updates occasion_memory for every product if the order had an occasion, incrementing appearance_count and recomputing signal. Pass three updates pantry_estimates for every category in the order, using EWMA to update avg_order_interval_days and setting estimated_stock_remaining to one point zero since the category was just restocked. Pass four updates member_weights for the member who placed the order, incrementing order_initiation_count and rebalancing weights across all members. Pass five increments the household constitution_version counter and busts all Redis cache keys matching the household. The next cart build will load fresh intelligence reflecting this order.
+
+**How removal signals prevent repeated mistakes:** When a user removes an item from the cart, the frontend sends a POST to /api/signal/remove with household_id, product_id, occasion, and reason. The signal endpoint would update occasion_memory, incrementing removal_count. If removal_count reaches two, the signal field becomes never_add. The product is now excluded from future carts for this occasion. If the user removes Pepsi from movie night carts twice, the third movie night cart will not contain Pepsi at all. The system learned the user does not want it. The user never filled a form. They just clicked remove twice. The intelligence accumulated silently.
+
+**Why behavioral why-strings make intelligence visible:** The old why-string said Covers drinks for five people. Fits eight hundred rupee budget. High affinity. The new behavioral why-string says Your go-to for this occasion — ordered every time when the product has occasion_memory signal always_add, or Ordered twelve times by your household when affinity exceeds zero point eight, or Your household switched to Thums Up from Pepsi three times when substitution signals exist. These strings prove to judges that the cart is not random. The system is remembering and learning. The intelligence is auditable. A judge can see exactly what the household taught the system and verify that the cart reflects that learning.
+
+**The architecture separates intelligence loading from cart building for performance:** Intelligence is loaded once at the start of solveMission via loadHouseholdIntelligence which runs five parallel queries to the intelligence tables and returns a HouseholdIntelligence object with Maps for O(1) lookup. The solver receives this object as a parameter and passes it to every utility call. The utility function looks up affinity_scores.get(product_id) and occasion_memory.get(product_id) in constant time. There are no database queries inside the scoring loop. The intelligence is precomputed, cached, and passed as immutable data. In production this object would be cached in Redis with a five-minute TTL and busted when constitution_version increments, reducing the five-table query to a single Redis GET ninety percent of the time.
+
+**Why this is Amazon's moat not just a feature:** Blinkit and Zepto can copy the UI. They cannot copy five years of household behavioral data. Affinity scores, occasion memory, substitution signals, pantry estimates, and member weights accumulate slowly through thousands of micro-interactions. A household that has used Sahaj for two years has hundreds of affinity scores, dozens of occasion memories, and refined pantry estimates. Switching to a competitor means losing all of this and starting from scratch. The switching cost is not just convenience. It is personalization debt. Amazon already has order history for millions of households. Sahaj makes that history actionable at the per-household per-occasion level. Competitors have to build this data from zero. That takes years, not months.
+
+---
+
+## SECTION 20 — Single Person vs Group Cart
 
 The system detects whether this is a solo or group order by checking the servings field in the MissionSpec. If servings is one or undefined, it is solo mode. If servings is two or greater, it is group mode. The mode determines which aggregation strategy is used to combine preferences when multiple household members exist.
 
@@ -117,7 +155,7 @@ How the why-string changes between solo and group mode: In solo mode, the why-st
 
 ---
 
-## SECTION 7 — The Household Constitution
+## SECTION 20 — The Household Constitution
 
 The constitution is a JSON object stored per household that captures every preference, restriction, and pattern that should influence future carts.
 
@@ -135,7 +173,7 @@ Why the constitution is the core personalization layer: The constitution is the 
 
 ---
 
-## SECTION 8 — The Pantry Twin
+## SECTION 20 — The Pantry Twin
 
 The pantry twin is trying to solve the problem that most grocery apps treat every order as independent, forcing you to remember what you already have at home and manually check your pantry before shopping.
 
@@ -153,7 +191,7 @@ Why this is powerful as a future Amazon feature: Amazon already has your order h
 
 ---
 
-## SECTION 9 — Freshness Verification
+## SECTION 20 — Freshness Verification
 
 The picker verification flow simulates the moment when a warehouse picker physically inspects an item for quality before adding it to the delivery bag.
 
@@ -171,7 +209,7 @@ Why this is the trust differentiator versus Blinkit and Zepto: Blinkit and Zepto
 
 ---
 
-## SECTION 10 — The Database Schema
+## SECTION 20 — The Database Schema
 
 The database schema is designed for a relational model with clear foreign key relationships and minimal duplication.
 
@@ -196,7 +234,7 @@ The pantry_estimates table stores one row per product per household representing
 The ops_forecasts table stores one row per product per date representing predicted demand for warehouse planning containing forecast_id as primary key, product_id as foreign key, date as date, predicted_quantity as integer, confidence_score as float, and created_at timestamp. This table exists to aggregate draft basket data into forward demand signals for supply chain optimization. The most important columns are date and predicted_quantity because they tell the warehouse what to stock and when. The table connects to products via product_id.
 
 
-## SECTION 11 — The API Endpoints
+## SECTION 20 — The API Endpoints
 
 **POST /cart/build**
 
@@ -284,7 +322,7 @@ What can go wrong and how it is handled: Invalid date range returns 400. Warehou
 
 ---
 
-## SECTION 12 — Scalability: What Breaks and How to Fix It
+## SECTION 20 — Scalability: What Breaks and How to Fix It
 
 **Scenario A: One thousand users per day**
 
@@ -318,7 +356,7 @@ The key metric that signals the breaking point at Amazon scale is end-to-end lat
 
 ---
 
-## SECTION 13 — The Supply Side Story
+## SECTION 20 — The Supply Side Story
 
 A forward demand signal is data about what customers are likely to buy in the future before they confirm the order, as opposed to backward demand signals which are actual confirmed orders.
 
@@ -336,7 +374,7 @@ What the ops heatmap shows and who would use it inside Amazon: The ops heatmap i
 
 ---
 
-## SECTION 14 — Security and Privacy
+## SECTION 20 — Security and Privacy
 
 What data Sahaj stores about a household: Household ID, list of dietary restrictions, list of allergens, preferred brands per category, autopilot settings per category, household member names, individual member dietary restrictions, past order history with product IDs and timestamps, pantry estimates with product IDs and quantities, and feedback rules with product IDs and actions. No credit card information, no phone numbers, no addresses beyond the postal code used for geo-partitioning. No government IDs. No biometrics. The data is strictly functional for cart building and personalization.
 
@@ -350,7 +388,7 @@ How the simulated components are clearly labeled and why: Every screen with simu
 
 ---
 
-## SECTION 15 — What Is Simulated vs Real
+## SECTION 20 — What Is Simulated vs Real
 
 **REAL: actually built and working in the prototype**
 - Natural language intent parsing via Claude API through AWS Bedrock
@@ -382,7 +420,7 @@ How the simulated components are clearly labeled and why: Every screen with simu
 - Bedrock model fine-tuning: The architecture allows swapping Claude for a fine-tuned model trained on grocery-specific intents, but no training data has been collected and no fine-tuning job has been run. Implementation requires collecting a dataset of intent text and corresponding MissionSpec JSON, training on Amazon SageMaker, and deploying the model to Bedrock custom models.
 
 
-## SECTION 16 — The Amazon Business Case
+## SECTION 20 — The Amazon Business Case
 
 **What metric each feature improves and rough impact at Amazon Now scale:**
 
@@ -414,7 +452,7 @@ Sahaj increases Amazon Now revenue by fifteen percent through higher conversion 
 
 ---
 
-## SECTION 17 — The Six-Month Roadmap
+## SECTION 20 — The Six-Month Roadmap
 
 **Q1: Native Alexa Integration**
 
@@ -458,7 +496,7 @@ What business metric it improves: Order frequency because the friction drops to 
 
 ---
 
-## SECTION 18 — Questions A Judge Will Ask
+## SECTION 20 — Questions A Judge Will Ask
 
 **Question 1: Why can't Rufus just do this?**
 
@@ -522,7 +560,7 @@ The product catalog is the only region-specific component. The solver, household
 
 ---
 
-## SECTION 19 — Glossary
+## SECTION 20 — Glossary
 
 **MissionSpec**: A structured data object containing the user's shopping intent expressed as occasion, servings, budget, dietary restrictions, and explicit items, validated with a schema before being passed to the solver to ensure the AI output cannot corrupt downstream logic.
 
@@ -567,4 +605,18 @@ The product catalog is the only region-specific component. The solver, household
 **pgvector**: A PostgreSQL extension that adds support for vector similarity search, enabling semantic product search where a user query like healthy breakfast is matched against product descriptions using cosine similarity over embedding vectors instead of exact keyword matching.
 
 **Redis TTL**: Time To Live, an expiration parameter on Redis cache entries measured in seconds, set to three thousand six hundred seconds or one hour for intent cache entries, automatically deleting stale cache data after the TTL expires to prevent serving outdated results.
+
+**Affinity Score**: A float from zero to one representing how much a household likes a specific product, calculated from order count weighted forty percent, recency weighted thirty percent, reorder rate weighted twenty percent, and average rating weighted ten percent, used to boost products the household actually buys in the solver scoring.
+
+**Occasion Memory**: A record of which products appear or get removed from carts for specific occasions like movie_night or birthday_party, with signals always_add for products ordered every time, suggest for sometimes-ordered products, and never_add for repeatedly removed products, creating household-specific occasion preferences.
+
+**Substitution Signal**: A record that a household rejected one product in favor of another, tracking rejected_product_id to chosen_product_id with a count of how many times the swap occurred, teaching revealed preference where actions speak louder than surveys, penalizing rejected products and boosting chosen ones in future carts.
+
+**Behavioral Intelligence**: Pre-computed household-specific data loaded once per cart build containing affinity scores, occasion memories, substitution signals, pantry estimates, and member weights, making scoring personalized instead of generic, with zero to ninety point scoring range versus the old zero to five range.
+
+**Learning Flywheel**: The cycle where orders update intelligence tables via learnFromOrder, intelligence loads into the next cart build via loadHouseholdIntelligence, better carts lead to more confirmed orders, and the cycle repeats, compounding personalization accuracy over time without manual tuning.
+
+**Removal Signal**: An event triggered when a user removes an item from their cart, sent to POST /api/signal/remove, incrementing removal_count in occasion_memory, teaching the system to avoid suggesting that product for that occasion after two removals, learning from implicit rejection behavior.
+
+**Member Weight**: A float from zero to one representing how much influence each household member has on shopping decisions, calculated from their order_initiation_count and item_addition_count divided by total household activity, used in group aggregation to weigh preferences proportionally instead of equally.
 
