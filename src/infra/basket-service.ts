@@ -74,6 +74,39 @@ export async function priceLookup(repos: Repositories): Promise<(id: string) => 
   return (id: string) => byId.get(id) ?? 0;
 }
 
+/**
+ * Merge a freshly solved draft (recipe, reel, intent, …) into the household's
+ * ACTIVE cart instead of replacing it — the cart is global. New product lines
+ * are appended (deduped by product_id; an item already in the cart is kept as
+ * is, not duplicated), totals are recomputed, and the merged draft's top-level
+ * mission/meta comes from the new draft so its banner + reasoning still apply.
+ * When there is no active cart, the new draft simply becomes the cart.
+ */
+export async function mergeIntoActiveDraft(
+  repos: Repositories,
+  householdId: string,
+  incoming: DraftBasket,
+): Promise<DraftBasket> {
+  const existing = await repos.drafts.get(householdId);
+  if (!existing || existing.lines.length === 0) {
+    return repos.drafts.put(incoming);
+  }
+  const existingIds = new Set(existing.lines.map((l) => l.product_id));
+  const freshLines = incoming.lines.filter((l) => !existingIds.has(l.product_id));
+  if (freshLines.length === 0) {
+    // Everything the new draft adds is already in the cart — leave it untouched.
+    return existing;
+  }
+  const mergedLines = [...existing.lines, ...freshLines];
+  const priceOf = await priceLookup(repos);
+  const merged: DraftBasket = {
+    ...incoming,
+    lines: mergedLines,
+    ...recomputeAggregates({ ...incoming, lines: mergedLines }, priceOf),
+  };
+  return repos.drafts.put(merged);
+}
+
 export async function removeLine(
   repos: Repositories,
   householdId: string,
