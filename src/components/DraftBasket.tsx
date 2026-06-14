@@ -555,14 +555,31 @@ export function DraftBasket() {
                 <div className="swiss-section-label">Already have — not buying</div>
                 <ul className="flex flex-col gap-2">
                   {draft.have_already.map((h) => (
-                    <li key={h.product_id} className="flex items-baseline justify-between gap-2">
-                      <span
-                        className="t-body t-muted truncate"
-                        style={{ textDecoration: 'line-through', textDecorationColor: 'var(--border-default)' }}
+                    <li key={h.product_id} className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-1 items-baseline gap-2">
+                        <span
+                          className="t-body t-muted truncate"
+                          style={{ textDecoration: 'line-through', textDecorationColor: 'var(--border-default)' }}
+                        >
+                          {name(h.product_id)}
+                        </span>
+                        <span className="shrink-0 t-small t-subtle">{h.note}</span>
+                      </div>
+                      <button
+                        onClick={() => run(async () => {
+                          const res = await api.addItem(h.product_id);
+                          if (res.ok && res.draft) {
+                            setDraft(res.draft);
+                            showToast('Added to basket');
+                          } else if (res.error) {
+                            setError(res.error);
+                          }
+                        })}
+                        disabled={busy}
+                        className="shrink-0 rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
                       >
-                        {name(h.product_id)}
-                      </span>
-                      <span className="shrink-0 t-small t-subtle">{h.note}</span>
+                        Add anyway
+                      </button>
                     </li>
                   ))}
                 </ul>
