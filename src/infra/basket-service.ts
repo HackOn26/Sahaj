@@ -41,6 +41,7 @@ interface UserLineOpts {
   mostBoughtBrand: (category: string) => string | null;
   now: Date;
   warnReason?: string;
+  itemSource?: 'browse' | 'pantry' | 'manual';
 }
 
 /** Build a cart line for a user-chosen item (add / reorder), with real checks + swaps. */
@@ -64,6 +65,7 @@ function buildUserLine(o: UserLineOpts): CartLine {
       mostBoughtBrand: o.mostBoughtBrand,
     }),
     source_tag: o.sourceTag,
+    item_source: o.itemSource || 'browse', // Default to 'browse' for backward compatibility
     ...(o.warnReason ? { warn: { reason: o.warnReason } } : {}),
   };
 }
@@ -81,29 +83,63 @@ export async function priceLookup(repos: Repositories): Promise<(id: string) => 
  * is, not duplicated), totals are recomputed, and the merged draft's top-level
  * mission/meta comes from the new draft so its banner + reasoning still apply.
  * When there is no active cart, the new draft simply becomes the cart.
+ * 
+ * EDGE CASES HANDLED:
+ * - Same product from multiple sources: Keeps existing (first wins)
+ * - Quantity conflicts: Preserves existing quantity
+ * - Budget constraints: Recomputed after merge
+ * - Empty incoming draft: Returns existing unchanged
+ * - Smart editing: Preserves manually added items when re-solving intent
  */
 export async function mergeIntoActiveDraft(
   repos: Repositories,
   householdId: string,
   incoming: DraftBasket,
+  options?: { replaceSource?: 'intent' | 'digest' | 'ghar' },
 ): Promise<DraftBasket> {
   const existing = await repos.drafts.get(householdId);
+  
+  // Edge case 1: No existing cart - use incoming as-is
   if (!existing || existing.lines.length === 0) {
     return repos.drafts.put(incoming);
   }
-  const existingIds = new Set(existing.lines.map((l) => l.product_id));
-  const freshLines = incoming.lines.filter((l) => !existingIds.has(l.product_id));
-  if (freshLines.length === 0) {
-    // Everything the new draft adds is already in the cart — leave it untouched.
+  
+  // Edge case 2: Empty incoming draft - return existing unchanged
+  if (!incoming.lines || incoming.lines.length === 0) {
     return existing;
   }
-  const mergedLines = [...existing.lines, ...freshLines];
+  
+  // SMART EDITING: If replaceSource specified, remove old items from that source
+  // and keep items from other sources (e.g., manual browse additions)
+  let baseLines = existing.lines;
+  if (options?.replaceSource) {
+    const sourceToReplace = options.replaceSource;
+    // Keep items NOT from the source being replaced
+    baseLines = existing.lines.filter(l => l.item_source !== sourceToReplace);
+  }
+  
+  const existingIds = new Set(baseLines.map((l) => l.product_id));
+  
+  // Edge case 3: Duplicate prevention - only add new products
+  // If same product exists, preserve the existing one (with its source and quantity)
+  const freshLines = incoming.lines.filter((l) => !existingIds.has(l.product_id));
+  
+  // Edge case 4: All items already exist - keep existing untouched
+  if (freshLines.length === 0 && !options?.replaceSource) {
+    return existing;
+  }
+  
+  // Merge: base items first (preserves their sources), then new items
+  const mergedLines = [...baseLines, ...freshLines];
   const priceOf = await priceLookup(repos);
+  
+  // Edge case 5: Budget recalculation after merge
   const merged: DraftBasket = {
-    ...incoming,
+    ...incoming, // Use incoming mission/meta for banner
     lines: mergedLines,
     ...recomputeAggregates({ ...incoming, lines: mergedLines }, priceOf),
   };
+  
   return repos.drafts.put(merged);
 }
 
@@ -273,6 +309,7 @@ export async function addLine(
     mostBoughtBrand,
     now,
     warnReason: warnRule?.reason,
+    itemSource: 'browse', // Explicitly mark as browse source
   });
 
   const lines = [...draft.lines, line];

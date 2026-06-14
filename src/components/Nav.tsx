@@ -39,10 +39,10 @@ export function Nav({ centered = false }: NavProps) {
             href={link.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
+              'relative shrink-0 border-b-4 px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-normal transition-all duration-150 whitespace-nowrap',
               active
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                ? 'border-black bg-black text-white'
+                : 'border-transparent text-[#7A7A7A] hover:border-[#FF3000] hover:text-black',
             )}
           >
             {link.label}

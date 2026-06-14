@@ -1,108 +1,198 @@
-/* Swiss Design Component Overrides */
+/* Swiss Pattern Textures — Depth Without Shadows */
 
-/* Button overrides */
-.btn-primary {
-  background: var(--accent-amazon);
-  color: var(--accent-amazon-text);
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 8px 16px;
-  cursor: pointer;
-  transition: background 0.15s;
+/* Grid Pattern — 24x24px visible structure */
+.swiss-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.btn-primary:hover { background: var(--accent-amazon-hover); }
+
+/* Dot Matrix — 16x16px spacing */
+.swiss-dots {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Diagonal Lines — 45deg */
+.swiss-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.02) 10px,
+    rgba(0,0,0,0.02) 11px
+  );
+}
+
+/* Noise Texture — Paper grain effect */
+.swiss-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+}
+
+/* Swiss Card Component Overrides */
+
+/* Swiss Button System — Rectangular, Bold, Instant Feedback */
+.btn-primary {
+  background: var(--swiss-black);
+  color: var(--swiss-white);
+  border: 2px solid var(--swiss-black);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+.btn-primary:hover {
+  background: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
 .btn-primary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 48, 0, 0.2);
+}
+.btn-primary:disabled {
+  background: var(--swiss-muted);
+  border-color: var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
 }
 
 .btn-secondary {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  font-weight: 400;
-  padding: 8px 16px;
+  background: var(--swiss-white);
+  color: var(--swiss-black);
+  border: 2px solid var(--swiss-black);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: all 0.15s ease-out;
 }
 .btn-secondary:hover {
-  background: var(--bg-secondary);
-  border-color: var(--border-strong);
+  background: var(--swiss-black);
+  color: var(--swiss-white);
+}
+.btn-secondary:disabled {
+  border-color: var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: var(--swiss-red);
+  color: var(--swiss-white);
+  border: 2px solid var(--swiss-red);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+.btn-accent:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--text-secondary);
   border: none;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  padding: 6px 10px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: all 0.15s ease-out;
 }
 .btn-ghost:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
+  background: var(--swiss-muted);
+  color: var(--swiss-black);
 }
 
-/* Input overrides */
+/* Swiss Input System — Rectangular, Underlined Focus */
 input[type="text"],
 input[type="search"],
+input[type="number"],
 textarea {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  background: var(--swiss-white);
+  border: 2px solid var(--swiss-black);
+  border-radius: 0;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-primary);
-  padding: 8px 12px;
+  padding: 12px 16px;
   width: 100%;
-  transition: border-color 0.15s;
+  transition: all 0.15s ease-out;
   outline: none;
 }
 input:focus, textarea:focus {
-  border-color: var(--text-primary);
-  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+  border-color: var(--swiss-red);
+  box-shadow: inset 0 -4px 0 var(--swiss-red);
 }
 input::placeholder, textarea::placeholder {
   color: var(--text-tertiary);
+  font-weight: 400;
+}
+input:disabled, textarea:disabled {
+  background: var(--swiss-muted);
+  border-color: var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
 }
 
-/* Cards — hairline border + a whisper of elevation for depth */
+/* Swiss Cards — Thick Borders, Flat, Pattern Backgrounds */
 .swiss-card {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  box-shadow: var(--shadow-sm);
+  background: var(--swiss-white);
+  border: 2px solid var(--swiss-black);
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: none;
+  transition: all 0.2s ease-out;
+}
+.swiss-card:hover {
+  border-color: var(--swiss-red);
+}
+.swiss-card-muted {
+  background: var(--swiss-muted);
+  border: 2px solid var(--border-subtle);
+  padding: 24px;
 }
 .swiss-card-flat {
-  background: var(--bg-primary);
+  background: var(--swiss-white);
+  border-top: 4px solid var(--swiss-black);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 16px 20px;
+  padding: 20px 0;
   border-radius: 0;
 }
 
-/* Badge overrides */
+/* Swiss Badge System — Rectangular, Uppercase, Functional */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  border: 1px solid transparent;
+  padding: 4px 12px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  border: 2px solid transparent;
 }
 .badge-success {
-  background: var(--status-success-bg);
-  color: var(--status-success-text);
-  border-color: var(--status-success-border);
+  background: var(--swiss-black);
+  color: var(--swiss-white);
+  border-color: var(--swiss-black);
 }
 .badge-warning {
   background: var(--status-warning-bg);
@@ -110,53 +200,68 @@ input::placeholder, textarea::placeholder {
   border-color: var(--status-warning-border);
 }
 .badge-danger {
-  background: var(--status-danger-bg);
-  color: var(--status-danger-text);
-  border-color: var(--status-danger-border);
+  background: var(--swiss-red);
+  color: var(--swiss-white);
+  border-color: var(--swiss-red);
 }
 .badge-neutral {
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  border-color: var(--border-default);
+  background: var(--swiss-muted);
+  color: var(--swiss-black);
+  border-color: var(--border-muted);
 }
 .badge-sim {
-  background: var(--bg-tertiary);
+  background: transparent;
   color: var(--text-tertiary);
-  border-color: var(--border-subtle);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  border-color: var(--border-muted);
+  font-size: 9px;
+  letter-spacing: 0.12em;
 }
 
-/* Separator */
+/* Swiss Separator — Visible Structure */
 .swiss-divider {
   border: none;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--swiss-black);
   margin: 0;
 }
+.swiss-divider-subtle {
+  border-top: 1px solid var(--border-subtle);
+}
 
-/* Progress bar */
+/* Swiss Progress Bar — Flat, Geometric */
 .swiss-progress {
-  height: 2px;
-  background: var(--bg-tertiary);
-  border-radius: 1px;
+  height: 4px;
+  background: var(--swiss-muted);
+  border-radius: 0;
   overflow: hidden;
+  border: 1px solid var(--border-subtle);
 }
 .swiss-progress-fill {
   height: 100%;
-  background: var(--text-primary);
-  border-radius: 1px;
-  transition: width 0.3s ease;
+  background: var(--swiss-black);
+  border-radius: 0;
+  transition: width 0.3s ease-out;
 }
-.swiss-progress-fill.high   { background: var(--status-success-text); }
+.swiss-progress-fill.high   { background: var(--swiss-black); }
 .swiss-progress-fill.medium { background: var(--status-warning-text); }
-.swiss-progress-fill.low    { background: var(--status-danger-text); }
+.swiss-progress-fill.low    { background: var(--swiss-red); }
 
-/* Sidebar label */
+/* Swiss Section Label — Uppercase, Tracked */
 .swiss-section-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
-  padding: 0 0 8px 0;
+  padding: 0 0 12px 0;
+  border-bottom: 2px solid var(--swiss-black);
+  margin-bottom: 16px;
+}
+
+/* Swiss Number Prefix — Red accent for visual hierarchy */
+.swiss-number-prefix {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--swiss-red);
+  text-transform: uppercase;
 }

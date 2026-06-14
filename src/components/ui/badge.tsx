@@ -2,17 +2,16 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-// Monochrome by default. Semantic variants stay muted (no bright fills) so the
-// UI reads as designed, not decorated.
+// Swiss International badge system — rectangular, uppercase, functional
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-none transition-colors',
+  'inline-flex items-center gap-1 border-2 px-2 py-1 text-[10px] font-bold leading-none uppercase tracking-widest transition-all duration-150',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-secondary text-secondary-foreground',
-        outline: 'border-border text-muted-foreground',
-        solid: 'border-transparent bg-primary text-primary-foreground',
-        muted: 'border-transparent bg-muted text-muted-foreground',
+        default: 'border-[#CCCCCC] bg-[#F2F2F2] text-black',
+        outline: 'border-black bg-white text-black',
+        solid: 'border-black bg-black text-white',
+        muted: 'border-transparent bg-[#F2F2F2] text-[#7A7A7A]',
       },
     },
     defaultVariants: { variant: 'default' },

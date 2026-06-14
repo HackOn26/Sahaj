@@ -260,6 +260,14 @@ export function solve(input: SolveInput): DraftBasket {
     const autopilot = l.slot.explicit ? autopilotFor(profile, product.category) : 'prefill';
     const channel = autopilot === 'off' ? 'suggest' : (autopilot === 'suggest' && l.slot.explicit) ? 'suggest' : 'add';
 
+    // Determine item source based on mission origin
+    let itemSource: 'intent' | 'ghar' | 'digest' = 'digest';
+    if (mission.source === 'whatsapp') {
+      itemSource = 'ghar';
+    } else if (mission.source === 'in_app_text' || mission.source === 'voice' || mission.source === 'screenshot') {
+      itemSource = 'intent';
+    }
+
     const line: CartLine = {
       product_id: product.product_id,
       qty: l.qty,
@@ -274,6 +282,7 @@ export function solve(input: SolveInput): DraftBasket {
         mostBoughtBrand,
       }),
       slot: l.slot.id,
+      item_source: itemSource,
     };
     if (l.slot.explicit && input.sourceTag) line.source_tag = input.sourceTag;
     if (l.warnReason) line.warn = { reason: l.warnReason };

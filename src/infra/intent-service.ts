@@ -231,7 +231,14 @@ export async function handleIntent(
 
   // Pass mission to solver - it respects autopilot settings and marks suggestions.
   const draft = await solveMission(repos, householdId, mission, now, options);
-  // The cart is global — merge the new items (typed intent, reel, or recipe) into
-  // the active cart instead of replacing it.
-  return mergeIntoActiveDraft(repos, householdId, draft);
+  
+  // Smart editing: When resolving intent, replace only intent items, keep browse/pantry/manual
+  const replaceSource = mission.source === 'whatsapp' ? 'ghar' : 
+                       (mission.source === 'digest' ? 'digest' :
+                       (mission.source === 'in_app_text' || mission.source === 'voice' || mission.source === 'screenshot') ? 'intent' : undefined);
+  
+  // The cart is global — merge the new items into active cart with smart source filtering
+  return mergeIntoActiveDraft(repos, householdId, draft, 
+    replaceSource ? { replaceSource } : undefined
+  );
 }
