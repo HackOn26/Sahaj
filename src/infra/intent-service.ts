@@ -205,6 +205,27 @@ export async function handleIntent(
 
   // Pass mission to solver - it will respect autopilot settings and mark items as suggestions
   const draft = await solveMission(repos, householdId, mission, now, options);
+  
+  // Merge with existing basket instead of replacing
+  const existingDraft = await repos.drafts.get(householdId);
+  if (existingDraft && existingDraft.lines.length > 0 && mission.occasion !== 'recipe_dynamic') {
+    // Preserve existing lines and add new ones
+    const existingProductIds = new Set(existingDraft.lines.map(l => l.product_id));
+    const newLines = draft.lines.filter(l => !existingProductIds.has(l.product_id));
+    
+    if (newLines.length > 0) {
+      const mergedLines = [...existingDraft.lines, ...newLines];
+      const priceOf = await priceLookup(repos);
+      const mergedDraft: DraftBasket = {
+        ...draft,
+        lines: mergedLines,
+        ...recomputeAggregates({ ...draft, lines: mergedLines }, priceOf)
+      };
+      await repos.drafts.put(mergedDraft);
+      return mergedDraft;
+    }
+  }
+  
   await repos.drafts.put(draft);
   return draft;
 }
