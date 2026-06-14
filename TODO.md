@@ -1,20 +1,53 @@
 # TODO: Persistent Intent Chat Feature
 
-## ✅ COMPLETED (5/6 Tasks)
+## ✅ COMPLETED (6/6 Tasks - ALL DONE!)
 
 1. ✅ **Source Tracking Schema** - ItemSource enum with 6 types
 2. ✅ **Source Tagging** - All flows properly tag items
 3. ✅ **Source Badges** - Color-coded UI badges with tooltips
 4. ✅ **Smart Editing** - Source-aware item replacement
 5. ✅ **Edge Cases** - Comprehensive handling with docs
+6. ✅ **Intent Chat Widget** - Persistent chat in basket page
 
-## 🔲 REMAINING WORK
+---
 
-### Task 3: Intent Chat Interface in Basket
+## ✨ Feature Complete!
 
-**Goal:** Add persistent chat widget in basket page that allows continued conversation without leaving the page.
+### Task 3: Intent Chat Interface in Basket ✅
 
-**Current Workaround:** Users can use /intent or /ghar tabs - smart editing already preserves manual items.
+**Implemented:** Floating chat widget with Swiss International design style
+
+**Features:**
+- 🔴 Red square floating button (bottom-right)
+- 💬 Clean chat interface with Swiss styling (black/white/red)
+- ⚡ Real-time intent processing via `api.postIntent()`
+- 🔄 Automatic basket refresh after updates
+- 💫 Loading indicator with animated dots
+- 📱 Mobile responsive (adapts to screen size)
+- 🎯 Smart editing: preserves manual items, only updates intent items
+- 🏷️ New items automatically get source badges
+
+**Location:** Appears on basket page when items are present
+
+**Files:**
+- `src/components/BasketChatWidget.tsx` - Main widget component
+- `src/components/DraftBasket.tsx` - Integration point
+
+---
+
+## What Was Built
+
+This feature enables **source-aware cart management** with **persistent conversation**:
+
+1. **Users can modify baskets naturally** via chat without leaving the page
+2. **Every item knows its origin** (intent/browse/ghar/pantry/digest/manual)
+3. **Smart editing preserves context** - only replaces items from the same source
+4. **Visual badges** show where each item came from
+5. **Edge cases handled** - duplicates, empty carts, source conflicts
+
+---
+
+## 🎉 All Tasks Complete!
 
 ---
 
