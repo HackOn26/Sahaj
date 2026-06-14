@@ -149,10 +149,54 @@ export function DraftBasket() {
   });
   const remove = (id: string) => run(async () => {
     const wasDigest = draft?.mission.source === 'digest';
+    
+    // Send removal signal for behavioral learning
+    if (draft?.household_id) {
+      fetch('/api/signal/remove', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          household_id: draft.household_id,
+          product_id: id,
+          occasion: draft.mission.occasion,
+          reason: 'manual_remove',
+        }),
+      }).catch(err => console.error('Signal failed:', err));
+    }
+    
     setDraft(await api.removeLine(id));
     if (wasDigest) showToast("Noted — we'll suggest this less often");
   });
-  const swap = (lineId: string, swapId: string) => run(async () => setDraft(await api.swap(lineId, swapId)));
+  const swap = (lineId: string, swapId: string) => run(async () => {
+    // Send substitution signal for behavioral learning
+    if (draft?.household_id) {
+      const line = draft.lines.find(l => l.product_id === lineId);
+      const swapLine = draft.lines.find(l => l.swaps?.some(s => s.product_id === swapId));
+      const swapItem = swapLine?.swaps?.find(s => s.product_id === swapId);
+      
+      if (line && swapItem) {
+        const reason = swapItem.price_inr < line.checks.price 
+          ? 'cheaper' 
+          : swapItem.price_inr > line.checks.price 
+            ? 'premium' 
+            : 'brand_preference';
+        
+        fetch('/api/signal/substitute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            household_id: draft.household_id,
+            rejected_product_id: lineId,
+            chosen_product_id: swapId,
+            occasion: draft.mission.occasion,
+            reason,
+          }),
+        }).catch(err => console.error('Signal failed:', err));
+      }
+    }
+    
+    setDraft(await api.swap(lineId, swapId));
+  });
   const updateQuantity = (productId: string, qty: number) => run(async () => {
     const result = await api.updateQuantity(productId, qty);
     if (result.ok && result.draft) {
