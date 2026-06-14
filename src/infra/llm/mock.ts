@@ -178,6 +178,34 @@ export class MockLlmClient implements LlmClient {
       };
     }
 
+    // Remove specific item with optional quantity
+    if (t.includes('remove') || t.includes('delete') || t.includes('hatao')) {
+      // Extract item after "remove"
+      let item = '';
+      if (t.includes('remove')) {
+        const after = t.split('remove')[1]?.trim();
+        const words = after?.split(/\s+/) || [];
+        // Skip quantity words like "one", "two", numbers
+        item = words.find(w => !['one', 'two', 'three', 'four', 'five', '1', '2', '3', '4', '5'].includes(w)) || '';
+      } else if (t.includes('hatao')) {
+        const before = t.split('hatao')[0]?.trim();
+        const words = before.split(/\s+/) || [];
+        item = words[words.length - 1] || '';
+      }
+      
+      if (item) {
+        const qty = extractQuantity(t);
+        return {
+          occasion: 'restock',
+          servings: qty === 1 ? 0 : -2, // 0 = remove all of item, -2 = remove quantity
+          constraints: { dietary: [] },
+          explicit_items: qty === 1 ? [] : [item],
+          exclusions_from_rules: [item],
+          source: 'in_app_text',
+        };
+      }
+    }
+
     return parseFailed(
       'could not map message to a mission',
       'What occasion is this for, or what would you like to add?',
