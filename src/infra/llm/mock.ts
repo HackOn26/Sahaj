@@ -53,11 +53,99 @@ export class MockLlmClient implements LlmClient {
     }
 
     // Hinglish: "doodh khatam" / "doodh khatam ho gaya" -> restock milk.
-    if (t.includes('doodh khatam') || t.includes('doodh khatm')) {
+    if (t.includes('doodh khatam') || t.includes('doodh khatm') || t.includes('milk')) {
       return {
         occasion: 'restock',
         constraints: { dietary: [] },
         explicit_items: ['milk'],
+        exclusions_from_rules: [],
+        source: 'in_app_text',
+      };
+    }
+
+    // Common Hindi/English requests
+    if (t.includes('atta') || t.includes('flour')) {
+      return {
+        occasion: 'restock',
+        constraints: { dietary: [] },
+        explicit_items: ['atta'],
+        exclusions_from_rules: [],
+        source: 'in_app_text',
+      };
+    }
+
+    if (t.includes('bread') || t.includes('pav')) {
+      return {
+        occasion: 'restock',
+        constraints: { dietary: [] },
+        explicit_items: ['bread'],
+        exclusions_from_rules: [],
+        source: 'in_app_text',
+      };
+    }
+
+    if (t.includes('chips') || t.includes('namkeen')) {
+      return {
+        occasion: 'restock',
+        constraints: { dietary: [] },
+        explicit_items: ['chips'],
+        exclusions_from_rules: [],
+        source: 'in_app_text',
+      };
+    }
+
+    if (t.includes('rice') || t.includes('chawal')) {
+      return {
+        occasion: 'restock',
+        constraints: { dietary: [] },
+        explicit_items: ['rice'],
+        exclusions_from_rules: [],
+        source: 'in_app_text',
+      };
+    }
+
+    // Generic "add X" or "X chahiye" patterns
+    if (t.includes('add ')) {
+      const after = t.split('add ')[1];
+      if (after) {
+        const item = after.split(/\s+/)[0];
+        if (item) {
+          return {
+            occasion: 'restock',
+            constraints: { dietary: [] },
+            explicit_items: [item],
+            exclusions_from_rules: [],
+            source: 'in_app_text',
+          };
+        }
+      }
+    }
+
+    if (t.includes('chahiye') || t.includes('lelo') || t.includes('lena')) {
+      // Extract word before "chahiye"
+      const words = t.split(/\s+/);
+      const idx = words.findIndex(w => w.includes('chahiye') || w.includes('lelo') || w.includes('lena'));
+      if (idx > 0) {
+        const item = words[idx - 1];
+        if (item) {
+          return {
+            occasion: 'restock',
+            constraints: { dietary: [] },
+            explicit_items: [item],
+            exclusions_from_rules: [],
+            source: 'in_app_text',
+          };
+        }
+      }
+    }
+
+    // Remove/clear patterns
+    if (t.includes('remove all') || t.includes('clear') || t.includes('khali karo')) {
+      return {
+        occasion: 'restock',
+        servings: -1, // Special flag for clear
+        constraints: { dietary: [] },
+        explicit_items: [],
         exclusions_from_rules: [],
         source: 'in_app_text',
       };
