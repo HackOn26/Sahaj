@@ -31,8 +31,14 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => Pro
       });
       
       if (result.ok && result.draft) {
+        console.log('[BasketChat] Intent successful, refreshing basket...');
+        
+        // Small delay to ensure server has saved the state
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
         // Wait for basket to refresh
         await onBasketUpdate();
+        console.log('[BasketChat] Basket refreshed');
         
         // Generate smart response based on mission context
         let responseText = '';
