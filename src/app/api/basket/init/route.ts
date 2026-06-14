@@ -35,10 +35,14 @@ export async function POST(_req: Request): Promise<Response> {
       },
       lines: [],
       have_already: [],
-      suggestions: [],
-      subtotal_inr: 0,
-      delivery_inr: 0,
-      total_inr: 0,
+      completeness_pct: 0,
+      totals: {
+        items: 0,
+        delivery_fee: 0,
+        handling_fee: 0,
+        platform_fee: 0,
+        payable: 0,
+      },
       created_at: now.toISOString(),
     };
     
