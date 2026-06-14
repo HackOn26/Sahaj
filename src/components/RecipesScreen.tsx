@@ -37,6 +37,10 @@ export function RecipesScreen() {
         if (cancelled) return;
         setRecipes(r.recipes);
         setCatalog(new Map(products.map((p) => [p.product_id, p])));
+        // Deep link from the Browse search ("/recipes?open=<id>") opens it straight away.
+        const wanted = new URLSearchParams(window.location.search).get('open');
+        const match = wanted ? r.recipes.find((x) => x.id === wanted) : undefined;
+        if (match) void openRecipe(match);
       })
       .catch(() => !cancelled && setError(true));
     return () => {

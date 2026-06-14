@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Check, ChefHat, Loader2, Plus, Search, ShoppingCart, X } from 'lucide-react';
+import { Check, ChefHat, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
 import type { ProductLite } from '@/lib/client';
 import { searchProducts } from '@/core/search';
@@ -19,7 +19,6 @@ export default function BrowsePage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [adding, setAdding] = useState<string | null>(null);
-  const [cookingRecipe, setCookingRecipe] = useState<string | null>(null);
   const [basketCount, setBasketCount] = useState(0);
   const { toasts, success, error, dismissToast } = useToast();
 
@@ -91,19 +90,6 @@ export default function BrowsePage() {
   // Dish matches — typing a recipe name surfaces a "cook this" card whose
   // ingredients resolve to real products via the deterministic solver.
   const recipeMatches = useMemo(() => searchRecipes(debouncedSearch), [debouncedSearch]);
-
-  const cookRecipe = async (recipeId: string) => {
-    setCookingRecipe(recipeId);
-    try {
-      const draft = await api.cookRecipe(recipeId);
-      setBasketCount(draft.lines.length);
-      success('Ingredients added to your basket');
-    } catch {
-      error('Could not build the recipe basket');
-    } finally {
-      setCookingRecipe(null);
-    }
-  };
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -241,16 +227,15 @@ export default function BrowsePage() {
           </div>
         </div>
 
-        {/* Dish match — "cook this" card(s) when the query looks like a recipe */}
+        {/* Dish match — searching a recipe surfaces a "choose ingredients" card */}
         {recipeMatches.length > 0 && (
           <div className="rounded-lg border border-border bg-card p-3.5 shadow-sm">
             <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <ChefHat size={14} aria-hidden />
-              Cooking this? Add the ingredients in one tap.
+              Cooking this? Pick the ingredients you need.
             </div>
             <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
               {recipeMatches.map((r) => {
-                const busy = cookingRecipe === r.id;
                 return (
                   <div key={r.id} className="flex items-start gap-3 rounded-md border border-border/70 p-2.5">
                     <ProductImage
@@ -277,21 +262,12 @@ export default function BrowsePage() {
                           </span>
                         )}
                       </div>
-                      <button
-                        onClick={() => cookRecipe(r.id)}
-                        disabled={busy}
-                        className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+                      <Link
+                        href={`/recipes?open=${encodeURIComponent(r.id)}`}
+                        className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-95"
                       >
-                        {busy ? (
-                          <>
-                            <Loader2 size={12} className="animate-spin" aria-hidden /> Building…
-                          </>
-                        ) : (
-                          <>
-                            <Plus size={12} aria-hidden /> Add ingredients
-                          </>
-                        )}
-                      </button>
+                        <ChefHat size={12} aria-hidden /> Choose ingredients
+                      </Link>
                     </div>
                   </div>
                 );
