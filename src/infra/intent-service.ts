@@ -203,27 +203,7 @@ export async function handleIntent(
     return { kind: 'parse_failed', reason: 'empty intent', clarify: 'Type a message or share a recipe photo.' };
   }
 
-  // Filter explicit_items based on autopilot settings
-  // If autopilot is 'suggest' or 'off' for a category, remove those items
-  const products = await repos.catalog.listAll();
-  const filteredExplicitItems = mission.explicit_items.filter(itemName => {
-    // Find matching product
-    const product = products.find(p => 
-      p.name.toLowerCase().includes(itemName.toLowerCase()) ||
-      itemName.toLowerCase().includes(p.name.toLowerCase())
-    );
-    
-    if (!product) return true; // Keep if we can't find it (will be handled by solver)
-    
-    // Check autopilot setting for this category
-    const autopilot = profile.autopilot[product.category] ?? 'prefill';
-    
-    // Only add to basket if autopilot is 'prefill'
-    return autopilot === 'prefill';
-  });
-  
-  mission.explicit_items = filteredExplicitItems;
-
+  // Pass mission to solver - it will respect autopilot settings and mark items as suggestions
   const draft = await solveMission(repos, householdId, mission, now, options);
   await repos.drafts.put(draft);
   return draft;
