@@ -16,6 +16,7 @@ import {
   type Product,
   type PurchaseEvent,
   type RestockSuggestion,
+  autopilotFor,
 } from '../types';
 import {
   OPTIONAL_WEIGHT,
@@ -247,12 +248,16 @@ export function solve(input: SolveInput): DraftBasket {
       ? appendSwapRepair(baseWhy, l.repair.fromName, l.repair.toName, l.repair.saved)
       : baseWhy;
 
+    // Check autopilot setting for explicit items
+    const autopilot = l.slot.explicit ? autopilotFor(profile, product.category) : 'prefill';
+    const channel = autopilot === 'off' ? 'suggest' : (autopilot === 'suggest' && l.slot.explicit) ? 'suggest' : 'add';
+
     const line: CartLine = {
       product_id: product.product_id,
       qty: l.qty,
       why,
       confidence: lineConfidence(product, l.slot, tb, checks),
-      channel: 'add',
+      channel,
       checks,
       swaps: computeSwaps(product, l.candidates, {
         policy: profile.substitution_policy,

@@ -103,7 +103,7 @@ export async function handleIntent(
       }
     }
     
-    // Handle "remove X and add Y" command (servings=-2)
+    // Handle "remove X and add Y" OR "remove N X" command (servings=-2)
     if (parsed.servings === -2) {
       const draft = await repos.drafts.get(householdId);
       if (!draft) {
@@ -114,12 +114,39 @@ export async function handleIntent(
         };
       }
       
-      // Remove item first
       const firstExclusion = parsed.exclusions_from_rules[0];
       const exclusionPattern = firstExclusion ? firstExclusion.toLowerCase() : '';
       const products = await repos.catalog.listAll();
       const productMap = new Map(products.map(p => [p.product_id, p]));
       
+      // If explicit_items has content, this is quantity reduction
+      if (parsed.explicit_items.length > 0) {
+        const qtyToRemove = 1; // Default to removing 1
+        const updatedLines = draft.lines.map(line => {
+          const product = productMap.get(line.product_id);
+          if (!product) return line;
+          
+          const matches = product.name.toLowerCase().includes(exclusionPattern) ||
+                         product.category.toLowerCase().includes(exclusionPattern);
+          
+          if (matches) {
+            const newQty = Math.max(0, line.qty - qtyToRemove);
+            return newQty > 0 ? { ...line, qty: newQty } : null;
+          }
+          return line;
+        }).filter((line): line is typeof draft.lines[0] => line !== null);
+        
+        const priceOf = await priceLookup(repos);
+        const updatedDraft: DraftBasket = {
+          ...draft,
+          lines: updatedLines,
+          ...recomputeAggregates({ ...draft, lines: updatedLines }, priceOf)
+        };
+        await repos.drafts.put(updatedDraft);
+        return updatedDraft;
+      }
+      
+      // Otherwise, it's remove and add new
       const filteredLines = draft.lines.filter(line => {
         const product = productMap.get(line.product_id);
         if (!product) return true;
@@ -129,7 +156,6 @@ export async function handleIntent(
         return !matches;
       });
       
-      // Update draft with removed items
       const priceOf = await priceLookup(repos);
       const updatedDraft: DraftBasket = {
         ...draft,
@@ -203,7 +229,29 @@ export async function handleIntent(
     return { kind: 'parse_failed', reason: 'empty intent', clarify: 'Type a message or share a recipe photo.' };
   }
 
+  // Pass mission to solver - it will respect autopilot settings and mark items as suggestions
   const draft = await solveMission(repos, householdId, mission, now, options);
+  
+  // Merge with existing basket instead of replacing
+  const existingDraft = await repos.drafts.get(householdId);
+  if (existingDraft && existingDraft.lines.length > 0 && mission.occasion !== 'recipe_dynamic') {
+    // Preserve existing lines and add new ones
+    const existingProductIds = new Set(existingDraft.lines.map(l => l.product_id));
+    const newLines = draft.lines.filter(l => !existingProductIds.has(l.product_id));
+    
+    if (newLines.length > 0) {
+      const mergedLines = [...existingDraft.lines, ...newLines];
+      const priceOf = await priceLookup(repos);
+      const mergedDraft: DraftBasket = {
+        ...draft,
+        lines: mergedLines,
+        ...recomputeAggregates({ ...draft, lines: mergedLines }, priceOf)
+      };
+      await repos.drafts.put(mergedDraft);
+      return mergedDraft;
+    }
+  }
+  
   await repos.drafts.put(draft);
   return draft;
 }

@@ -86,6 +86,9 @@ export type SubstitutionPolicy = z.infer<typeof SubstitutionPolicy>;
 export const AutopilotLevel = z.enum(['off', 'suggest', 'prefill']);
 export type AutopilotLevel = z.infer<typeof AutopilotLevel>;
 
+export const ItemSource = z.enum(['intent', 'browse', 'ghar', 'pantry', 'manual', 'digest']);
+export type ItemSource = z.infer<typeof ItemSource>;
+
 export const IntentSource = z.enum([
   'in_app_text',
   'screenshot',
@@ -210,6 +213,8 @@ export const CartLine = z.object({
   swaps: z.array(Swap),
   slot: z.string().optional(),
   source_tag: z.string().optional(),
+  /** Where this item was added from */
+  item_source: ItemSource.optional(),
   warn: z.object({ reason: z.string() }).optional(),
   /** User ID who requested this item (for group shopping). */
   requested_by: z.string().optional(),
