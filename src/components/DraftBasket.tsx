@@ -156,16 +156,17 @@ export function DraftBasket() {
     }
   });
   
-  const approveSuggestion = (productId: string) => run(async () => {
-    // Add the product with quantity 1
-    const result = await api.addItem(productId);
-    if (result.ok && result.draft) {
-      // Remove from draft lines (it will be re-added with channel='add')
-      const filtered = draft?.lines?.filter(l => l.product_id !== productId) || [];
-      setDraft({ ...draft!, lines: [...filtered, ...result.draft.lines.filter(l => l.product_id === productId)] });
-      showToast('Added to basket');
-    }
-  });
+  const approveSuggestion = (productId: string) => {
+    if (!draft) return;
+    // Simply change channel from 'suggest' to 'add' for this line
+    const updatedLines = draft.lines?.map(line => 
+      line.product_id === productId 
+        ? { ...line, channel: 'add' as const }
+        : line
+    ) || [];
+    setDraft({ ...draft, lines: updatedLines });
+    showToast('Added to basket');
+  };
   
   const dismissSuggestion = (productId: string) => run(async () => {
     await remove(productId);
