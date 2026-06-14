@@ -137,8 +137,16 @@ export function solve(input: SolveInput): DraftBasket {
 
     if (slotCandidates.length === 0) continue;
 
-    // Fill: argmax utility, tiebreak lower price then product_id.
+    // Fill: argmax utility, tiebreak lower price then product_id. For EXPLICIT
+    // slots (a named recipe/typed ingredient) prefer the curated anchor product
+    // (product_id 'p-…') first — it's the canonical clean item, so "potato"
+    // resolves to fresh potato, not "Potato Crisps" from the noisy real catalog.
     const chosen = [...slotCandidates].sort((a, b) => {
+      if (slot.explicit) {
+        const aAnchor = a.product_id.startsWith('p-') ? 1 : 0;
+        const bAnchor = b.product_id.startsWith('p-') ? 1 : 0;
+        if (aAnchor !== bAnchor) return bAnchor - aAnchor;
+      }
       const ua = utility(a, slot, timesBought(a.product_id), now, input.occasionMultiplier);
       const ub = utility(b, slot, timesBought(b.product_id), now, input.occasionMultiplier);
       if (ub !== ua) return ub - ua;

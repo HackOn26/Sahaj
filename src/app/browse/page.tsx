@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Check, ChefHat, Loader2, Plus, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
 import type { ProductLite } from '@/lib/client';
@@ -14,7 +13,6 @@ import { ProductGridSkeleton, CategoryPillsSkeleton, SearchBarSkeleton } from '@
 import { EmptyState } from '@/components/ui/empty-state';
 
 export default function BrowsePage() {
-  const router = useRouter();
   const [products, setProducts] = useState<ProductLite[]>([]);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -97,10 +95,12 @@ export default function BrowsePage() {
   const cookRecipe = async (recipeId: string) => {
     setCookingRecipe(recipeId);
     try {
-      await api.cookRecipe(recipeId);
-      router.push('/');
+      const draft = await api.cookRecipe(recipeId);
+      setBasketCount(draft.lines.length);
+      success('Ingredients added to your basket');
     } catch {
       error('Could not build the recipe basket');
+    } finally {
       setCookingRecipe(null);
     }
   };

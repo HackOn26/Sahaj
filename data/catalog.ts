@@ -927,27 +927,50 @@ function loadRealCatalog(seedNow: Date): Product[] {
 
     console.log(`✅ Loaded ${data.products.length} products from catalog-final.json`);
 
-    // Convert to Product format
-    return data.products.map((p: RawCatalogProduct) => ({
-      product_id: p.product_id,
-      name: p.name,
-      category: mapCategory(p.category, p.subcategory, p.name),
-      need_slots: p.need_slots || [],
-      brand: p.brand,
-      price_inr: p.price_inr,
-      unit_size: p.unit_size,
-      pack_units: 1.0,
-      stock_at_store: p.stock_at_store || 50,
-      perishable: (p.typical_shelf_life_days ?? 999) < 30,
-      diet_tags: p.diet_tags || ['vegetarian'],
-      allergen_tags: p.allergen_tags || [],
-      rating: p.rating || 4.0,
-      complaint_rate: 0.02,
-    } as Product));
+    // Convert to Product format, then drop items miscategorized into an EDIBLE
+    // category whose name is clearly personal-care/cleaning (e.g. a "Tea Tree"
+    // glycerine soap mapped to 'tea'). This keeps recipe/digest category matching
+    // from ever landing on a non-food product.
+    return data.products
+      .map(
+        (p: RawCatalogProduct) =>
+          ({
+            product_id: p.product_id,
+            name: p.name,
+            category: mapCategory(p.category, p.subcategory, p.name),
+            need_slots: p.need_slots || [],
+            brand: p.brand,
+            price_inr: p.price_inr,
+            unit_size: p.unit_size,
+            pack_units: 1.0,
+            stock_at_store: p.stock_at_store || 50,
+            perishable: (p.typical_shelf_life_days ?? 999) < 30,
+            diet_tags: p.diet_tags || ['vegetarian'],
+            allergen_tags: p.allergen_tags || [],
+            rating: p.rating || 4.0,
+            complaint_rate: 0.02,
+          }) as Product,
+      )
+      .filter((p) => !isMiscategorizedNonFood(p.category, p.name));
   } catch (error) {
     console.log(`⚠️  Could not load catalog-final.json: ${error}`);
     return [];
   }
+}
+
+// Edible / consumable-food categories. A product in one of these whose name
+// reads like personal-care or cleaning is a mapping error (e.g. "Tea Tree" soap
+// → 'tea') and should be dropped so it can't fill a recipe ingredient slot.
+const EDIBLE_CATEGORIES = new Set<string>([
+  'milk', 'bread', 'atta', 'rice', 'oil', 'curd', 'paneer', 'coffee', 'tea',
+  'butter', 'cheese', 'eggs', 'spread', 'fruit', 'vegetable', 'noodles', 'pasta',
+  'chips', 'namkeen', 'biscuits', 'chocolate', 'popcorn', 'dryfruit', 'soft_drink',
+  'juice', 'water', 'soup', 'ice_cream', 'dessert', 'sugar', 'dal', 'masala',
+]);
+const NON_FOOD_NAME = /\b(soap|shampoo|glycerine|glycerin|conditioner|bathing|body\s?wash|face\s?wash|hand\s?wash|handwash|dishwash|detergent|toilet|sanitizer|deodorant|perfume|talc|diaper|shaving|razor|mosquito|agarbatti|incense|lotion)\b/i;
+
+function isMiscategorizedNonFood(category: Category, name: string): boolean {
+  return EDIBLE_CATEGORIES.has(category) && NON_FOOD_NAME.test(name);
 }
 
 /**

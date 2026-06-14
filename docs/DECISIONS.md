@@ -298,3 +298,20 @@ Ambiguity resolutions and notable technical choices, per CLAUDE.md workflow.
 - **Decision: my Bayesian forecast + trip prediction is the prediction engine**
   (richer than jeeth's linear `restock-predictor`), to be surfaced through
   jeeth's restock UI slot. UI wiring pending.
+
+## Brand locks: engine-absolute, but manual taps are honored (2026-06-14)
+
+Invariant #5 ("brand locks are absolute in locked categories") is enforced at the
+SOLVER level — the digest/recipe/reorder auto-fill NEVER picks a non-locked brand
+(see `src/core/solver/filter.ts`; covered by solver.test.ts + feedback.test.ts).
+A *manual* add (`addLine`) is an explicit user choice, so it is now allowed even
+off-brand, with an "off your usual <brand>" note. Allergies stay absolute even on
+manual adds (safety). Rationale: a lock should steer the engine, not veto a
+deliberate tap — blocking it read as a bug.
+
+## Recipe ingredient matching: prefer curated anchors + drop miscategorized noise
+
+`src/core/solver/solve.ts` prefers curated anchor SKUs (`p-…`) for EXPLICIT slots
+(recipe/typed ingredients), so "potato" → fresh potato, not "Potato Crisps".
+`data/catalog.ts` drops products mapped into an edible category whose name is
+clearly personal-care/cleaning (e.g. a "Tea Tree" glycerine soap mapped to 'tea').

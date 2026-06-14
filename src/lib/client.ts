@@ -203,6 +203,10 @@ export const api = {
   getRecipes: () => getJson<{ recipes: RecipeView[] }>('/api/recipes'),
   cookRecipe: (recipeId: string, servings?: number) =>
     postJson<DraftBasket>('/api/recipe/cook', { recipe_id: recipeId, servings }),
+  previewRecipe: (recipeId: string, servings?: number) =>
+    postJson<DraftBasket>('/api/recipe/preview', { recipe_id: recipeId, servings }),
+  addRecipeSelection: (recipeId: string, productIds: string[], servings?: number) =>
+    postJson<DraftBasket>('/api/recipe/add', { recipe_id: recipeId, product_ids: productIds, servings }),
   getAutopilot: () => getJson<{ trust: AutopilotTrust[] }>('/api/autopilot'),
   graduateAutopilot: (category: string, level: 'off' | 'suggest' | 'prefill') =>
     postJson<{ category: string; level: string }>('/api/autopilot/graduate', { category, level }),
