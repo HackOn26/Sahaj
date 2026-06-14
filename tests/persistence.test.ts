@@ -43,7 +43,7 @@ describe('buildSeededOrders', () => {
 describe('disk persistence (JsonDb round-trip)', () => {
   function freshDb(): JsonDb {
     const dir = mkdtempSync(join(tmpdir(), 'sahaj-db-'));
-    const data: DbData = { households: [], pantry: [], rules: [], orders: [], drafts: [], purchases: [], skips: [] };
+    const data: DbData = { households: [], pantry: [], rules: [], orders: [], drafts: [], purchases: [], skips: [], interactions: [] };
     return new JsonDb(join(dir, 'db.json'), data);
   }
   const profile = (id: string): HouseholdProfile => ({
@@ -55,7 +55,7 @@ describe('disk persistence (JsonDb round-trip)', () => {
   it('a new household persists to disk and reloads from the same file', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'sahaj-db-'));
     const path = join(dir, 'db.json');
-    const data: DbData = { households: [], pantry: [], rules: [], orders: [], drafts: [], purchases: [], skips: [] };
+    const data: DbData = { households: [], pantry: [], rules: [], orders: [], drafts: [], purchases: [], skips: [], interactions: [] };
     const db = new JsonDb(path, data);
     await new DiskHouseholdRepo(db).put(profile('home_new'));
     await db.save(); // ensure the flush completed

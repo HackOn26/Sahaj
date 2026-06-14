@@ -4,6 +4,7 @@ import type {
   DraftBasket,
   FeedbackRule,
   HouseholdProfile,
+  InteractionEvent,
   Order,
   PantryState,
   Product,
@@ -58,6 +59,12 @@ export interface SkipEventRepo {
   add(event: SkipEvent): Promise<void>;
 }
 
+/** Append-only stream of in-app reactions — the source for behavioural signals. */
+export interface InteractionEventRepo {
+  listByHousehold(householdId: string): Promise<InteractionEvent[]>;
+  add(event: InteractionEvent): Promise<void>;
+}
+
 /** Aggregate handle to every repository, passed to route handlers/services. */
 export interface Repositories {
   households: HouseholdRepo;
@@ -68,4 +75,5 @@ export interface Repositories {
   drafts: DraftRepo;
   purchases: PurchaseEventRepo;
   skips: SkipEventRepo;
+  interactions: InteractionEventRepo;
 }

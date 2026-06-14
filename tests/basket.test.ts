@@ -9,6 +9,7 @@ import {
   MemoryPurchaseEventRepo,
   MemoryRuleRepo,
   MemorySkipEventRepo,
+  MemoryInteractionEventRepo,
 } from '@/infra/memory/repos';
 import { recomputePantry } from '@/infra/pantry-service';
 import { generateDigest } from '@/infra/digest-service';
@@ -43,6 +44,7 @@ async function freshRepos(): Promise<Repositories> {
     drafts: new MemoryDraftRepo(),
     purchases: new MemoryPurchaseEventRepo(seed.order_history),
     skips: new MemorySkipEventRepo(),
+    interactions: new MemoryInteractionEventRepo(),
   };
   await repos.households.put(household);
   await recomputePantry(repos, HID, NOW);

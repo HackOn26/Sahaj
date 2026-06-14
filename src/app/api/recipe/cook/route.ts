@@ -6,6 +6,7 @@ import { getSessionHouseholdId } from '@/lib/household-session';
 import { seedNow } from '@/core/time';
 import { getRepositories } from '@/infra/repositories';
 import { cookRecipe } from '@/infra/recipe-service';
+import { recordInteraction } from '@/infra/signals-service';
 import { jsonOk, parseJsonBody, toErrorResponse } from '@/infra/http';
 
 const Body = z.object({
@@ -19,6 +20,8 @@ export async function POST(req: Request): Promise<Response> {
     const householdId = await getSessionHouseholdId();
     const repos = await getRepositories();
     const draft = await cookRecipe(repos, householdId, recipe_id, seedNow(), servings);
+    // Mission signal: cooking a specific recipe is goal-directed shopping.
+    await recordInteraction(repos, householdId, { kind: 'add', source: 'recipe' }, seedNow());
     return jsonOk(draft);
   } catch (err) {
     return toErrorResponse(err);

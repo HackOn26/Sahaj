@@ -20,7 +20,7 @@ export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
         aria-hidden
         className="shrink-0"
       >
-        <rect width="28" height="28" fill="#FF3000" />
+        <rect width="28" height="28" rx="8" fill="#F0573A" />
         {/* leaf */}
         <path
           d="M14 6.2c4.8 2.7 5.7 8.5 0 14.6-5.7-6.1-4.8-11.9 0-14.6Z"
@@ -29,13 +29,13 @@ export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
         {/* vein */}
         <path
           d="M14 8.6v10"
-          stroke="#FF3000"
+          stroke="#F0573A"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
       </svg>
       {!markOnly && (
-        <span className="text-[20px] font-black leading-none tracking-tighter uppercase text-foreground">
+        <span className="text-[20px] font-bold leading-none tracking-tight text-foreground">
           Sahaj
         </span>
       )}

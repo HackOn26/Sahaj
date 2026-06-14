@@ -6,6 +6,7 @@ import { seedNow } from '@/core/time';
 import { getRepositories } from '@/infra/repositories';
 import { getLlmClient } from '@/infra/llm';
 import { handleIntent } from '@/infra/intent-service';
+import { recordInteraction } from '@/infra/signals-service';
 import { jsonOk, parseJsonBody, toErrorResponse } from '@/infra/http';
 import { getSessionHouseholdId } from '@/lib/household-session';
 
@@ -29,6 +30,10 @@ export async function POST(req: Request): Promise<Response> {
       seedNow(),
     );
     if (isParseFailed(result)) return jsonOk(result, 422);
+    // Mission signal: a stated intent that produced a basket is goal-directed shopping.
+    if (result.lines.length > 0) {
+      await recordInteraction(repos, householdId, { kind: 'add', source: 'intent' }, seedNow());
+    }
     return jsonOk(result);
   } catch (err) {
     return toErrorResponse(err);

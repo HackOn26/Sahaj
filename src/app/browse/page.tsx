@@ -2,9 +2,13 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Check, ChefHat, Search, ShoppingCart, X } from 'lucide-react';
+import { Check, ChefHat, Leaf, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
-import type { ProductLite } from '@/lib/client';
+import type { ProductLite, FeedView, FeedItemView } from '@/lib/client';
+
+// Shelves that SUGGEST new items — these carry a "not for me" dismiss. The
+// household's own due/regular staples are not dismissable.
+const SUGGESTION_SHELVES = new Set(['value', 'quick', 'hosting', 'fresh_nudge', 'together', 'cohort', 'discover']);
 import { searchProducts } from '@/core/search';
 import { searchRecipes } from '../../../data/recipes';
 import { ProductImage } from '@/components/ProductImage';
@@ -14,6 +18,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 
 export default function BrowsePage() {
   const [products, setProducts] = useState<ProductLite[]>([]);
+  const [feed, setFeed] = useState<FeedView | null>(null);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [loading, setLoading] = useState(true);
@@ -22,12 +27,16 @@ export default function BrowsePage() {
   const [basketCount, setBasketCount] = useState(0);
   const { toasts, success, error, dismissToast } = useToast();
 
-  // Load products on mount
+  // Load the catalogue (for search) + the personalised feed (the default view).
   useEffect(() => {
     api.getCatalog().then((data) => {
       setProducts(data);
       setLoading(false);
     });
+    api
+      .getFeed()
+      .then((f) => setFeed(f))
+      .catch(() => setFeed({ shelves: [] }));
   }, []);
 
   // Debounce search for performance
@@ -122,6 +131,22 @@ export default function BrowsePage() {
     }
   };
 
+  // A deliberate "not for me" — record it (the aversion ledger suppresses it),
+  // then refetch so the feed reshapes immediately.
+  const dismissItem = async (item: FeedItemView) => {
+    setFeed((f) =>
+      f ? { shelves: f.shelves.map((s) => ({ ...s, items: s.items.filter((i) => i.product_id !== item.product_id) })) } : f,
+    );
+    try {
+      await api.recordInteraction({ kind: 'skip', product_id: item.product_id, category: item.category, source: 'feed' });
+      const fresh = await api.getFeed();
+      setFeed(fresh);
+      success('Got it — we’ll show you less of that');
+    } catch {
+      error('Could not update your feed');
+    }
+  };
+
   if (loading) {
     return (
       <>
@@ -137,6 +162,82 @@ export default function BrowsePage() {
   }
 
   const displayProducts = debouncedSearch.length > 0 || selectedCategory !== 'all' ? filtered : popular;
+  // The default Browse view (no search, no category) is the personalised feed.
+  const isDefaultView = debouncedSearch.length === 0 && selectedCategory === 'all';
+
+  const renderCard = (
+    product: ProductLite & { reason?: string; health_score?: number; prep_effort?: string },
+    width?: string,
+    onDismiss?: () => void,
+  ) => {
+    const added = adding === product.product_id;
+    const fresh = (product.health_score ?? 0) >= 0.7;
+    const ready = product.prep_effort === 'ready';
+    return (
+      <div
+        key={product.product_id}
+        className={`flex flex-col gap-2 rounded-lg border border-border bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md ${width ?? ''}`}
+      >
+        <div className="relative">
+          <ProductImage
+            productId={product.product_id}
+            category={product.category}
+            name={product.name}
+            size={160}
+            className="aspect-square w-full rounded-md"
+          />
+          {/* Derived product attribute, mapped to a visible cue */}
+          {fresh ? (
+            <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-full bg-success-soft px-1.5 py-0.5 text-[10px] font-semibold text-success">
+              <Leaf size={10} aria-hidden /> Fresh
+            </span>
+          ) : ready ? (
+            <span className="absolute left-1.5 top-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+              Ready to eat
+            </span>
+          ) : null}
+          {/* Deliberate "not for me" — a scale-safe negative signal */}
+          {onDismiss && (
+            <button
+              onClick={onDismiss}
+              aria-label="Not for me"
+              title="Not for me — show less of this"
+              className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-card/90 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-card hover:text-foreground"
+            >
+              <X size={13} aria-hidden />
+            </button>
+          )}
+        </div>
+        <div className="flex flex-1 flex-col gap-1">
+          <div className="line-clamp-2 min-h-[2.25rem] text-sm font-medium leading-tight text-foreground">
+            {product.name}
+          </div>
+          <div className="truncate text-xs text-muted-foreground">
+            {product.brand} · {product.unit_size}
+          </div>
+          <div className="mt-auto pt-1.5">
+            <span className="text-base font-semibold tabular-nums text-foreground">₹{product.price_inr}</span>
+          </div>
+          <button
+            onClick={() => addToBasket(product.product_id)}
+            disabled={added}
+            className={`mt-2 inline-flex w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+              added ? 'bg-success-soft text-success' : 'bg-primary text-primary-foreground hover:bg-primary/90'
+            }`}
+          >
+            {added ? (
+              <>
+                <Check size={14} aria-hidden />
+                Added
+              </>
+            ) : (
+              'Add'
+            )}
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <>
@@ -276,16 +377,6 @@ export default function BrowsePage() {
           </div>
         )}
 
-        {/* Section Header */}
-        {!debouncedSearch && selectedCategory === 'all' && (
-          <div className="flex items-baseline justify-between">
-            <div className="text-sm font-medium">Popular products</div>
-            <div className="text-xs text-muted-foreground">
-              {products.length.toLocaleString()} products available
-            </div>
-          </div>
-        )}
-
         {debouncedSearch && searchResult.fallback && (
           <div className="rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-sm">
             <span className="font-medium">No exact match for &ldquo;{debouncedSearch}&rdquo;.</span>{' '}
@@ -329,60 +420,42 @@ export default function BrowsePage() {
           </div>
         )}
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-2 gap-3 pb-24 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-          {displayProducts.map((product) => {
-            const added = adding === product.product_id;
-            return (
-              <div
-                key={product.product_id}
-                className="flex flex-col gap-2 rounded-lg border border-border bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ProductImage
-                  productId={product.product_id}
-                  category={product.category}
-                  name={product.name}
-                  size={160}
-                  className="aspect-square w-full rounded-md"
-                />
-
-                <div className="flex flex-1 flex-col gap-1">
-                  <div className="line-clamp-2 min-h-[2.25rem] text-sm font-medium leading-tight text-foreground">
-                    {product.name}
+        {/* Body — personalised feed (default view) or a results grid */}
+        {isDefaultView ? (
+          feed === null ? (
+            <ProductGridSkeleton count={10} />
+          ) : feed.shelves.length === 0 ? (
+            <div className="grid grid-cols-2 gap-3 pb-24 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+              {popular.map((product) => renderCard(product))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-7 pb-24">
+              {feed.shelves.map((shelf) => (
+                <section key={shelf.id}>
+                  <div>
+                    <h2 className="text-base font-semibold text-foreground">{shelf.title}</h2>
+                    <p className="text-xs text-muted-foreground">{shelf.subtitle}</p>
                   </div>
-                  <div className="truncate text-xs text-muted-foreground">
-                    {product.brand} · {product.unit_size}
-                  </div>
-                  <div className="mt-auto pt-1.5">
-                    <span className="text-base font-semibold tabular-nums text-foreground">
-                      ₹{product.price_inr}
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => addToBasket(product.product_id)}
-                    disabled={added}
-                    className={`mt-2 inline-flex w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
-                      added
-                        ? 'bg-success-soft text-success'
-                        : 'bg-primary text-primary-foreground hover:bg-primary/90'
-                    }`}
-                  >
-                    {added ? (
-                      <>
-                        <Check size={14} aria-hidden />
-                        Added
-                      </>
-                    ) : (
-                      'Add'
+                  <div className="mt-3 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {shelf.items.map((item) =>
+                      renderCard(
+                        item,
+                        'w-40 shrink-0',
+                        SUGGESTION_SHELVES.has(shelf.id) ? () => dismissItem(item) : undefined,
+                      ),
                     )}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                  </div>
+                </section>
+              ))}
+            </div>
+          )
+        ) : (
+          <div className="grid grid-cols-2 gap-3 pb-24 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {displayProducts.map((product) => renderCard(product))}
+          </div>
+        )}
 
-        {displayProducts.length === 0 && (
+        {!isDefaultView && displayProducts.length === 0 && (
           <EmptyState
             icon={<Search size={20} aria-hidden />}
             title="No products found"

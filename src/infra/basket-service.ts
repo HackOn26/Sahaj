@@ -23,6 +23,7 @@ import {
 import type { Repositories } from '@/core/repos';
 import { HttpError } from './http';
 import { recomputePantry } from './pantry-service';
+import { recordInteraction } from './signals-service';
 import { solveMission } from './solver-service';
 
 const SOURCE_TAGS: Partial<Record<string, string>> = {
@@ -165,6 +166,7 @@ export async function removeLine(
   const priceOf = await priceLookup(repos);
   // Drop the budget-repair summary — it described the original solve, not this edit.
   const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  await recordInteraction(repos, householdId, { kind: 'remove', product_id: productId }, now);
   return repos.drafts.put(next);
 }
 
@@ -315,6 +317,9 @@ export async function addLine(
   const lines = [...draft.lines, line];
   const priceOf = await priceLookup(repos);
   const next: DraftBasket = { ...draft, lines, repair: undefined, ...recomputeAggregates({ ...draft, lines }, priceOf) };
+  // A manual add — feeds the behavioural signals (decision-style, and stress-buy
+  // if it's an off-cadence treat). Category lets the signal engine read intent.
+  await recordInteraction(repos, householdId, { kind: 'add', product_id: productId, category: product.category, source: 'browse' }, now);
   return repos.drafts.put(next);
 }
 
@@ -446,6 +451,7 @@ export async function confirmDraft(
   }
 
   await recomputePantry(repos, householdId, now);
+  await recordInteraction(repos, householdId, { kind: 'confirm' }, now);
   await repos.drafts.clear(householdId);
   return order;
 }

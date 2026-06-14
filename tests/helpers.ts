@@ -5,6 +5,7 @@ import {
   MemoryCatalogRepo,
   MemoryDraftRepo,
   MemoryHouseholdRepo,
+  MemoryInteractionEventRepo,
   MemoryOrderRepo,
   MemoryPantryRepo,
   MemoryPurchaseEventRepo,
@@ -31,6 +32,7 @@ export async function freshRepos(): Promise<Repositories> {
     drafts: new MemoryDraftRepo(),
     purchases: new MemoryPurchaseEventRepo(seed.order_history),
     skips: new MemorySkipEventRepo(),
+    interactions: new MemoryInteractionEventRepo(),
   };
   await repos.households.put(household);
   await recomputePantry(repos, HID, NOW);

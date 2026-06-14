@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Ban, Users } from 'lucide-react';
 import { api } from '@/lib/client';
 import { cn } from '@/lib/utils';
+import { CATEGORIES } from '@/core/types';
 import type {
   AutopilotLevel,
   Diet,
@@ -106,9 +107,9 @@ export function SettingsEditor() {
       diet: profile.diet.includes(d) ? profile.diet.filter((x) => x !== d) : [...profile.diet, d],
     });
 
-  const autopilotCategories = [
-    ...new Set([...Object.keys(profile.autopilot), ...Object.keys(profile.category_criticality)]),
-  ].sort();
+  // Show EVERY catalog category (not just the ones already in this household's
+  // map) so any category can be configured; unset ones default to 'prefill'.
+  const autopilotCategories = [...CATEGORIES].sort();
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-7">

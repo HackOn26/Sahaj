@@ -9,6 +9,7 @@ import type {
   DraftBasket,
   FeedbackRule,
   HouseholdProfile,
+  InteractionEvent,
   Order,
   PantryState,
   PurchaseEvent,
@@ -23,6 +24,7 @@ export interface DbData {
   drafts: DraftBasket[];
   purchases: PurchaseEvent[];
   skips: SkipEvent[];
+  interactions: InteractionEvent[];
 }
 
 export class JsonDb {
@@ -36,7 +38,9 @@ export class JsonDb {
   static async load(path: string): Promise<JsonDb | null> {
     try {
       const raw = await readFile(path, 'utf-8');
-      return new JsonDb(path, JSON.parse(raw) as DbData);
+      const data = JSON.parse(raw) as DbData;
+      data.interactions ??= []; // backfill for stores written before this collection existed
+      return new JsonDb(path, data);
     } catch {
       return null; // no file yet → caller seeds a fresh store
     }

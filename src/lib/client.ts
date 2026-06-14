@@ -136,6 +136,24 @@ export interface RecipeView {
   hero: string;
 }
 
+import type { HouseholdSignals } from '@/core/signals';
+export type SignalsView = HouseholdSignals;
+
+export interface FeedItemView extends ProductLite {
+  health_score: number;
+  prep_effort: 'ready' | 'quick' | 'cook';
+  reason?: string;
+}
+export interface FeedShelfView {
+  id: 'running_low' | 'value' | 'quick' | 'regulars' | 'hosting' | 'fresh_nudge' | 'together' | 'cohort' | 'discover';
+  title: string;
+  subtitle: string;
+  items: FeedItemView[];
+}
+export interface FeedView {
+  shelves: FeedShelfView[];
+}
+
 export interface BudgetPaceView {
   monthly_budget: number;
   spent_this_month: number;
@@ -223,6 +241,14 @@ export const api = {
     postJson<DraftBasket>('/api/recipe/add', { recipe_id: recipeId, product_ids: productIds, servings }),
   getAutopilot: () => getJson<{ trust: AutopilotTrust[] }>('/api/autopilot'),
   getBudget: () => getJson<BudgetPaceView>('/api/budget'),
+  getFeed: () => getJson<FeedView>('/api/feed'),
+  getSignals: () => getJson<SignalsView>('/api/signals'),
+  recordInteraction: (input: {
+    kind: 'view' | 'add' | 'remove' | 'skip' | 'swap' | 'confirm';
+    product_id?: string;
+    category?: string;
+    source?: string;
+  }) => postJson<{ ok: boolean }>('/api/interaction', input),
   graduateAutopilot: (category: string, level: 'off' | 'suggest' | 'prefill') =>
     postJson<{ category: string; level: string }>('/api/autopilot/graduate', { category, level }),
   markEmpty: (productId: string) =>

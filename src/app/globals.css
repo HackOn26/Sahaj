@@ -45,57 +45,57 @@
      Objectivity over subjectivity. Grid as law. Typography as interface.
      Pure black/white/red. Zero decoration. Maximum clarity. */
 
-  /* Swiss Color System — Absolute */
+  /* Softened, warm quick-commerce palette (kept the friend's energy, calmer) */
   --swiss-white: #FFFFFF;
-  --swiss-black: #000000;
-  --swiss-red: #FF3000;
-  --swiss-muted: #F2F2F2;
-  
-  /* Backgrounds — Pure & Neutral */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F2F2F2;
-  --bg-tertiary: #E8E8E8;
-  --bg-overlay: rgba(0, 0, 0, 0.04);
+  --swiss-black: #1F1D1B;
+  --swiss-red: #F0573A;       /* friendly warm coral, not the hot #FF3000 */
+  --swiss-muted: #F2F0EB;
 
-  /* Text — Absolute Black */
-  --text-primary: #000000;
-  --text-secondary: #3D3D3D;
-  --text-tertiary: #7A7A7A;
+  /* Backgrounds — warm, soft */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F5F1;
+  --bg-tertiary: #EEEBE4;
+  --bg-overlay: rgba(31, 29, 27, 0.04);
+
+  /* Text — warm near-black, not pure black */
+  --text-primary: #1F1D1B;
+  --text-secondary: #56524C;
+  --text-tertiary: #8C867E;
   --text-inverse: #FFFFFF;
 
-  /* Borders — Visible Structure */
-  --border-default: #000000;
-  --border-strong: #000000;
-  --border-subtle: #E8E8E8;
-  --border-muted: #CCCCCC;
+  /* Borders — soft, not hard black lines */
+  --border-default: #E6E2DB;
+  --border-strong: #D6D1C8;
+  --border-subtle: #EDEAE3;
+  --border-muted: #DAD5CC;
 
-  /* Status — Functional Only */
-  --status-success-bg: #F2F2F2;
-  --status-success-text: #000000;
-  --status-success-border: #000000;
+  /* Status — colour-coded again (success is GREEN, not black) */
+  --status-success-bg: #E9F6EF;
+  --status-success-text: #137A4B;
+  --status-success-border: #C2E6D4;
 
-  --status-warning-bg: #FFF5E6;
-  --status-warning-text: #7A4A00;
-  --status-warning-border: #E6BE8A;
+  --status-warning-bg: #FFF6E8;
+  --status-warning-text: #8A5A00;
+  --status-warning-border: #F0D9A8;
 
-  --status-danger-bg: #FFF0F0;
-  --status-danger-text: #000000;
-  --status-danger-border: #FF3000;
+  --status-danger-bg: #FCEEEC;
+  --status-danger-text: #C5372B;
+  --status-danger-border: #F0C7C0;
 
-  --status-info-bg: #F2F2F2;
-  --status-info-text: #000000;
-  --status-info-border: #000000;
+  --status-info-bg: #EEF3FA;
+  --status-info-text: #2B5A9E;
+  --status-info-border: #CBDCF0;
 
-  /* Swiss Red Accent — Used sparingly for CTAs & emphasis */
-  --accent-amazon: #FF3000;
-  --accent-amazon-hover: #E02A00;
+  /* Brand accent — friendly warm coral for CTAs & emphasis */
+  --accent-amazon: #F0573A;
+  --accent-amazon-hover: #DC4226;
   --accent-amazon-text: #FFFFFF;
 
-  /* Brand = Swiss Red (functional signal color) */
-  --brand: #FF3000;
-  --brand-hover: #E02A00;
-  --brand-soft: #FFF0F0;
-  --brand-text: #FF3000;
+  /* Brand = warm coral (energetic but not aggressive) */
+  --brand: #F0573A;
+  --brand-hover: #DC4226;
+  --brand-soft: #FFF1EC;
+  --brand-text: #C7401F;
 
   /* Typography — Grotesque Sans-Serif */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Arial', sans-serif;
@@ -115,43 +115,43 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  /* Border Radius — ZERO (Strictly Rectangular) */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* Border Radius — soft, rounded (quick-commerce friendly) */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
-  /* Elevation — NONE (Flat Design, Pattern-Based Depth) */
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
+  /* Elevation — subtle, soft shadows */
+  --shadow-sm: 0 1px 2px rgba(31, 29, 27, 0.05);
+  --shadow-md: 0 4px 14px rgba(31, 29, 27, 0.07);
+  --shadow-lg: 0 14px 36px rgba(31, 29, 27, 0.10);
 
   /* Legacy Compatibility (shadcn tokens) */
-  --background: #FFFFFF;
-  --foreground: #000000;
+  --background: #F7F5F1;
+  --foreground: #1F1D1B;
   --card: #FFFFFF;
-  --card-foreground: #000000;
+  --card-foreground: #1F1D1B;
   --popover: #FFFFFF;
-  --popover-foreground: #000000;
-  --primary: #000000;
+  --popover-foreground: #1F1D1B;
+  --primary: #1F1D1B;
   --primary-foreground: #FFFFFF;
-  --secondary: #F2F2F2;
-  --secondary-foreground: #000000;
-  --muted: #F2F2F2;
-  --muted-foreground: #7A7A7A;
-  --accent: #FFF0F0;
-  --accent-foreground: #FF3000;
-  --destructive: #FF3000;
+  --secondary: #F2F0EB;
+  --secondary-foreground: #1F1D1B;
+  --muted: #F2F0EB;
+  --muted-foreground: #8C867E;
+  --accent: #FFF1EC;
+  --accent-foreground: #C7401F;
+  --destructive: #CB3A2B;
   --destructive-foreground: #FFFFFF;
-  --destructive-soft: #FFF0F0;
-  --success: #000000;
-  --success-soft: #F2F2F2;
-  --warning: #7A4A00;
-  --warning-soft: #FFF5E6;
-  --border: #000000;
-  --input: #000000;
-  --ring: #FF3000;
+  --destructive-soft: #FCEEEC;
+  --success: #137A4B;
+  --success-soft: #E9F6EF;
+  --warning: #8A5A00;
+  --warning-soft: #FFF6E8;
+  --border: #E6E2DB;
+  --input: #E6E2DB;
+  --ring: #F0573A;
 
-  --radius: 0px;
+  --radius: 12px;
 }
 
 * {
@@ -172,14 +172,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Swiss Typography Scale — Extreme Contrast, Objective Hierarchy */
-.t-hero    { font-size: clamp(48px, 8vw, 96px); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; }
-.t-h1      { font-size: clamp(32px, 5vw, 64px); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; text-transform: uppercase; }
-.t-h2      { font-size: clamp(24px, 3vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; }
-.t-h3      { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+/* Typography Scale — friendly hierarchy (title-case, not shouty uppercase) */
+.t-hero    { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.t-h1      { font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.t-h2      { font-size: clamp(20px, 2.5vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.t-h3      { font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.005em; }
 .t-body    { font-size: 15px; font-weight: 400; line-height: 1.6; }
 .t-small   { font-size: 13px; font-weight: 400; line-height: 1.5; }
-.t-label   { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.t-label   { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
 .t-mono    { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; }
 .t-muted   { color: var(--text-secondary); }
 .t-subtle  { color: var(--text-tertiary); }
@@ -255,5 +255,79 @@ body {
 
 .animate-pulse {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Softening layer — rounds the friend's sharp Swiss components, swaps the hard
+   2px black borders for soft 1px, adds subtle shadows, and restores colour to
+   status badges/progress. Loaded after swiss-overrides so these win.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Cards — rounded, soft border, gentle lift */
+.swiss-card,
+.swiss-card-flat {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.swiss-card-muted {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.swiss-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Buttons — rounded, friendly (no shouty uppercase tracking), 1.5px border */
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  border-radius: var(--radius-md);
+  border-width: 1.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.btn-primary { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--brand); border-color: var(--brand); }
+.btn-accent { background: var(--brand); border-color: var(--brand); }
+.btn-accent:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn-ghost { border-radius: var(--radius-md); }
+
+/* Badges — rounded pills, normal case, coloured by status */
+.badge {
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  border-width: 1px;
+}
+.badge-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border-color: var(--status-success-border);
+}
+.badge-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+  border-color: var(--status-danger-border);
+}
+.badge-neutral { border-radius: 999px; }
+
+/* Progress — rounded, success-green for the healthy state */
+.swiss-progress { border-radius: 999px; }
+.swiss-progress-fill { border-radius: 999px; }
+.swiss-progress-fill.high { background: var(--status-success-text); }
+
+/* Inputs/selects/textareas — soft rounded, soft border */
+input,
+select,
+textarea {
+  border-radius: var(--radius-md);
+}
+
+/* Section labels — keep small uppercase but lighter weight + muted tone */
+.swiss-section-label {
+  font-weight: 600;
+  color: var(--text-tertiary);
 }
 

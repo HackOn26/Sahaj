@@ -5,6 +5,7 @@ import type {
   CatalogRepo,
   DraftRepo,
   HouseholdRepo,
+  InteractionEventRepo,
   OrderRepo,
   PantryRepo,
   PurchaseEventRepo,
@@ -15,6 +16,7 @@ import type {
   DraftBasket,
   FeedbackRule,
   HouseholdProfile,
+  InteractionEvent,
   Order,
   PantryState,
   Product,
@@ -176,6 +178,18 @@ export class MemorySkipEventRepo implements SkipEventRepo {
   }
 
   async add(event: SkipEvent): Promise<void> {
+    this.store.push(clone(event));
+  }
+}
+
+export class MemoryInteractionEventRepo implements InteractionEventRepo {
+  private readonly store: InteractionEvent[] = [];
+
+  async listByHousehold(householdId: string): Promise<InteractionEvent[]> {
+    return this.store.filter((e) => e.household_id === householdId).map(clone);
+  }
+
+  async add(event: InteractionEvent): Promise<void> {
     this.store.push(clone(event));
   }
 }

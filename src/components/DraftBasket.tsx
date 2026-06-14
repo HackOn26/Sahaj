@@ -476,16 +476,16 @@ export function DraftBasket() {
 
             {/* Autopilot Suggestions - Items waiting for approval */}
             {suggestedLines.length > 0 && (
-              <div className="animate-in fade-in slide-in-from-top-2 duration-500 overflow-hidden rounded-lg border-2 shadow-lg"
-                style={{ borderColor: 'var(--brand)', background: 'var(--brand-soft)' }}>
+              <div className="animate-in fade-in slide-in-from-top-2 duration-500 overflow-hidden rounded-lg border shadow-sm"
+                style={{ borderColor: 'var(--border-default)', background: 'var(--card)' }}>
                 <div className="flex items-center gap-2 border-b px-4 py-3"
-                  style={{ borderColor: 'var(--brand)', background: 'var(--brand)' }}>
-                  <Lightbulb className="h-5 w-5 text-[#0F1111]" aria-hidden />
-                  <span className="font-semibold text-[15px] text-[#0F1111]">
+                  style={{ borderColor: 'var(--border-subtle)', background: 'var(--brand-soft)' }}>
+                  <Lightbulb className="h-5 w-5" style={{ color: 'var(--brand)' }} aria-hidden />
+                  <span className="font-semibold text-[15px]" style={{ color: 'var(--brand-text)' }}>
                     Suggestions need your approval
                   </span>
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-bold" 
-                    style={{ background: '#0F1111', color: 'var(--brand)' }}>
+                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-bold text-white"
+                    style={{ background: 'var(--brand)' }}>
                     {suggestedLines.length}
                   </span>
                 </div>
