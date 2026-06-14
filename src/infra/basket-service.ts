@@ -41,6 +41,7 @@ interface UserLineOpts {
   mostBoughtBrand: (category: string) => string | null;
   now: Date;
   warnReason?: string;
+  itemSource?: 'browse' | 'pantry' | 'manual';
 }
 
 /** Build a cart line for a user-chosen item (add / reorder), with real checks + swaps. */
@@ -64,6 +65,7 @@ function buildUserLine(o: UserLineOpts): CartLine {
       mostBoughtBrand: o.mostBoughtBrand,
     }),
     source_tag: o.sourceTag,
+    item_source: o.itemSource || 'browse', // Default to 'browse' for backward compatibility
     ...(o.warnReason ? { warn: { reason: o.warnReason } } : {}),
   };
 }
@@ -262,6 +264,7 @@ export async function addLine(
     mostBoughtBrand,
     now,
     warnReason: warnRule?.reason,
+    itemSource: 'browse', // Explicitly mark as browse source
   });
 
   const lines = [...draft.lines, line];
