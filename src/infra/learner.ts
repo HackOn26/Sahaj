@@ -23,8 +23,6 @@ export async function learnFromOrder(
   occasion: string | null,
   memberId: string,
 ): Promise<void> {
-  const now = new Date();
-  
   console.log('[LEARNER] Processing order:', {
     household_id: householdId,
     order_id: order.order_id,
@@ -63,7 +61,7 @@ export async function learnFromOrder(
   }
   
   // STEP 3: Update pantry estimates
-  const categoriesInOrder = new Set(order.lines.map(l => {
+  const categoriesInOrder = new Set(order.lines.map(_line => {
     // TODO: lookup product.category from catalog
     return 'unknown_category';
   }));

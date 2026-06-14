@@ -19,7 +19,7 @@ import type { HouseholdIntelligence } from '@/core/intelligence';
  */
 export async function loadHouseholdIntelligence(
   householdId: string,
-  occasion: string | null,
+  _occasion: string | null,
 ): Promise<HouseholdIntelligence> {
   // TODO: Query actual tables when DB writes are implemented
   // For now, return empty intelligence so it doesn't affect real results

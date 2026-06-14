@@ -175,9 +175,10 @@ export function DraftBasket() {
       const swapItem = swapLine?.swaps?.find(s => s.product_id === swapId);
       
       if (line && swapItem) {
-        const reason = swapItem.price_inr < line.checks.price 
+        // delta_inr is negative for cheaper, positive for premium
+        const reason = swapItem.delta_inr < 0
           ? 'cheaper' 
-          : swapItem.price_inr > line.checks.price 
+          : swapItem.delta_inr > 0
             ? 'premium' 
             : 'brand_preference';
         

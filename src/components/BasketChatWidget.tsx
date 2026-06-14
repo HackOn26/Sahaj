@@ -52,7 +52,7 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => Pro
           responseText = `${occasionLabel} basket updated! ${result.draft.lines.length} items`;
         } else if (mission?.explicit_items && mission.explicit_items.length > 0) {
           // Show what items were requested
-          const itemNames = mission.explicit_items.slice(0, 3).map(i => i.name).join(', ');
+          const itemNames = mission.explicit_items.slice(0, 3).join(', ');
           const more = mission.explicit_items.length > 3 ? ` +${mission.explicit_items.length - 3} more` : '';
           responseText = `Added ${itemNames}${more}. Total: ${result.draft.lines.length} items`;
         } else {

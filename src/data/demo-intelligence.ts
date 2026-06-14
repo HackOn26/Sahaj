@@ -9,8 +9,6 @@ import type {
   MemberWeight,
 } from '@/core/intelligence';
 
-const DEMO_HOUSEHOLD_ID = 'h_jannik_haus';
-
 // What this household actually orders — frequency and recency
 export const DEMO_AFFINITY: AffinityScore[] = [
   // High affinity — ordered frequently

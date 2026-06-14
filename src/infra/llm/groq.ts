@@ -37,7 +37,6 @@ export class GroqLlmClient implements LlmClient {
 
   async parseMission(text: string): Promise<MissionSpec | ParseFailed> {
     // DETECT NEGATIVE/REPLACEMENT COMMANDS FIRST
-    const lowerText = text.toLowerCase();
     
     // Check for "remove all" or "clear basket"
     const removeAllPatterns = [
@@ -206,7 +205,7 @@ RULES:
     }
   }
 
-  async extractIngredients(imageB64: string): Promise<string[] | ParseFailed> {
+  async extractIngredients(_imageB64: string): Promise<string[] | ParseFailed> {
     // Groq doesn't have vision models yet, use text-based fallback
     console.warn('Groq vision not available, using mock ingredient extraction');
     
