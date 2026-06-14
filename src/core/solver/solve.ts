@@ -254,6 +254,9 @@ export function solve(input: SolveInput): DraftBasket {
           budgetInr: mission.constraints.budget_inr,
           brand: product.brand,
           timesBought: tb,
+          productId: product.product_id,
+          category: product.category,
+          intelligence: input.intelligence,
         });
     const why = l.repair
       ? appendSwapRepair(baseWhy, l.repair.fromName, l.repair.toName, l.repair.saved)
