@@ -4,13 +4,21 @@
 // data from GET /api/household: estimated stock, stockout risk, and how
 // confident the rate estimate is. "Mark as finished" feeds the state engine.
 import { useCallback, useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
-import { api, type ProductLite } from '@/lib/client';
+import { Gauge, Sparkles } from 'lucide-react';
+import { api, type IntelligenceReport, type ProductLite } from '@/lib/client';
 import { cn } from '@/lib/utils';
 import { ProductImage } from './ProductImage';
 import type { PantryState } from '@/core/types';
 
 type Catalog = Map<string, ProductLite>;
+type ReorderEntry = IntelligenceReport['reorder'][number];
+type PackFitEntry = IntelligenceReport['pack_fit'][number];
+
+/** "~3d cover" / "~∞ cover" — a subtle days-of-cover hint from the reorder model. */
+function coverLabel(daysCover: number): string {
+  if (!Number.isFinite(daysCover)) return '~∞ cover';
+  return `~${Math.max(0, Math.round(daysCover))}d cover`;
+}
 
 function riskLabel(p: number): { label: string; cls: string } {
   if (p > 0.6) return { label: 'Running low', cls: 'bg-destructive-soft text-destructive' };
@@ -40,6 +48,8 @@ function runOutLabel(days: number | null): string {
 export function PantryScreen() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [pantry, setPantry] = useState<PantryState[]>([]);
+  const [reorderMap, setReorderMap] = useState<Map<string, ReorderEntry>>(new Map());
+  const [packFitMap, setPackFitMap] = useState<Map<string, PackFitEntry>>(new Map());
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,6 +66,27 @@ export function PantryScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // Shopping-intelligence overlay (reorder points + pack-fit), keyed by product.
+  // Best-effort: if it fails, the cards simply render without the extra signals.
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .getIntelligence()
+      .then((report) => {
+        if (cancelled) return;
+        setReorderMap(new Map(report.reorder.map((r) => [r.product_id, r])));
+        setPackFitMap(new Map(report.pack_fit.map((p) => [p.product_id, p])));
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setReorderMap(new Map());
+        setPackFitMap(new Map());
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const markEmpty = async (sku: string) => {
     setBusy(sku);
@@ -100,6 +131,10 @@ export function PantryScreen() {
             Consumption rate &amp; days-to-run-out are learned automatically from your orders — no manual input.
           </span>
         </div>
+        <p className="mt-2 inline-flex items-center gap-1.5 t-small t-muted">
+          <Gauge className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          Reorder points are computed at a 95% never-run-out service level (safety-stock science).
+        </p>
       </div>
 
       {error && (
@@ -125,6 +160,8 @@ export function PantryScreen() {
               const risk = riskLabel(s.p_stockout_next_cycle);
               const confident = s.rate_confidence >= 0.5;
               const runOut = daysToRunOut(s.est_stock_units, s.consumption_rate_per_day);
+              const reorder = reorderMap.get(s.sku);
+              const packFit = packFitMap.get(s.sku);
               return (
                 <div key={s.sku} className="flex gap-3 rounded-lg border border-border bg-card p-3.5 shadow-sm">
                   <ProductImage
@@ -137,9 +174,27 @@ export function PantryScreen() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
                       <span className="min-w-0 truncate text-sm font-medium">{name(s.sku)}</span>
-                      <span className={cn('shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-medium', risk.cls)}>
-                        {risk.label}
-                      </span>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {reorder &&
+                          (reorder.reorder_now ? (
+                            <span
+                              className="rounded-md bg-destructive-soft px-1.5 py-0.5 text-[11px] font-medium text-destructive"
+                              title="Estimated stock is at or below the reorder point (95% never-run-out service level)."
+                            >
+                              Reorder now
+                            </span>
+                          ) : (
+                            <span
+                              className="t-small tabular-nums t-subtle"
+                              title="Days of cover left before the reorder point, from the safety-stock model."
+                            >
+                              {coverLabel(reorder.days_cover)}
+                            </span>
+                          ))}
+                        <span className={cn('rounded-md px-1.5 py-0.5 text-[11px] font-medium', risk.cls)}>
+                          {risk.label}
+                        </span>
+                      </div>
                     </div>
                     <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                       <div
@@ -167,6 +222,22 @@ export function PantryScreen() {
                         <dd className="t-small font-medium tabular-nums text-foreground">{runOutLabel(runOut)}</dd>
                       </div>
                     </dl>
+
+                    {/* Pack-fit signal — only present for SKUs the model flags as mis-sized. */}
+                    {packFit && (
+                      <div className="mt-2">
+                        <span
+                          className={cn(
+                            'badge',
+                            packFit.verdict === 'too_big' ? 'badge-warning' : 'badge-neutral',
+                          )}
+                          title={packFit.rationale}
+                        >
+                          {packFit.verdict === 'too_small' ? 'Bigger pack' : 'Smaller pack'}
+                        </span>
+                        <p className="mt-1 t-small t-muted">{packFit.rationale}</p>
+                      </div>
+                    )}
 
                     <div className="mt-2 flex items-center justify-between gap-2 border-t border-border pt-2">
                       <span className="t-small t-muted">

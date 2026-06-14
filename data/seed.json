@@ -43818,6 +43818,8 @@
         "bread": "prefill",
         "detergent": "prefill",
         "rice": "prefill",
+        "curd": "suggest",
+        "vegetable": "suggest",
         "coffee": "suggest",
         "chips": "off",
         "namkeen": "off"

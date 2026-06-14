@@ -2,6 +2,8 @@
 // Boots `next dev` on a scratch port, exercises the real API routes with
 // fetch, and exits non-zero on the first failure. Extended per milestone.
 import { spawn } from 'node:child_process';
+import { rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const PORT = process.env.SMOKE_PORT ?? '3123';
 const BASE = `http://localhost:${PORT}`;
@@ -265,6 +267,13 @@ async function s_strategyFeatures() {
 }
 
 async function main() {
+  // Start from a clean durable store so persisted state from a prior run
+  // doesn't change the assertions.
+  try {
+    rmSync(fileURLToPath(new URL('../data/.runtime', import.meta.url)), { recursive: true, force: true });
+  } catch {
+    /* nothing to clean */
+  }
   console.log(`Starting dev server on :${PORT} …`);
   const server = spawn('npx', ['next', 'dev', '--port', PORT], {
     cwd: new URL('..', import.meta.url).pathname,

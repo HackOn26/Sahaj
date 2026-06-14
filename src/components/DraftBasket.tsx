@@ -12,7 +12,9 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Gauge,
   Minus,
+  PackageCheck,
   Plus,
   Search,
   ShieldCheck,
@@ -20,7 +22,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { api, type ProductLite, type SuggestionLine } from '@/lib/client';
+import { api, type IntelligenceReport, type ProductLite, type SuggestionLine } from '@/lib/client';
 import { assemblySeconds, formatBestBefore, rupees, swapAxisLabel } from '@/lib/format';
 import type { CartLine, DraftBasket as Draft, HouseholdProfile, Order, PantryState } from '@/core/types';
 import { CompletenessBar } from './chips';
@@ -71,6 +73,7 @@ export function DraftBasket() {
   const [assemblyMs, setAssemblyMs] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<SuggestionLine[]>([]);
+  const [intelligence, setIntelligence] = useState<IntelligenceReport | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -177,6 +180,23 @@ export function DraftBasket() {
     };
   }, [draft]);
 
+  // "Smart picks" — reorder reminders + pack-fit tip. Best-effort: render nothing
+  // (intelligence stays null) if the endpoint fails, so the cart never breaks.
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .getIntelligence()
+      .then((report) => {
+        if (!cancelled) setIntelligence(report);
+      })
+      .catch(() => {
+        if (!cancelled) setIntelligence(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const addSuggested = (productId: string, label: string) =>
     run(async () => {
       const res = await api.addItem(productId);
@@ -217,6 +237,21 @@ export function DraftBasket() {
     }
     return out;
   }, [orders, catalog, draft]);
+
+  // Smart picks — reorder-now items the model flags that aren't already in the
+  // draft, plus at most one pack-fit tip. Derived from the intelligence report.
+  const reorderReminders = useMemo(() => {
+    if (!intelligence) return [];
+    const inDraft = new Set(draft?.lines?.map((l) => l.product_id) ?? []);
+    return intelligence.reorder.filter((r) => r.reorder_now && !inDraft.has(r.product_id)).slice(0, 3);
+  }, [intelligence, draft]);
+
+  const packTip = useMemo(() => {
+    const first = intelligence?.pack_fit?.[0];
+    return first ? { name: first.name, rationale: first.rationale } : null;
+  }, [intelligence]);
+
+  const showSmartPicks = hasLines && (reorderReminders.length > 0 || packTip !== null);
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
@@ -324,7 +359,8 @@ export function DraftBasket() {
               )}
               {draft.mission?.occasion === 'recipe_dynamic' && (
                 <span className="t-small t-muted">
-                  From your reel — {draft.mission.explicit_items?.length || 0} ingredients,{' '}
+                  {draft.mission.source === 'screenshot' ? 'From your reel' : 'For your recipe'} —{' '}
+                  {draft.mission.explicit_items?.length || 0} ingredients,{' '}
                   {draft.have_already?.length || 0} already in your pantry, {draft.lines?.length || 0} added.
                 </span>
               )}
@@ -477,6 +513,59 @@ export function DraftBasket() {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Smart picks — reorder reminders + a pack-fit tip, from the
+                shopping-intelligence model. Distinct from "Don't forget" above. */}
+            {showSmartPicks && (
+              <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+                <div className="flex items-center gap-2 border-b border-border bg-muted px-4 py-2.5">
+                  <Gauge className="h-4 w-4 text-foreground" aria-hidden />
+                  <span className="t-h3">Smart picks</span>
+                  <span className="t-small t-muted">· reorder points &amp; pack-fit</span>
+                </div>
+                {reorderReminders.length > 0 && (
+                  <div className="flex flex-col">
+                    {reorderReminders.map((r, i) => (
+                      <div
+                        key={r.product_id}
+                        className={`flex items-center justify-between gap-3 px-4 py-2.5 ${i > 0 ? 'border-t border-border' : ''}`}
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <ProductImage
+                            productId={r.product_id}
+                            category={category(r.product_id)}
+                            name={r.name}
+                            size={44}
+                            className="shrink-0 rounded-md"
+                          />
+                          <div className="min-w-0">
+                            <div className="t-body truncate font-medium">{r.name}</div>
+                            <div className="t-small truncate text-destructive">running low — reorder</div>
+                          </div>
+                        </div>
+                        <button
+                          className="btn-secondary shrink-0"
+                          onClick={() => addSuggested(r.product_id, r.name)}
+                          disabled={busy}
+                        >
+                          Add
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {packTip && (
+                  <div
+                    className={`flex items-start gap-2 px-4 py-2.5 ${reorderReminders.length > 0 ? 'border-t border-border' : ''}`}
+                  >
+                    <PackageCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                    <p className="t-small t-muted">
+                      Tip: {packTip.rationale}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 

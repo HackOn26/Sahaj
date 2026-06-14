@@ -57,6 +57,10 @@ export const DEMO_HOUSEHOLD: HouseholdProfile = {
     bread: 'prefill',
     detergent: 'prefill',
     rice: 'prefill',
+    // Perishables start cautious — the household likes to eyeball fresh items.
+    // Earned autopilot can graduate these once the cadence proves regular.
+    curd: 'suggest',
+    vegetable: 'suggest',
     coffee: 'suggest',
     chips: 'off',
     namkeen: 'off',
