@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Check, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
 import type { ProductLite } from '@/lib/client';
+import { searchProducts } from '@/core/search';
 import { ProductImage } from '@/components/ProductImage';
 import { useToast, ToastContainer } from '@/components/ui/toast';
 import { ProductGridSkeleton, CategoryPillsSkeleton, SearchBarSkeleton } from '@/components/ui/skeleton';
@@ -34,28 +35,28 @@ export default function BrowsePage() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Fast in-memory search and filter
-  const filtered = useMemo(() => {
-    let result = products;
-
-    // Category filter
+  // Typo-tolerant fuzzy search with a "never say no results" fallback.
+  const searchResult = useMemo(() => {
+    let pool = products;
     if (selectedCategory !== 'all') {
-      result = result.filter((p) => p.category === selectedCategory);
+      pool = pool.filter((p) => p.category === selectedCategory);
     }
-
-    // Search filter (debounced)
-    if (debouncedSearch.length > 1) {
-      const needle = debouncedSearch.toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.name.toLowerCase().includes(needle) ||
-          p.brand.toLowerCase().includes(needle) ||
-          p.category.toLowerCase().includes(needle)
-      );
+    if (debouncedSearch.trim().length === 0) {
+      return { items: pool, fallback: false, didYouMean: undefined as string | undefined };
     }
-
-    return result; // Show ALL products for huge catalog feel
+    const resp = searchProducts(
+      debouncedSearch,
+      pool.map((p) => ({ ...p, popularity: p.rating ?? 0 })),
+      { limit: 120 },
+    );
+    return {
+      items: resp.hits.map((h) => h.item as ProductLite),
+      fallback: resp.fallback,
+      didYouMean: resp.didYouMean,
+    };
   }, [products, debouncedSearch, selectedCategory]);
+
+  const filtered = searchResult.items;
 
   // Generate search suggestions (autocomplete)
   const suggestions = useMemo(() => {
@@ -231,9 +232,40 @@ export default function BrowsePage() {
           </div>
         )}
 
-        {debouncedSearch && (
-          <div className="text-sm font-medium">
-            {filtered.length.toLocaleString()} results for &ldquo;{debouncedSearch}&rdquo;
+        {debouncedSearch && searchResult.fallback && (
+          <div className="rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-sm">
+            <span className="font-medium">No exact match for &ldquo;{debouncedSearch}&rdquo;.</span>{' '}
+            <span className="text-muted-foreground">Showing popular picks instead.</span>
+            {searchResult.didYouMean ? (
+              <button
+                onClick={() => {
+                  setSearch(searchResult.didYouMean as string);
+                  setDebouncedSearch(searchResult.didYouMean as string);
+                }}
+                className="ml-1 font-medium text-[color:var(--brand)] hover:underline"
+              >
+                Did you mean &ldquo;{searchResult.didYouMean}&rdquo;?
+              </button>
+            ) : null}
+          </div>
+        )}
+
+        {debouncedSearch && !searchResult.fallback && (
+          <div className="flex flex-wrap items-baseline gap-x-2 text-sm font-medium">
+            <span>
+              {filtered.length.toLocaleString()} results for &ldquo;{debouncedSearch}&rdquo;
+            </span>
+            {searchResult.didYouMean && searchResult.didYouMean !== debouncedSearch.trim().toLowerCase() ? (
+              <button
+                onClick={() => {
+                  setSearch(searchResult.didYouMean as string);
+                  setDebouncedSearch(searchResult.didYouMean as string);
+                }}
+                className="text-xs font-normal text-muted-foreground hover:text-foreground"
+              >
+                Did you mean &ldquo;{searchResult.didYouMean}&rdquo;?
+              </button>
+            ) : null}
           </div>
         )}
 

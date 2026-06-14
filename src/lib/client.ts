@@ -18,6 +18,7 @@ export interface ProductLite {
   unit_size: string;
   perishable: boolean;
   expiry_date: string | null;
+  rating?: number;
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -59,6 +60,54 @@ export interface SuggestionLine {
   unit_size: string;
   reason: string;
   confidence: number;
+}
+
+export interface IntelligenceReport {
+  reorder: Array<{
+    product_id: string;
+    name: string;
+    category: string;
+    reorder_point: number;
+    safety_stock: number;
+    lead_demand: number;
+    service_level: number;
+    days_cover: number;
+    reorder_now: boolean;
+  }>;
+  pack_fit: Array<{
+    product_id: string;
+    name: string;
+    category: string;
+    days_per_pack: number;
+    reorders_per_month: number;
+    ideal_pack_units: number;
+    verdict: 'too_small' | 'good' | 'too_big';
+    waste_risk: number;
+    rationale: string;
+  }>;
+  elasticity: Array<{
+    category: string;
+    purchases: number;
+    brand_loyalty: number;
+    dominant_brand: string | null;
+    price_spread: number;
+    verdict: 'brand_rigid' | 'price_flexible' | 'mixed';
+  }>;
+  recommendations: Array<{
+    category: string;
+    cohort_share: number;
+    similar_count: number;
+    reason: string;
+  }>;
+  anomalies: Array<{
+    product_id: string;
+    name: string;
+    baseline_rate: number;
+    recent_rate: number;
+    ratio: number;
+    direction: 'up' | 'down' | 'stable';
+    significant: boolean;
+  }>;
 }
 
 export interface TripItemView {
@@ -129,6 +178,7 @@ export const api = {
     postJson<{ ok: boolean }>('/api/household/pantry-scan', { entries }),
   getSuggestions: () => getJson<{ suggestions: SuggestionLine[] }>('/api/basket/suggestions'),
   getTrip: () => getJson<TripForecast>('/api/trip'),
+  getIntelligence: () => getJson<IntelligenceReport>('/api/intelligence'),
   markEmpty: (productId: string) =>
     postJson<{ ok: boolean }>('/api/pantry/mark-empty', { product_id: productId }),
   putHousehold: async (profile: HouseholdProfile): Promise<HouseholdProfile> => {

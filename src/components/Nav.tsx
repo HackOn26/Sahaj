@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/intent', label: 'Intent' },
   { href: '/browse', label: 'Browse' },
   { href: '/pantry', label: 'Pantry' },
+  { href: '/insights', label: 'Insights' },
   { href: '/ghar', label: 'Ghar' },
   { href: '/ops', label: 'Ops' },
   { href: '/settings', label: 'Settings' },
