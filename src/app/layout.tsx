@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <header className="sticky top-0 z-50 border-b-4 border-black bg-white">
-          <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6">
+          <div className="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-6 px-6">
             {/* Wordmark */}
             <Link
               href="/"
@@ -39,7 +39,7 @@ export default function RootLayout({
           </div>
 
           {/* Mobile nav row — horizontally scrollable, no overflow at 360px */}
-          <div className="border-t-2 border-black px-2 py-1 md:hidden">
+          <div className="border-t-2 border-black px-2 py-2 md:hidden">
             <Nav />
           </div>
         </header>
