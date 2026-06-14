@@ -112,7 +112,7 @@ OUTPUT ONLY VALID JSON - NO MARKDOWN, NO EXPLANATION:
 {"occasion":"movie_night","servings":6,"constraints":{"budget_inr":800,"dietary":[]},"explicit_items":[],"exclusions_from_rules":[],"source":"in_app_text"}
 
 KNOWN OCCASIONS:
-- movie_night: watching movies, netflix, entertainment at home
+- movie_night: watching movies, netflix, entertainment at home, **move night** (typo)
 - breakfast_essentials: morning food, nasta, breakfast items
 - house_party: party at home, friends gathering, celebration
 - fever_care: sick person, illness, medicine needs
@@ -130,9 +130,12 @@ INTELLIGENT MAPPING:
 - Picnic → house_party (portable snacks, drinks)
 - Long drive → movie_night (snacks, drinks for travel)
 - Tea time/chai → restock with ["tea", "biscuits", "snacks"]
+- **move night/moive night/movi night** → movie_night (handle typos)
 
 EXAMPLES:
 "office meeting tomorrow for 15 people" → {"occasion":"house_party","servings":15,"constraints":{},"explicit_items":[],"exclusions_from_rules":[],"source":"in_app_text"}
+
+"move night for 10 in 10000" → {"occasion":"movie_night","servings":10,"constraints":{"budget_inr":10000},"explicit_items":[],"exclusions_from_rules":[],"source":"in_app_text"}
 
 "shaadi ki shopping karna hai" → {"occasion":"house_party","servings":50,"constraints":{"budget_inr":5000},"explicit_items":[],"exclusions_from_rules":[],"source":"in_app_text"}
 
