@@ -1,7 +1,5 @@
-// Mission graph (§5.2): occasions → need-slots. Slot ids are
-// "<occasion>.<slot>" and must match Product.need_slots for the fixed
-// occasions. recipe_dynamic generates one required slot per extracted
-// ingredient, matched by name/category search.
+// Mission graph (§5.2): occasions → need-slots with quantity rules.
+// Each slot defines category, quantity per person, and minimum quantity.
 import type { MissionSpec, Product } from '../types';
 
 export const REQUIRED_WEIGHT = 1.0;
@@ -17,6 +15,12 @@ export interface Slot {
   /** True for recipe/explicit-item slots the user named directly (warn-rule
    *  products are allowed here; fixed-occasion slots gate them out). */
   explicit: boolean;
+  /** Target product category */
+  category?: string;
+  /** Quantity per person (used to scale with servings) */
+  qty_per_person: number;
+  /** Minimum quantity regardless of servings */
+  min_qty: number;
   /** Whether a product is a candidate for this slot. */
   matches: (product: Product) => boolean;
 }
@@ -24,60 +28,63 @@ export interface Slot {
 interface SlotDef {
   slot: string;
   required: boolean;
+  category: string;
+  qty_per_person: number;
+  min_qty: number;
 }
 
-// The fixed occasions, in slot order. `*` in §5.2 = required.
+// Enhanced occasion definitions with quantity rules for proper scaling
 const OCCASIONS: Record<string, SlotDef[]> = {
   movie_night: [
-    { slot: 'snack_main', required: true },
-    { slot: 'beverage', required: true },
-    { slot: 'snack_secondary', required: false },
-    { slot: 'dessert', required: false },
-    { slot: 'disposables', required: false },
+    { slot: 'snack_main', required: true, category: 'chips', qty_per_person: 0.5, min_qty: 2 },
+    { slot: 'beverage', required: true, category: 'soft_drink', qty_per_person: 1, min_qty: 2 },
+    { slot: 'snack_secondary', required: false, category: 'namkeen', qty_per_person: 0.3, min_qty: 1 },
+    { slot: 'dessert', required: false, category: 'ice_cream', qty_per_person: 0.3, min_qty: 1 },
+    { slot: 'disposables', required: false, category: 'disposables', qty_per_person: 1, min_qty: 1 },
   ],
   house_party: [
-    { slot: 'snack_main', required: true },
-    { slot: 'snack_secondary', required: true },
-    { slot: 'beverage', required: true },
-    { slot: 'disposables', required: true },
-    { slot: 'dessert', required: false },
-    { slot: 'ice', required: false },
+    { slot: 'snack_main', required: true, category: 'chips', qty_per_person: 0.3, min_qty: 3 },
+    { slot: 'snack_secondary', required: true, category: 'namkeen', qty_per_person: 0.3, min_qty: 3 },
+    { slot: 'beverage_main', required: true, category: 'soft_drink', qty_per_person: 1, min_qty: 4 },
+    { slot: 'beverage_second', required: true, category: 'juice', qty_per_person: 0.5, min_qty: 2 },
+    { slot: 'disposables', required: true, category: 'disposables', qty_per_person: 1, min_qty: 1 },
+    { slot: 'dessert', required: false, category: 'ice_cream', qty_per_person: 0.5, min_qty: 2 },
+    { slot: 'ice', required: false, category: 'ice', qty_per_person: 0.5, min_qty: 1 },
   ],
   breakfast_essentials: [
-    { slot: 'bread_or_base', required: true },
-    { slot: 'dairy', required: true },
-    { slot: 'spread', required: false },
-    { slot: 'fruit', required: false },
-    { slot: 'beverage_hot', required: false },
+    { slot: 'bread_or_base', required: true, category: 'bread', qty_per_person: 1, min_qty: 1 },
+    { slot: 'dairy', required: true, category: 'milk', qty_per_person: 1, min_qty: 1 },
+    { slot: 'spread', required: false, category: 'butter', qty_per_person: 0.5, min_qty: 1 },
+    { slot: 'fruit', required: false, category: 'fruit', qty_per_person: 0.5, min_qty: 1 },
+    { slot: 'beverage_hot', required: false, category: 'tea', qty_per_person: 1, min_qty: 1 },
   ],
   fever_care: [
-    { slot: 'hydration', required: true },
-    { slot: 'thermometer', required: true },
-    { slot: 'tissues', required: true },
-    { slot: 'light_food', required: false },
-    { slot: 'sanitizer', required: false },
+    { slot: 'hydration', required: true, category: 'water', qty_per_person: 2, min_qty: 2 },
+    { slot: 'thermometer', required: true, category: 'thermometer', qty_per_person: 1, min_qty: 1 },
+    { slot: 'tissues', required: true, category: 'tissues', qty_per_person: 1, min_qty: 1 },
+    { slot: 'light_food', required: false, category: 'noodles', qty_per_person: 1, min_qty: 1 },
+    { slot: 'sanitizer', required: false, category: 'sanitizer', qty_per_person: 1, min_qty: 1 },
   ],
   exam_week: [
-    { slot: 'beverage_hot', required: true },
-    { slot: 'snack_main', required: true },
-    { slot: 'instant_food', required: false },
-    { slot: 'stationery', required: false },
+    { slot: 'beverage_hot', required: true, category: 'coffee', qty_per_person: 1, min_qty: 1 },
+    { slot: 'snack_main', required: true, category: 'biscuits', qty_per_person: 1, min_qty: 2 },
+    { slot: 'instant_food', required: false, category: 'noodles', qty_per_person: 1, min_qty: 1 },
+    { slot: 'snack_secondary', required: false, category: 'chocolate', qty_per_person: 0.5, min_qty: 1 },
   ],
   guest_dinner: [
-    { slot: 'staple_main', required: true },
-    { slot: 'vegetable', required: true },
-    { slot: 'dairy', required: true },
-    { slot: 'dessert', required: false },
-    { slot: 'beverage', required: false },
+    { slot: 'staple_main', required: true, category: 'rice', qty_per_person: 1, min_qty: 1 },
+    { slot: 'vegetable', required: true, category: 'vegetable', qty_per_person: 1, min_qty: 2 },
+    { slot: 'dairy', required: true, category: 'paneer', qty_per_person: 0.5, min_qty: 1 },
+    { slot: 'dessert', required: false, category: 'ice_cream', qty_per_person: 0.5, min_qty: 1 },
+    { slot: 'beverage', required: false, category: 'soft_drink', qty_per_person: 1, min_qty: 2 },
   ],
   birthday_celebration: [
-    { slot: 'cake', required: true },
-    { slot: 'snacks', required: true },
-    { slot: 'beverages', required: true },
-    { slot: 'disposables', required: true },
-    { slot: 'candles', required: false },
+    { slot: 'cake', required: true, category: 'cake', qty_per_person: 0.3, min_qty: 1 },
+    { slot: 'snacks', required: true, category: 'chips', qty_per_person: 0.5, min_qty: 3 },
+    { slot: 'beverages', required: true, category: 'soft_drink', qty_per_person: 1, min_qty: 4 },
+    { slot: 'disposables', required: true, category: 'disposables', qty_per_person: 1, min_qty: 1 },
+    { slot: 'candles', required: false, category: 'candles', qty_per_person: 0, min_qty: 1 },
   ],
-  // Note: 'restock' removed - falls through to explicit_items matching
 };
 
 export function isKnownOccasion(occasion: string): boolean {
@@ -184,7 +191,7 @@ function ingredientMatcher(ingredient: string): (p: Product) => boolean {
   };
 }
 
-/** Build the ordered slot list for a mission. */
+/** Build the ordered slot list for a mission with proper quantity scaling. */
 export function buildSlots(mission: MissionSpec): Slot[] {
   if (mission.occasion === 'recipe_dynamic') {
     return mission.explicit_items.map((ingredient) => ({
@@ -193,6 +200,9 @@ export function buildSlots(mission: MissionSpec): Slot[] {
       required: true,
       weight: REQUIRED_WEIGHT,
       explicit: true,
+      category: INGREDIENT_CATEGORY[norm(ingredient)],
+      qty_per_person: 1,
+      min_qty: 1,
       matches: ingredientMatcher(ingredient),
     }));
   }
@@ -207,6 +217,9 @@ export function buildSlots(mission: MissionSpec): Slot[] {
       required: true,
       weight: REQUIRED_WEIGHT,
       explicit: true,
+      category: undefined,
+      qty_per_person: 1,
+      min_qty: 1,
       matches: ingredientMatcher(item),
     }));
   }
@@ -219,7 +232,11 @@ export function buildSlots(mission: MissionSpec): Slot[] {
       required: def.required,
       weight: def.required ? REQUIRED_WEIGHT : OPTIONAL_WEIGHT,
       explicit: false,
-      matches: (p: Product) => p.need_slots.includes(id),
+      category: def.category,
+      qty_per_person: def.qty_per_person,
+      min_qty: def.min_qty,
+      // Match by category instead of need_slots for better coverage
+      matches: (p: Product) => p.category === def.category || p.need_slots?.includes(id),
     };
   });
 }

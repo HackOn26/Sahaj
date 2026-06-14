@@ -94,12 +94,12 @@ export function solve(input: SolveInput): DraftBasket {
   const productById = new Map(products.map((p) => [p.product_id, p]));
   const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, input.purchases);
 
-  const servings = mission.servings;
-  const qtyFor = (category: string): number => {
-    if (servings === undefined) return 1;
-    const baseQty = Math.ceil(servings / input.servingSizeFor(category));
-    // Apply occasion multiplier for parties, weddings, etc.
-    return Math.max(1, Math.ceil(baseQty * input.occasionMultiplier));
+  const servings = mission.servings ?? 1;
+  
+  // Calculate quantity based on slot rules: max(min_qty, ceil(servings * qty_per_person))
+  const qtyForSlot = (slot: Slot): number => {
+    const scaledQty = Math.ceil(servings * slot.qty_per_person);
+    return Math.max(slot.min_qty, scaledQty);
   };
 
   const warnOk = (p: Product, slot: Slot): boolean => {
@@ -121,7 +121,7 @@ export function solve(input: SolveInput): DraftBasket {
     // Pantry diff: if a candidate is already well stocked, you have this.
     const covered = slotCandidates.find((p) => {
       const st = pantryBySku.get(p.product_id);
-      return st !== undefined && st.p_stockout_next_cycle < 0.2 && st.est_stock_units >= qtyFor(p.category);
+      return st !== undefined && st.p_stockout_next_cycle < 0.2 && st.est_stock_units >= qtyForSlot(slot);
     });
     if (covered) {
       const st = pantryBySku.get(covered.product_id);
@@ -158,7 +158,7 @@ export function solve(input: SolveInput): DraftBasket {
     solvedLines.push({
       slot,
       product: chosen,
-      qty: qtyFor(chosen.category),
+      qty: qtyForSlot(slot),
       utility: utility(chosen, slot, timesBought(chosen.product_id), now, input.occasionMultiplier),
       candidates: slotCandidates,
       warnReason: warnReasonById.get(chosen.product_id),
