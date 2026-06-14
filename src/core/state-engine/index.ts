@@ -4,6 +4,7 @@ export {
   computePantryState,
   DELIVERY_CYCLE_DAYS,
   ewma,
+  gapObservations,
   MIN_OBSERVATIONS,
   type HouseholdPantryInput,
   type PantryInput,
@@ -24,3 +25,5 @@ export {
   type TripItem,
   type TripOptions,
 } from './forecast';
+export { reorderPolicy, type ReorderPolicy, type ReorderOptions } from './reorder';
+export { detectShift, type ConsumptionShift, type ShiftDirection } from './anomaly';
