@@ -38,6 +38,7 @@ import { EngineSteps } from './EngineSteps';
 import { CapabilityStrip } from './CapabilityStrip';
 import { MonthBudgetCard } from './MonthBudgetCard';
 import { EmptyState } from './ui/empty-state';
+import { BasketChatWidget } from './BasketChatWidget';
 
 type Catalog = Map<string, ProductLite>;
 const ASSEMBLY_KEY = 'sahaj_assembly_ms';
@@ -708,6 +709,9 @@ export function DraftBasket() {
           </button>
         </div>
       )}
+
+      {/* Persistent intent chat widget */}
+      {hasLines && <BasketChatWidget onBasketUpdate={() => void load()} />}
     </div>
   );
 }
