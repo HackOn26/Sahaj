@@ -34,7 +34,30 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => Pro
         // Wait for basket to refresh
         await onBasketUpdate();
         
-        const responseText = `Updated basket (${result.draft.lines.length} items)`;
+        // Generate smart response based on mission context
+        let responseText = '';
+        const mission = result.draft.mission;
+        
+        if (mission?.occasion && mission.occasion !== 'routine') {
+          // Show occasion-based response
+          const occasions: Record<string, string> = {
+            'movie_night': '🎬 Movie night',
+            'dinner_party': '🍽️ Dinner party',
+            'picnic': '🧺 Picnic',
+            'festival': '🎉 Festival',
+            'birthday_party': '🎂 Birthday party',
+            'game_night': '🎮 Game night'
+          };
+          const occasionLabel = occasions[mission.occasion] || mission.occasion;
+          responseText = `${occasionLabel} basket updated! ${result.draft.lines.length} items`;
+        } else if (mission?.explicit_items && mission.explicit_items.length > 0) {
+          // Show what items were requested
+          const itemNames = mission.explicit_items.slice(0, 3).map(i => i.name).join(', ');
+          const more = mission.explicit_items.length > 3 ? ` +${mission.explicit_items.length - 3} more` : '';
+          responseText = `Added ${itemNames}${more}. Total: ${result.draft.lines.length} items`;
+        } else {
+          responseText = `Basket updated (${result.draft.lines.length} items)`;
+        }
         
         const sahajMsg: Message = {
           from: 'sahaj',
