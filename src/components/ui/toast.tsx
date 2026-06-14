@@ -25,20 +25,26 @@ function ToastItem({ toast, onDismiss }: ToastProps) {
   }, [toast, onDismiss]);
 
   const bgColor = {
-    success: 'bg-green-500',
-    error: 'bg-red-500',
-    info: 'bg-blue-500',
+    success: 'bg-black',
+    error: 'bg-[#FF3000]',
+    info: 'bg-black',
+  }[toast.type];
+
+  const borderColor = {
+    success: 'border-black',
+    error: 'border-[#FF3000]',
+    info: 'border-black',
   }[toast.type];
 
   return (
     <div
-      className={`${bgColor} text-white px-4 py-3 rounded-lg shadow-lg flex items-center justify-between gap-3 min-w-[300px] animate-slide-up`}
+      className={`${bgColor} ${borderColor} border-2 text-white px-6 py-4 flex items-center justify-between gap-4 min-w-[320px] animate-slide-up`}
     >
-      <div className="flex items-center gap-2">
-        {toast.type === 'success' && <Check size={16} aria-hidden />}
-        {toast.type === 'error' && <X size={16} aria-hidden />}
-        {toast.type === 'info' && <Info size={16} aria-hidden />}
-        <span className="text-sm font-medium">{toast.message}</span>
+      <div className="flex items-center gap-3">
+        {toast.type === 'success' && <Check size={18} aria-hidden strokeWidth={2.5} />}
+        {toast.type === 'error' && <X size={18} aria-hidden strokeWidth={2.5} />}
+        {toast.type === 'info' && <Info size={18} aria-hidden strokeWidth={2.5} />}
+        <span className="text-sm font-bold uppercase tracking-wide">{toast.message}</span>
       </div>
       <button
         onClick={(e) => {
@@ -46,7 +52,7 @@ function ToastItem({ toast, onDismiss }: ToastProps) {
           e.stopPropagation();
           onDismiss(toast.id);
         }}
-        className="hover:opacity-80 transition-opacity"
+        className="hover:opacity-70 transition-opacity"
         aria-label="Dismiss"
       >
         <X size={16} />

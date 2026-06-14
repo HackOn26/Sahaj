@@ -10,14 +10,14 @@ const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HT
       <select
         ref={ref}
         className={cn(
-          'h-9 w-full appearance-none rounded-md border border-input bg-background px-3 pr-8 text-sm transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+          'h-11 w-full appearance-none border-2 border-black bg-white px-4 pr-10 text-[15px] transition-all duration-150 focus-visible:outline-none focus-visible:border-[#FF3000] focus-visible:shadow-[inset_0_-4px_0_#FF3000] disabled:cursor-not-allowed disabled:opacity-40 disabled:bg-[#F2F2F2]',
           className,
         )}
         {...props}
       >
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
     </div>
   ),
 );
