@@ -156,7 +156,7 @@ export const api = {
     });
     const data = await res.json();
     if (!res.ok) return { ok: false, error: typeof data?.error === 'string' ? data.error : `update → ${res.status}` };
-    return { ok: true, draft: data as DraftBasket };
+    return { ok: true, draft: data.draft as DraftBasket };
   },
   getHousehold: () =>
     getJson<{ profile: HouseholdProfile; pantry: PantryState[]; rules: FeedbackRule[] }>('/api/household'),
