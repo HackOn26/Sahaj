@@ -344,7 +344,7 @@ export function SettingsEditor() {
       </div>
 
       {/* Feedback */}
-      <Section title="Tell Sahaj about a past order">
+      <Section title="Tell Swift about a past order">
         <textarea
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}

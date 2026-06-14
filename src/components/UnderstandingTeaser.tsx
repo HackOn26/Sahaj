@@ -39,7 +39,7 @@ export function UnderstandingTeaser() {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Sahaj understands you</span>
+          <span className="text-sm font-semibold">Swift understands you</span>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-text)' }}>
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: 'var(--brand)' }} />

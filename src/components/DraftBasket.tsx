@@ -360,7 +360,7 @@ export function DraftBasket() {
             <div className="swiss-card">
               <div className="t-h3">Shopping, inverted</div>
               <p className="mt-2 t-body t-muted leading-relaxed">
-                A typical quick-commerce trip is 20–30 minutes of searching and comparing (illustrative). Sahaj builds
+                A typical quick-commerce trip is 20–30 minutes of searching and comparing (illustrative). Swift builds
                 the basket from your household and what&apos;s running low — you review and confirm in one tap.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -486,7 +486,7 @@ export function DraftBasket() {
               </div>
             )}
 
-            {/* How Sahaj thinks — name the engine steps with live numbers */}
+            {/* How Swift thinks — name the engine steps with live numbers */}
             <EngineSteps
               draft={draft}
               suggestionCount={suggestions.length}

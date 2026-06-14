@@ -1,6 +1,6 @@
 'use client';
 
-// MindShowcase — the flagship visualisation of Sahaj's understanding engine.
+// MindShowcase — the flagship visualisation of Swift's understanding engine.
 // It makes the heavy machinery legible: the household's identity, an 8-axis
 // psychological profile, the trust/relevance ledger, and a LIVE "watch it think"
 // panel where a tap reshapes the model in front of you. Everything is read from
@@ -115,7 +115,7 @@ export function MindShowcase() {
           </span>
           Live · updates as you act
         </div>
-        <h2 className="mt-2 t-h1">Sahaj reads the human behind the basket</h2>
+        <h2 className="mt-2 t-h1">Swift reads the human behind the basket</h2>
         <p className="mt-1.5 max-w-xl t-body t-muted">
           Not what to sell you — <span className="font-semibold text-foreground">who you are</span>. A live model built only from how you
           actually shop, and how you react inside the app.

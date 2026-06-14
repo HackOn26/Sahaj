@@ -1,6 +1,6 @@
 'use client';
 
-// Phase 5 — what Sahaj currently believes you have at home. Real pantry-twin
+// Phase 5 — what Swift currently believes you have at home. Real pantry-twin
 // data from GET /api/household: estimated stock, stockout risk, and how
 // confident the rate estimate is. "Mark as finished" feeds the state engine.
 import { useCallback, useEffect, useState } from 'react';

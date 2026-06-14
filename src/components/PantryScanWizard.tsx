@@ -84,7 +84,7 @@ export function PantryScanWizard() {
       <div>
         <h1 className="t-h1">What&apos;s in your kitchen?</h1>
         <p className="mt-1 t-body t-muted">
-          A quick tap for each — Sahaj uses this to build your first basket. Skip anything you&apos;re
+          A quick tap for each — Swift uses this to build your first basket. Skip anything you&apos;re
           unsure of.
         </p>
       </div>

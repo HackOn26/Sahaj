@@ -7,12 +7,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-black text-white border-black hover:bg-[#FF3000] hover:border-[#FF3000]',
-        outline: 'border-black bg-white text-black hover:bg-black hover:text-white',
-        secondary: 'bg-[#F2F2F2] text-black border-transparent hover:bg-black hover:text-white hover:border-black',
-        ghost: 'border-transparent hover:bg-[#F2F2F2] hover:text-black',
-        link: 'border-transparent text-black underline-offset-4 hover:underline hover:text-[#FF3000]',
-        destructive: 'bg-[#FF3000] text-white border-[#FF3000] hover:bg-[#E02A00] hover:border-[#E02A00]',
+        default: 'bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8] hover:border-[#1D4ED8]',
+        outline: 'border-[#CBD5E1] bg-white text-[#1E293B] hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB]',
+        secondary: 'bg-[#F1F5F9] text-[#1E293B] border-transparent hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB]',
+        ghost: 'border-transparent hover:bg-[#F1F5F9] hover:text-[#1E293B]',
+        link: 'border-transparent text-[#1E293B] underline-offset-4 hover:underline hover:text-[#2563EB]',
+        destructive: 'bg-[#DC2626] text-white border-[#DC2626] hover:bg-[#B91C1C] hover:border-[#B91C1C]',
       },
       size: {
         default: 'h-11 px-6 py-3',

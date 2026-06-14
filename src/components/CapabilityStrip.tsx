@@ -1,4 +1,4 @@
-// A classy, minimal "what Sahaj does" strip — shown on the basket empty state
+// A classy, minimal "what Swift does" strip — shown on the basket empty state
 // so a first-time viewer can see the breadth of the engine before any basket
 // exists. Real capabilities only, no fabricated metrics.
 import { Boxes, CalendarClock, Coins, ShieldCheck, Sparkles, Users } from 'lucide-react';
@@ -47,7 +47,7 @@ export function CapabilityStrip() {
     <div className="swiss-card">
       <div className="flex items-center gap-2">
         <Sparkles className="h-4 w-4" style={{ color: 'var(--brand)' }} aria-hidden />
-        <div className="t-h3">What Sahaj does for you</div>
+        <div className="t-h3">What Swift does for you</div>
       </div>
       <p className="mt-1 t-small t-muted">The intelligence behind every basket — running quietly in the background.</p>
       <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

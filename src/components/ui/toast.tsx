@@ -25,15 +25,15 @@ function ToastItem({ toast, onDismiss }: ToastProps) {
   }, [toast, onDismiss]);
 
   const bgColor = {
-    success: 'bg-black',
-    error: 'bg-[#FF3000]',
-    info: 'bg-black',
+    success: 'bg-[#1E293B]',
+    error: 'bg-[#DC2626]',
+    info: 'bg-[#2563EB]',
   }[toast.type];
 
   const borderColor = {
-    success: 'border-black',
-    error: 'border-[#FF3000]',
-    info: 'border-black',
+    success: 'border-[#1E293B]',
+    error: 'border-[#DC2626]',
+    info: 'border-[#2563EB]',
   }[toast.type];
 
   return (
