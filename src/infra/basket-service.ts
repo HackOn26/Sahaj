@@ -258,7 +258,7 @@ export async function addLine(
         constraints: { dietary: profile.diet, budget_inr: profile.monthly_budget_hint },
         explicit_items: [],
         exclusions_from_rules: [],
-        source: 'browse',
+        source: 'in_app_text',
       },
       lines: [],
       have_already: [],
