@@ -31,46 +31,20 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => Pro
       });
       
       if (result.ok && result.draft) {
-        console.log('[BasketChat] Intent successful, refreshing basket...');
+        console.log('[BasketChat] Intent successful, reloading page...');
         
-        // Small delay to ensure server has saved the state
-        await new Promise(resolve => setTimeout(resolve, 100));
-        
-        // Wait for basket to refresh
-        await onBasketUpdate();
-        console.log('[BasketChat] Basket refreshed');
-        
-        // Generate smart response based on mission context
-        let responseText = '';
-        const mission = result.draft.mission;
-        
-        if (mission?.occasion && mission.occasion !== 'routine') {
-          // Show occasion-based response
-          const occasions: Record<string, string> = {
-            'movie_night': '🎬 Movie night',
-            'dinner_party': '🍽️ Dinner party',
-            'picnic': '🧺 Picnic',
-            'festival': '🎉 Festival',
-            'birthday_party': '🎂 Birthday party',
-            'game_night': '🎮 Game night'
-          };
-          const occasionLabel = occasions[mission.occasion] || mission.occasion;
-          responseText = `${occasionLabel} basket updated! ${result.draft.lines.length} items`;
-        } else if (mission?.explicit_items && mission.explicit_items.length > 0) {
-          // Show what items were requested
-          const itemNames = mission.explicit_items.slice(0, 3).map(i => i.name).join(', ');
-          const more = mission.explicit_items.length > 3 ? ` +${mission.explicit_items.length - 3} more` : '';
-          responseText = `Added ${itemNames}${more}. Total: ${result.draft.lines.length} items`;
-        } else {
-          responseText = `Basket updated (${result.draft.lines.length} items)`;
-        }
-        
+        // Show success message first
+        const responseText = `✓ Basket updated! Refreshing...`;
         const sahajMsg: Message = {
           from: 'sahaj',
           text: responseText,
           timestamp: new Date()
         };
         setMessages(prev => [...prev, sahajMsg]);
+        
+        // Reload the page to show updated basket
+        await new Promise(resolve => setTimeout(resolve, 500));
+        window.location.reload();
       } else if (result.parseFailed) {
         const errorMsg: Message = {
           from: 'sahaj',
