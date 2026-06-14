@@ -89,11 +89,13 @@ export async function priceLookup(repos: Repositories): Promise<(id: string) => 
  * - Quantity conflicts: Preserves existing quantity
  * - Budget constraints: Recomputed after merge
  * - Empty incoming draft: Returns existing unchanged
+ * - Smart editing: Preserves manually added items when re-solving intent
  */
 export async function mergeIntoActiveDraft(
   repos: Repositories,
   householdId: string,
   incoming: DraftBasket,
+  options?: { replaceSource?: 'intent' | 'digest' | 'ghar' },
 ): Promise<DraftBasket> {
   const existing = await repos.drafts.get(householdId);
   
@@ -107,19 +109,28 @@ export async function mergeIntoActiveDraft(
     return existing;
   }
   
-  const existingIds = new Set(existing.lines.map((l) => l.product_id));
+  // SMART EDITING: If replaceSource specified, remove old items from that source
+  // and keep items from other sources (e.g., manual browse additions)
+  let baseLines = existing.lines;
+  if (options?.replaceSource) {
+    const sourceToReplace = options.replaceSource;
+    // Keep items NOT from the source being replaced
+    baseLines = existing.lines.filter(l => l.item_source !== sourceToReplace);
+  }
+  
+  const existingIds = new Set(baseLines.map((l) => l.product_id));
   
   // Edge case 3: Duplicate prevention - only add new products
   // If same product exists, preserve the existing one (with its source and quantity)
   const freshLines = incoming.lines.filter((l) => !existingIds.has(l.product_id));
   
   // Edge case 4: All items already exist - keep existing untouched
-  if (freshLines.length === 0) {
+  if (freshLines.length === 0 && !options?.replaceSource) {
     return existing;
   }
   
-  // Merge: existing items first (preserves their sources), then new items
-  const mergedLines = [...existing.lines, ...freshLines];
+  // Merge: base items first (preserves their sources), then new items
+  const mergedLines = [...baseLines, ...freshLines];
   const priceOf = await priceLookup(repos);
   
   // Edge case 5: Budget recalculation after merge
