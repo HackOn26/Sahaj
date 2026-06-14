@@ -45,7 +45,7 @@ export class BedrockLlmClient implements LlmClient {
   }
 
   async parseMission(text: string): Promise<MissionSpec | ParseFailed> {
-    const systemPrompt = `You are an intent parser for Sahaj, an Indian quick-commerce shopping assistant.
+    const systemPrompt = `You are an intent parser for Swift, an Indian quick-commerce shopping assistant.
 Parse user messages (Hinglish/English/Hindi) into structured shopping missions.
 Output ONLY valid JSON matching the MissionSpec schema. No markdown, no explanation.
 

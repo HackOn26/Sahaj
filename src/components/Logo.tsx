@@ -1,5 +1,5 @@
-// Sahaj wordmark — a fresh-leaf mark in the brand green + the wordmark.
-// "Sahaj" (सहज) = effortless / natural, so the leaf reads on-brand for groceries.
+// Swift wordmark — a lightning-bolt mark in Electric Royal + the wordmark.
+// The bolt reads on-brand for speed: groceries in seconds, not minutes.
 import { cn } from '@/lib/utils';
 
 interface LogoProps {
@@ -20,23 +20,16 @@ export function Logo({ className, markOnly = false, size = 28 }: LogoProps) {
         aria-hidden
         className="shrink-0"
       >
-        <rect width="28" height="28" rx="8" fill="#F0573A" />
-        {/* leaf */}
+        <rect width="28" height="28" rx="8" fill="#2563EB" />
+        {/* lightning bolt — speed */}
         <path
-          d="M14 6.2c4.8 2.7 5.7 8.5 0 14.6-5.7-6.1-4.8-11.9 0-14.6Z"
+          d="M16 3.5 L8 16 h4.2 L12 24.5 L20 12 h-4.2 z"
           fill="#FFFFFF"
-        />
-        {/* vein */}
-        <path
-          d="M14 8.6v10"
-          stroke="#F0573A"
-          strokeWidth="1.2"
-          strokeLinecap="round"
         />
       </svg>
       {!markOnly && (
         <span className="text-[20px] font-bold leading-none tracking-tight text-foreground">
-          Sahaj
+          Swift
         </span>
       )}
     </span>

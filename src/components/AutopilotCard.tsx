@@ -69,7 +69,7 @@ export function AutopilotCard() {
 
       <p className="mt-3 t-small t-muted">
         A category only graduates to auto-fill once your buying there is regular enough to predict. You approve
-        every move — Sahaj never changes your settings on its own.
+        every move — Swift never changes your settings on its own.
       </p>
 
       {error && <p className="mt-3 t-small text-destructive">Could not load autopilot trust.</p>}

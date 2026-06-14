@@ -1,6 +1,6 @@
 'use client';
 
-// "How Sahaj thinks" — a compact, collapsible explainability panel that names
+// "How Swift thinks" — a compact, collapsible explainability panel that names
 // the deterministic engine steps in plain language and ties each to the live
 // numbers already on the draft. The point is to make the invisible pipeline
 // (pantry twin → Bayesian forecast → budget-true solver → co-purchase) legible

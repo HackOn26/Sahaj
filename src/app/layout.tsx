@@ -6,7 +6,7 @@ import { Logo } from '@/components/Logo';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sahaj — effortless groceries',
+  title: 'Swift — groceries in seconds',
   description: 'Push shopping for quick commerce — draft baskets that build themselves.',
 };
 
@@ -21,8 +21,8 @@ export default function RootLayout({
             {/* Wordmark */}
             <Link
               href="/"
-              className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3000] focus-visible:ring-offset-2"
-              aria-label="Sahaj home"
+              className="flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+              aria-label="Swift home"
             >
               <Logo />
             </Link>

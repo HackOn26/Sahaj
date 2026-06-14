@@ -45,29 +45,29 @@
      Objectivity over subjectivity. Grid as law. Typography as interface.
      Pure black/white/red. Zero decoration. Maximum clarity. */
 
-  /* Softened, warm quick-commerce palette (kept the friend's energy, calmer) */
+  /* YC Modern — Electric Royal: high-trust technical-infrastructure palette */
   --swiss-white: #FFFFFF;
-  --swiss-black: #1F1D1B;
-  --swiss-red: #F0573A;       /* friendly warm coral, not the hot #FF3000 */
-  --swiss-muted: #F2F0EB;
+  --swiss-black: #1E293B;     /* slate ink, not pure black */
+  --swiss-red: #2563EB;       /* electric royal — the trust accent (was coral) */
+  --swiss-muted: #EEF2F7;
 
-  /* Backgrounds — warm, soft */
+  /* Backgrounds — off-white canvas: calm, premium, low glare */
   --bg-primary: #FFFFFF;
-  --bg-secondary: #F7F5F1;
-  --bg-tertiary: #EEEBE4;
-  --bg-overlay: rgba(31, 29, 27, 0.04);
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --bg-overlay: rgba(37, 99, 235, 0.05);
 
-  /* Text — warm near-black, not pure black */
-  --text-primary: #1F1D1B;
-  --text-secondary: #56524C;
-  --text-tertiary: #8C867E;
+  /* Text — slate: high-contrast without clinical pure black */
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
   --text-inverse: #FFFFFF;
 
-  /* Borders — soft, not hard black lines */
-  --border-default: #E6E2DB;
-  --border-strong: #D6D1C8;
-  --border-subtle: #EDEAE3;
-  --border-muted: #DAD5CC;
+  /* Borders — cool slate hairlines */
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-subtle: #EEF2F7;
+  --border-muted: #E2E8F0;
 
   /* Status — colour-coded again (success is GREEN, not black) */
   --status-success-bg: #E9F6EF;
@@ -86,16 +86,16 @@
   --status-info-text: #2B5A9E;
   --status-info-border: #CBDCF0;
 
-  /* Brand accent — friendly warm coral for CTAs & emphasis */
-  --accent-amazon: #F0573A;
-  --accent-amazon-hover: #DC4226;
+  /* Brand accent — Electric Royal for high-intent CTAs & emphasis */
+  --accent-amazon: #2563EB;
+  --accent-amazon-hover: #1D4ED8;
   --accent-amazon-text: #FFFFFF;
 
-  /* Brand = warm coral (energetic but not aggressive) */
-  --brand: #F0573A;
-  --brand-hover: #DC4226;
-  --brand-soft: #FFF1EC;
-  --brand-text: #C7401F;
+  /* Brand = Electric Royal (#2563EB) — reserved for 10-second conversion triggers */
+  --brand: #2563EB;
+  --brand-hover: #1D4ED8;
+  --brand-soft: #E0E7FF;       /* muted indigo for passive / faded elements */
+  --brand-text: #1D4ED8;
 
   /* Typography — Grotesque Sans-Serif */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Arial', sans-serif;
@@ -126,30 +126,30 @@
   --shadow-lg: 0 14px 36px rgba(31, 29, 27, 0.10);
 
   /* Legacy Compatibility (shadcn tokens) */
-  --background: #F7F5F1;
-  --foreground: #1F1D1B;
+  --background: #F8FAFC;
+  --foreground: #1E293B;
   --card: #FFFFFF;
-  --card-foreground: #1F1D1B;
+  --card-foreground: #1E293B;
   --popover: #FFFFFF;
-  --popover-foreground: #1F1D1B;
-  --primary: #1F1D1B;
+  --popover-foreground: #1E293B;
+  --primary: #2563EB;
   --primary-foreground: #FFFFFF;
-  --secondary: #F2F0EB;
-  --secondary-foreground: #1F1D1B;
-  --muted: #F2F0EB;
-  --muted-foreground: #8C867E;
-  --accent: #FFF1EC;
-  --accent-foreground: #C7401F;
-  --destructive: #CB3A2B;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #1E293B;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #E0E7FF;
+  --accent-foreground: #1D4ED8;
+  --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --destructive-soft: #FCEEEC;
+  --destructive-soft: #FEF2F2;
   --success: #137A4B;
   --success-soft: #E9F6EF;
   --warning: #8A5A00;
   --warning-soft: #FFF6E8;
-  --border: #E6E2DB;
-  --input: #E6E2DB;
-  --ring: #F0573A;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2563EB;
 
   --radius: 12px;
 }
