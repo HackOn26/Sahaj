@@ -880,6 +880,8 @@ function CheckPill({ label }: { label: string }) {
 
 function TotalsBreakdown({ draft }: { draft: Draft }) {
   const t = draft.totals;
+  if (!t) return null; // Safe guard against undefined totals
+  
   const row = (label: string, value: number, strong = false) => (
     <div className="flex items-center justify-between py-0.5">
       <span className={strong ? 't-body' : 't-small t-muted'}>{label}</span>
