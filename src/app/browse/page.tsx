@@ -181,14 +181,14 @@ export default function BrowsePage() {
             <Search
               size={16}
               aria-hidden
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Search ${products.length.toLocaleString()}+ products...`}
-              className="w-full rounded-lg border border-border bg-card py-2.5 pl-9 pr-10 text-sm outline-none transition-colors focus:border-foreground/40"
+              className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-10 text-sm outline-none transition-colors focus:border-foreground/40"
             />
             {search && (
               <button

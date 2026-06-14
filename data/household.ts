@@ -52,18 +52,66 @@ export const DEMO_HOUSEHOLD: HouseholdProfile = {
     soft_drink: 'low',
   },
   autopilot: {
+    // Essentials - high frequency items (auto-add)
     milk: 'prefill',
-    atta: 'prefill',
     bread: 'prefill',
-    detergent: 'prefill',
+    atta: 'prefill',
     rice: 'prefill',
-    // Perishables start cautious — the household likes to eyeball fresh items.
-    // Earned autopilot can graduate these once the cadence proves regular.
+    oil: 'prefill',
+    eggs: 'prefill',
+    butter: 'prefill',
+    // Perishables start cautious (suggest) — the household eyeballs fresh items.
+    // Earned autopilot graduates these to auto-fill once the cadence proves
+    // regular (curd + vegetable demo this on /insights).
     curd: 'suggest',
+
+    // Regular items - medium frequency (auto-add)
+    cheese: 'prefill',
+    paneer: 'prefill',
+    spread: 'prefill',
+    coffee: 'prefill',
+    tea: 'prefill',
+    detergent: 'prefill',
+    soap: 'prefill',
+    toothpaste: 'prefill',
+    shampoo: 'prefill',
+    
+    // Snacks - preference based (suggest)
+    chips: 'suggest',
+    namkeen: 'suggest',
+    biscuits: 'suggest',
+    chocolate: 'suggest',
+    popcorn: 'suggest',
+    dryfruit: 'suggest',
+    
+    // Beverages - preference based (suggest)
+    soft_drink: 'suggest',
+    juice: 'suggest',
+    water: 'suggest',
+    
+    // Packaged food - occasional (suggest)
+    noodles: 'suggest',
+    pasta: 'suggest',
+    soup: 'suggest',
+    ice_cream: 'suggest',
+    dessert: 'suggest',
+    
+    // Fresh produce - varies greatly (suggest)
+    fruit: 'suggest',
     vegetable: 'suggest',
-    coffee: 'suggest',
-    chips: 'off',
-    namkeen: 'off',
+    
+    // Cleaning - regular but varies (prefill)
+    sanitizer: 'prefill',
+    handwash: 'prefill',
+    cleaner: 'prefill',
+    tissues: 'prefill',
+    
+    // Other items (suggest)
+    disposables: 'suggest',
+    ice: 'suggest',
+    thermometer: 'suggest',
+    ors: 'suggest',
+    stationery: 'suggest',
   },
   society_mode: false,
 };

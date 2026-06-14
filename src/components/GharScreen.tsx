@@ -58,11 +58,31 @@ export function GharScreen() {
     try {
       const result = await api.postWhatsapp(message);
       if (result.ok && result.draft) {
-        const lines = result.draft.lines.map((l) => ({
-          name: catalog?.get(l.product_id)?.name ?? l.product_id,
-          tag: l.source_tag,
-        }));
-        setBubbles((b) => [...b, { from: 'sahaj', text: 'Updated your draft basket:', lines }]);
+        // Capture so the narrowing survives into the setBubbles closures below.
+        const totalLines = result.draft.lines.length;
+        // Get only newly added items (items tagged "from Ghar group")
+        const newItems = result.draft.lines
+          .filter((l) => l.source_tag?.includes('Ghar') || l.from_group)
+          .map((l) => ({
+            name: catalog?.get(l.product_id)?.name ?? l.product_id,
+            tag: l.source_tag,
+          }));
+        
+        if (newItems.length > 0) {
+          const itemText = newItems.length === 1 
+            ? `Added ${newItems[0]?.name}` 
+            : `Added ${newItems.length} items`;
+          setBubbles((b) => [...b, { 
+            from: 'sahaj', 
+            text: `${itemText} to basket. Total: ${totalLines} items`,
+            lines: newItems 
+          }]);
+        } else {
+          setBubbles((b) => [...b, { 
+            from: 'sahaj', 
+            text: `Basket updated. Total: ${totalLines} items`
+          }]);
+        }
       } else if (result.parseFailed) {
         setBubbles((b) => [...b, { from: 'sahaj', text: result.parseFailed?.clarify ?? 'Could not parse that.' }]);
       }
@@ -91,10 +111,41 @@ export function GharScreen() {
       {/* Conversation */}
       <div className="flex min-h-[280px] flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm">
         {bubbles.length === 0 && (
-          <p className="t-body t-muted leading-relaxed">
-            Try typing <span className="font-medium text-foreground">doodh khatam</span> — Sahaj adds milk to your
-            draft, tagged from the group.
-          </p>
+          <div className="flex flex-col gap-4">
+            <p className="t-body t-muted leading-relaxed">
+              Your family can request items here. Try these examples:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button 
+                onClick={() => send('doodh khatam')} 
+                disabled={busy}
+                className="btn-secondary text-xs"
+              >
+                doodh khatam
+              </button>
+              <button 
+                onClick={() => send('atta chahiye')} 
+                disabled={busy}
+                className="btn-secondary text-xs"
+              >
+                atta chahiye
+              </button>
+              <button 
+                onClick={() => send('add bread')} 
+                disabled={busy}
+                className="btn-secondary text-xs"
+              >
+                add bread
+              </button>
+              <button 
+                onClick={() => send('chips lelo')} 
+                disabled={busy}
+                className="btn-secondary text-xs"
+              >
+                chips lelo
+              </button>
+            </div>
+          </div>
         )}
         {bubbles.map((b, i) => (
           <div key={i} className={`flex ${b.from === 'you' ? 'justify-end' : 'justify-start'}`}>
@@ -123,33 +174,36 @@ export function GharScreen() {
       </div>
 
       {/* Composer */}
-      <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+      <div className="flex gap-2">
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') void send(text);
+            if (e.key === 'Enter' && !busy && text.trim()) void send(text);
           }}
-          placeholder="Message the group…"
+          placeholder="Type a message... (e.g., 'add milk', 'chips khatam')"
+          disabled={busy}
           className="min-w-0 flex-1"
         />
-        <button onClick={() => send('doodh khatam')} disabled={busy} className="btn-secondary whitespace-nowrap">
-          doodh khatam
-        </button>
         <button
           onClick={() => send(text)}
           disabled={busy || !text.trim()}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-[13px] font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50"
+          style={{ background: 'var(--brand)', color: '#0F1111' }}
         >
-          <Send className="h-3.5 w-3.5" aria-hidden />
+          <Send className="h-4 w-4" aria-hidden />
           Send
         </button>
       </div>
 
-      <Link href="/" className="text-center text-[13px] font-medium" style={{ color: 'var(--brand)' }}>
-        View draft basket
-      </Link>
+      {/* Link to basket */}
+      <div className="flex items-center justify-between rounded-lg border border-dashed border-border bg-secondary px-4 py-3">
+        <span className="t-small t-muted">Items added here go to your basket</span>
+        <Link href="/" className="btn-secondary text-xs">
+          View basket →
+        </Link>
+      </div>
     </div>
   );
 }

@@ -51,6 +51,7 @@ export function PantryScreen() {
   const [reorderMap, setReorderMap] = useState<Map<string, ReorderEntry>>(new Map());
   const [packFitMap, setPackFitMap] = useState<Map<string, PackFitEntry>>(new Map());
   const [busy, setBusy] = useState<string | null>(null);
+  const [adding, setAdding] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -97,6 +98,19 @@ export function PantryScreen() {
       setError(err instanceof Error ? err.message : 'failed');
     } finally {
       setBusy(null);
+    }
+  };
+
+  const addToBasket = async (sku: string) => {
+    setAdding(sku);
+    try {
+      await api.addItem(sku);
+      setError(null);
+      // Show success briefly
+      setTimeout(() => setAdding(null), 1000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'failed to add');
+      setAdding(null);
     }
   };
 
@@ -244,13 +258,26 @@ export function PantryScreen() {
                         {confident ? 'High confidence' : 'Learning'} ·{' '}
                         {Math.round(s.p_stockout_next_cycle * 100)}% stockout risk
                       </span>
-                      <button
-                        onClick={() => markEmpty(s.sku)}
-                        disabled={busy === s.sku}
-                        className="shrink-0 rounded text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
-                      >
-                        {busy === s.sku ? 'Saving…' : 'Mark as finished'}
-                      </button>
+                      <div className="flex shrink-0 gap-2">
+                        <button
+                          onClick={() => addToBasket(s.sku)}
+                          disabled={adding === s.sku}
+                          className="rounded px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50"
+                          style={{
+                            background: adding === s.sku ? 'var(--success-bg)' : 'var(--brand)',
+                            color: adding === s.sku ? 'var(--success-text)' : '#0F1111',
+                          }}
+                        >
+                          {adding === s.sku ? '✓ Added' : '+ Basket'}
+                        </button>
+                        <button
+                          onClick={() => markEmpty(s.sku)}
+                          disabled={busy === s.sku}
+                          className="shrink-0 rounded text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                        >
+                          {busy === s.sku ? 'Saving…' : 'Mark as finished'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
