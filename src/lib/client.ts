@@ -127,6 +127,27 @@ export interface TripForecast {
   items: TripItemView[];
 }
 
+export interface RecipeView {
+  id: string;
+  name: string;
+  cuisine: string;
+  serves: number;
+  ingredients: string[];
+  hero: string;
+}
+
+export interface AutopilotTrust {
+  category: string;
+  observations: number;
+  regularity: number;
+  coverage: number;
+  trust: number;
+  current_level: 'off' | 'suggest' | 'prefill';
+  recommended_level: 'off' | 'suggest' | 'prefill';
+  status: 'promote' | 'demote' | 'hold';
+  rationale: string;
+}
+
 export const api = {
   getCatalog: () => getJson<ProductLite[]>('/api/catalog'),
   getDigest: () => getJson<DraftBasket | null>('/api/digest'),
@@ -179,6 +200,12 @@ export const api = {
   getSuggestions: () => getJson<{ suggestions: SuggestionLine[] }>('/api/basket/suggestions'),
   getTrip: () => getJson<TripForecast>('/api/trip'),
   getIntelligence: () => getJson<IntelligenceReport>('/api/intelligence'),
+  getRecipes: () => getJson<{ recipes: RecipeView[] }>('/api/recipes'),
+  cookRecipe: (recipeId: string, servings?: number) =>
+    postJson<DraftBasket>('/api/recipe/cook', { recipe_id: recipeId, servings }),
+  getAutopilot: () => getJson<{ trust: AutopilotTrust[] }>('/api/autopilot'),
+  graduateAutopilot: (category: string, level: 'off' | 'suggest' | 'prefill') =>
+    postJson<{ category: string; level: string }>('/api/autopilot/graduate', { category, level }),
   markEmpty: (productId: string) =>
     postJson<{ ok: boolean }>('/api/pantry/mark-empty', { product_id: productId }),
   putHousehold: async (profile: HouseholdProfile): Promise<HouseholdProfile> => {

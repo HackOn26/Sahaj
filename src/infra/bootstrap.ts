@@ -1,24 +1,29 @@
-// Boots the in-memory repositories from the seed (CLAUDE.md §8). Reads the
-// generated data/seed.json when present; otherwise builds the deterministic
-// seed in memory so the app runs with zero setup. The pantry is derived from
-// purchase history by the state engine — wired in M2.
+// Boots the repositories. State is persisted to a disk-backed JSON store
+// (data/.runtime/db.json) so households, orders, purchase history and pantry
+// survive restarts — new households "stick" and confirmed orders accumulate.
+// The catalog (large, read-only) is loaded from the seed each boot, not stored.
+// On first boot the durable store is seeded from data/seed.json, including a
+// generated order history per household. The same repo interfaces get a
+// Postgres/AWS implementation later.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Repositories } from '@/core/repos';
 import { SeedFile, type SeedFile as SeedFileType } from '@/core/types';
 import { seedNow } from '@/core/time';
 import { buildSeed } from '../../data/build-seed';
+import { buildSeededOrders } from '../../data/orders';
 import { recomputePantry } from './pantry-service';
+import { MemoryCatalogRepo } from './memory/repos';
+import { JsonDb, type DbData } from './disk/json-db';
 import {
-  MemoryCatalogRepo,
-  MemoryDraftRepo,
-  MemoryHouseholdRepo,
-  MemoryOrderRepo,
-  MemoryPantryRepo,
-  MemoryPurchaseEventRepo,
-  MemoryRuleRepo,
-  MemorySkipEventRepo,
-} from './memory/repos';
+  DiskDraftRepo,
+  DiskHouseholdRepo,
+  DiskOrderRepo,
+  DiskPantryRepo,
+  DiskPurchaseEventRepo,
+  DiskRuleRepo,
+  DiskSkipEventRepo,
+} from './disk/repos';
 
 function loadSeed(): SeedFileType {
   try {
@@ -32,25 +37,43 @@ function loadSeed(): SeedFileType {
   }
 }
 
+const DB_PATH = join(process.cwd(), 'data', '.runtime', 'db.json');
+
 export async function createRepositories(): Promise<Repositories> {
   const seed = loadSeed();
-  const households = new MemoryHouseholdRepo();
-  for (const h of seed.households) await households.put(h);
+
+  // Load the durable store, or seed it on first boot.
+  let db = await JsonDb.load(DB_PATH);
+  if (!db) {
+    const data: DbData = {
+      households: seed.households,
+      pantry: [],
+      rules: [],
+      orders: buildSeededOrders(seed.order_history, seed.products),
+      drafts: [],
+      purchases: seed.order_history,
+      skips: [],
+    };
+    db = new JsonDb(DB_PATH, data);
+    await db.save();
+  }
 
   const repos: Repositories = {
-    households,
+    households: new DiskHouseholdRepo(db),
     catalog: new MemoryCatalogRepo(seed.products),
-    pantry: new MemoryPantryRepo(),
-    rules: new MemoryRuleRepo(),
-    orders: new MemoryOrderRepo(),
-    drafts: new MemoryDraftRepo(),
-    purchases: new MemoryPurchaseEventRepo(seed.order_history),
-    skips: new MemorySkipEventRepo(),
+    pantry: new DiskPantryRepo(db),
+    rules: new DiskRuleRepo(db),
+    orders: new DiskOrderRepo(db),
+    drafts: new DiskDraftRepo(db),
+    purchases: new DiskPurchaseEventRepo(db),
+    skips: new DiskSkipEventRepo(db),
   };
 
-  // Derive the pantry twin from purchase history for every seeded household.
+  // Pantry is derived: recompute the twin from the persisted purchase history
+  // for every household on boot (cheap + deterministic; keeps it consistent
+  // with any purchases added since last run).
   const now = seedNow();
-  for (const h of seed.households) {
+  for (const h of db.data.households) {
     await recomputePantry(repos, h.household_id, now);
   }
 

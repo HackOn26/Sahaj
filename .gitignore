@@ -6,3 +6,6 @@ next-env.d.ts
 .DS_Store
 .env*.local
 data/seed.json
+
+# Disk-backed runtime store (durable household/order/pantry state)
+data/.runtime/

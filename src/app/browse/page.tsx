@@ -2,22 +2,26 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Check, Search, ShoppingCart, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Check, ChefHat, Loader2, Plus, Search, ShoppingCart, X } from 'lucide-react';
 import { api } from '@/lib/client';
 import type { ProductLite } from '@/lib/client';
 import { searchProducts } from '@/core/search';
+import { searchRecipes } from '../../../data/recipes';
 import { ProductImage } from '@/components/ProductImage';
 import { useToast, ToastContainer } from '@/components/ui/toast';
 import { ProductGridSkeleton, CategoryPillsSkeleton, SearchBarSkeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 
 export default function BrowsePage() {
+  const router = useRouter();
   const [products, setProducts] = useState<ProductLite[]>([]);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [adding, setAdding] = useState<string | null>(null);
+  const [cookingRecipe, setCookingRecipe] = useState<string | null>(null);
   const [basketCount, setBasketCount] = useState(0);
   const { toasts, success, error, dismissToast } = useToast();
 
@@ -85,6 +89,21 @@ export default function BrowsePage() {
 
     return Array.from(matches).slice(0, 5);
   }, [products, search]);
+
+  // Dish matches — typing a recipe name surfaces a "cook this" card whose
+  // ingredients resolve to real products via the deterministic solver.
+  const recipeMatches = useMemo(() => searchRecipes(debouncedSearch), [debouncedSearch]);
+
+  const cookRecipe = async (recipeId: string) => {
+    setCookingRecipe(recipeId);
+    try {
+      await api.cookRecipe(recipeId);
+      router.push('/');
+    } catch {
+      error('Could not build the recipe basket');
+      setCookingRecipe(null);
+    }
+  };
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -221,6 +240,65 @@ export default function BrowsePage() {
             })}
           </div>
         </div>
+
+        {/* Dish match — "cook this" card(s) when the query looks like a recipe */}
+        {recipeMatches.length > 0 && (
+          <div className="rounded-lg border border-border bg-card p-3.5 shadow-sm">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <ChefHat size={14} aria-hidden />
+              Cooking this? Add the ingredients in one tap.
+            </div>
+            <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
+              {recipeMatches.map((r) => {
+                const busy = cookingRecipe === r.id;
+                return (
+                  <div key={r.id} className="flex items-start gap-3 rounded-md border border-border/70 p-2.5">
+                    <ProductImage
+                      productId={r.id}
+                      category={r.hero}
+                      name={r.name}
+                      size={48}
+                      className="shrink-0 rounded-md"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-semibold">{r.name}</div>
+                      <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                        {r.cuisine} · serves {r.serves}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {r.ingredients.slice(0, 5).map((ing) => (
+                          <span key={ing} className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                            {ing}
+                          </span>
+                        ))}
+                        {r.ingredients.length > 5 && (
+                          <span className="px-1 py-0.5 text-[10px] text-muted-foreground">
+                            +{r.ingredients.length - 5}
+                          </span>
+                        )}
+                      </div>
+                      <button
+                        onClick={() => cookRecipe(r.id)}
+                        disabled={busy}
+                        className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-95 disabled:opacity-60"
+                      >
+                        {busy ? (
+                          <>
+                            <Loader2 size={12} className="animate-spin" aria-hidden /> Building…
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={12} aria-hidden /> Add ingredients
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Section Header */}
         {!debouncedSearch && selectedCategory === 'all' && (

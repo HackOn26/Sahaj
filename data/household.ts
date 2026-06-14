@@ -60,8 +60,11 @@ export const DEMO_HOUSEHOLD: HouseholdProfile = {
     oil: 'prefill',
     eggs: 'prefill',
     butter: 'prefill',
-    curd: 'prefill',
-    
+    // Perishables start cautious (suggest) — the household eyeballs fresh items.
+    // Earned autopilot graduates these to auto-fill once the cadence proves
+    // regular (curd + vegetable demo this on /insights).
+    curd: 'suggest',
+
     // Regular items - medium frequency (auto-add)
     cheese: 'prefill',
     paneer: 'prefill',

@@ -43820,7 +43820,7 @@
         "oil": "prefill",
         "eggs": "prefill",
         "butter": "prefill",
-        "curd": "prefill",
+        "curd": "suggest",
         "cheese": "prefill",
         "paneer": "prefill",
         "spread": "prefill",

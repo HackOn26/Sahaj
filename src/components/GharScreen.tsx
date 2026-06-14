@@ -58,6 +58,8 @@ export function GharScreen() {
     try {
       const result = await api.postWhatsapp(message);
       if (result.ok && result.draft) {
+        // Capture so the narrowing survives into the setBubbles closures below.
+        const totalLines = result.draft.lines.length;
         // Get only newly added items (items tagged "from Ghar group")
         const newItems = result.draft.lines
           .filter((l) => l.source_tag?.includes('Ghar') || l.from_group)
@@ -72,13 +74,13 @@ export function GharScreen() {
             : `Added ${newItems.length} items`;
           setBubbles((b) => [...b, { 
             from: 'sahaj', 
-            text: `${itemText} to basket. Total: ${result.draft.lines.length} items`,
+            text: `${itemText} to basket. Total: ${totalLines} items`,
             lines: newItems 
           }]);
         } else {
           setBubbles((b) => [...b, { 
             from: 'sahaj', 
-            text: `Basket updated. Total: ${result.draft.lines.length} items`
+            text: `Basket updated. Total: ${totalLines} items`
           }]);
         }
       } else if (result.parseFailed) {

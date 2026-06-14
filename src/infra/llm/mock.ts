@@ -189,7 +189,7 @@ export class MockLlmClient implements LlmClient {
         item = words.find(w => !['one', 'two', 'three', 'four', 'five', '1', '2', '3', '4', '5'].includes(w)) || '';
       } else if (t.includes('hatao')) {
         const before = t.split('hatao')[0]?.trim();
-        const words = before.split(/\s+/) || [];
+        const words = before?.split(/\s+/) || [];
         item = words[words.length - 1] || '';
       }
       
