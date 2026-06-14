@@ -76,7 +76,7 @@ export function DraftBasket() {
 
   // Split lines into confirmed (channel='add') and suggested (channel='suggest')
   const confirmedLines = useMemo(() => 
-    draft?.lines?.filter(line => line.channel !== 'suggest') || [], 
+    draft?.lines?.filter(line => (line.channel ?? 'add') !== 'suggest') || [], 
     [draft?.lines]
   );
   
@@ -153,6 +153,11 @@ export function DraftBasket() {
     const result = await api.updateQuantity(productId, qty);
     if (result.ok && result.draft) {
       setDraft(result.draft);
+    } else {
+      // If update fails, reload the draft to stay in sync
+      const current = await api.getDigest();
+      if (current) setDraft(current);
+      throw new Error(result.error || 'Failed to update quantity');
     }
   });
   
