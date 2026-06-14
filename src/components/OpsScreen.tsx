@@ -33,15 +33,35 @@ interface SocietyRow {
   saving: number;
 }
 
+// Each household sits in a served pincode — its "home area" — so the supply view
+// orients around the active household. The seeded personas are spread across the
+// areas; any other household falls back to a deterministic hash.
+const HOME_PINCODE: Record<string, string> = {
+  home_001: '560034',
+  home_priya: '560001',
+  home_verma: '560078',
+  home_arjun: '110001',
+  home_elders: '560034',
+};
+function homePincodeFor(householdId: string): string {
+  const fixed = HOME_PINCODE[householdId];
+  if (fixed) return fixed;
+  let h = 0;
+  for (const c of householdId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return PINCODES[h % PINCODES.length] ?? '560034';
+}
+
 export function OpsScreen() {
   const [forecasts, setForecasts] = useState<OpsForecast[]>([]);
   const [catalog, setCatalog] = useState<Map<string, ProductLite> | null>(null);
+  const [homePincode, setHomePincode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([api.getCatalog(), Promise.all(PINCODES.map((p) => api.getForecast(p)))])
-      .then(([products, fcs]) => {
+    Promise.all([api.getCatalog(), api.getHousehold(), Promise.all(PINCODES.map((p) => api.getForecast(p)))])
+      .then(([products, household, fcs]) => {
         setCatalog(new Map(products.map((p) => [p.product_id, p])));
+        setHomePincode(homePincodeFor(household.profile.household_id));
         setForecasts(fcs);
       })
       .catch((err) => setError(err instanceof Error ? err.message : 'failed to load'));
@@ -114,13 +134,23 @@ export function OpsScreen() {
       {/* Page header */}
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="t-h1">Ops — 48h demand</h1>
+          <h1 className="t-h1">Supply ops — 48h demand</h1>
           <SimulatedLabel note="mock forecast / projection" />
         </div>
         <p className="mt-1 t-body t-muted">
-          A forward demand signal per pincode × SKU with p10–p90 bands, plus rider- and
-          society-batching projections. Every figure is a deterministic mock — not a real metric.
+          The dark-store view, not your basket. It predicts the next 48 hours of demand across{' '}
+          <em>all</em> households in each area, so stores pre-stock the right SKUs and pool deliveries.
+          Numbers are the same whichever household you&apos;re signed in as — this is market demand, not
+          personal.
         </p>
+        {homePincode && (
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 t-small">
+            <span className="h-2 w-2 rounded-full" style={{ background: 'var(--brand)' }} aria-hidden />
+            <span className="text-muted-foreground">Your household&apos;s area:</span>
+            <span className="font-semibold tabular-nums text-foreground">{homePincode}</span>
+            <span className="text-muted-foreground">· highlighted below</span>
+          </div>
+        )}
       </div>
 
       {error && (
@@ -161,8 +191,15 @@ export function OpsScreen() {
                   <tr className="border-b border-border">
                     <th className="p-2 text-left font-medium text-muted-foreground">SKU</th>
                     {PINCODES.map((p) => (
-                      <th key={p} className="p-2 text-center font-medium tabular-nums text-muted-foreground">
+                      <th
+                        key={p}
+                        className={`p-2 text-center font-medium tabular-nums ${
+                          p === homePincode ? 'text-foreground' : 'text-muted-foreground'
+                        }`}
+                        style={p === homePincode ? { background: 'var(--brand-soft)' } : undefined}
+                      >
                         {p}
+                        {p === homePincode && <span className="ml-1" style={{ color: 'var(--brand)' }}>★</span>}
                       </th>
                     ))}
                   </tr>
@@ -237,8 +274,19 @@ export function OpsScreen() {
                 </thead>
                 <tbody>
                   {society.map((row) => (
-                    <tr key={row.pincode} className="border-b border-border last:border-0">
-                      <td className="p-2 tabular-nums text-foreground">{row.pincode}</td>
+                    <tr
+                      key={row.pincode}
+                      className="border-b border-border last:border-0"
+                      style={row.pincode === homePincode ? { background: 'var(--brand-soft)' } : undefined}
+                    >
+                      <td className="p-2 tabular-nums text-foreground">
+                        {row.pincode}
+                        {row.pincode === homePincode && (
+                          <span className="ml-1.5 text-[10px] font-semibold" style={{ color: 'var(--brand)' }}>
+                            YOUR AREA
+                          </span>
+                        )}
+                      </td>
                       <td className="p-2 text-right tabular-nums text-foreground">{row.pending}</td>
                       <td className="p-2 text-right tabular-nums text-foreground">{row.batchRoutes}</td>
                       <td className="p-2 text-right font-medium tabular-nums text-success">

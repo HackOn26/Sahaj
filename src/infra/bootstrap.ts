@@ -18,12 +18,14 @@ import { JsonDb, type DbData } from './disk/json-db';
 import {
   DiskDraftRepo,
   DiskHouseholdRepo,
+  DiskInteractionEventRepo,
   DiskOrderRepo,
   DiskPantryRepo,
   DiskPurchaseEventRepo,
   DiskRuleRepo,
   DiskSkipEventRepo,
 } from './disk/repos';
+import type { InteractionEvent } from '@/core/types';
 
 function loadSeed(): SeedFileType {
   try {
@@ -45,6 +47,17 @@ export async function createRepositories(): Promise<Repositories> {
   // Load the durable store, or seed it on first boot.
   let db = await JsonDb.load(DB_PATH);
   if (!db) {
+    // Seed the interaction stream from the routine purchase history (each past
+    // buy = a digest-sourced "add"), so the behavioural signals have a baseline
+    // to react against from the first boot.
+    const seededInteractions: InteractionEvent[] = seed.order_history.map((e) => ({
+      household_id: e.household_id,
+      kind: 'add',
+      product_id: e.product_id,
+      category: e.category,
+      source: 'digest',
+      at: e.purchased_at,
+    }));
     const data: DbData = {
       households: seed.households,
       pantry: [],
@@ -53,6 +66,7 @@ export async function createRepositories(): Promise<Repositories> {
       drafts: [],
       purchases: seed.order_history,
       skips: [],
+      interactions: seededInteractions,
     };
     db = new JsonDb(DB_PATH, data);
     await db.save();
@@ -67,6 +81,7 @@ export async function createRepositories(): Promise<Repositories> {
     drafts: new DiskDraftRepo(db),
     purchases: new DiskPurchaseEventRepo(db),
     skips: new DiskSkipEventRepo(db),
+    interactions: new DiskInteractionEventRepo(db),
   };
 
   // Pantry is derived: recompute the twin from the persisted purchase history

@@ -326,6 +326,26 @@ export const SkipEvent = z.object({
 });
 export type SkipEvent = z.infer<typeof SkipEvent>;
 
+/**
+ * A single in-app reaction. This is the event-sourced stream the behavioural
+ * signals are derived from — so the system's "understanding" of a household
+ * updates as the user actually acts in the app, not just when they buy. Cheap,
+ * append-only; the materialised HouseholdSignals are a derived projection.
+ */
+export const InteractionKind = z.enum(['view', 'add', 'remove', 'skip', 'swap', 'confirm']);
+export type InteractionKind = z.infer<typeof InteractionKind>;
+
+export const InteractionEvent = z.object({
+  household_id: z.string(),
+  kind: InteractionKind,
+  product_id: z.string().optional(),
+  category: z.string().optional(),
+  /** Where the reaction happened: 'browse' | 'feed' | 'digest' | 'intent' | 'ghar' | … */
+  source: z.string().optional(),
+  at: ISODate,
+});
+export type InteractionEvent = z.infer<typeof InteractionEvent>;
+
 /** Returned by the LLM parse layer when input cannot be turned into a spec. */
 export const ParseFailed = z.object({
   kind: z.literal('parse_failed'),
