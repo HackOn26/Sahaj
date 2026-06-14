@@ -19,6 +19,26 @@ function firstNumberAfter(text: string, word: string): number | undefined {
   return m && m[1] ? Number(m[1]) : undefined;
 }
 
+function extractQuantity(text: string): number {
+  // Look for numbers followed by packet/packets/pcs/pieces etc
+  const qtyMatch = text.match(/(\d+)\s*(?:packet|packets|pcs|pieces|units|kg|packs?)/i);
+  if (qtyMatch && qtyMatch[1]) return Number(qtyMatch[1]);
+  
+  // Look for standalone numbers at the start
+  const numMatch = text.match(/^(\d+)\s/);
+  if (numMatch && numMatch[1]) return Number(numMatch[1]);
+  
+  // Look for number anywhere in text
+  const anyNum = text.match(/\b(\d+)\b/);
+  if (anyNum && anyNum[1]) {
+    const num = Number(anyNum[1]);
+    // Only use if it's a reasonable quantity (not a year or large number)
+    if (num > 0 && num <= 20) return num;
+  }
+  
+  return 1; // Default to 1
+}
+
 export class MockLlmClient implements LlmClient {
   async parseMission(text: string): Promise<MissionSpec | ParseFailed> {
     const t = norm(text);
@@ -56,6 +76,7 @@ export class MockLlmClient implements LlmClient {
     if (t.includes('doodh khatam') || t.includes('doodh khatm') || t.includes('milk')) {
       return {
         occasion: 'restock',
+        servings: extractQuantity(t),
         constraints: { dietary: [] },
         explicit_items: ['milk'],
         exclusions_from_rules: [],
@@ -67,6 +88,7 @@ export class MockLlmClient implements LlmClient {
     if (t.includes('atta') || t.includes('flour')) {
       return {
         occasion: 'restock',
+        servings: extractQuantity(t),
         constraints: { dietary: [] },
         explicit_items: ['atta'],
         exclusions_from_rules: [],
@@ -77,6 +99,7 @@ export class MockLlmClient implements LlmClient {
     if (t.includes('bread') || t.includes('pav')) {
       return {
         occasion: 'restock',
+        servings: extractQuantity(t),
         constraints: { dietary: [] },
         explicit_items: ['bread'],
         exclusions_from_rules: [],
@@ -87,6 +110,7 @@ export class MockLlmClient implements LlmClient {
     if (t.includes('chips') || t.includes('namkeen')) {
       return {
         occasion: 'restock',
+        servings: extractQuantity(t),
         constraints: { dietary: [] },
         explicit_items: ['chips'],
         exclusions_from_rules: [],
@@ -97,6 +121,7 @@ export class MockLlmClient implements LlmClient {
     if (t.includes('rice') || t.includes('chawal')) {
       return {
         occasion: 'restock',
+        servings: extractQuantity(t),
         constraints: { dietary: [] },
         explicit_items: ['rice'],
         exclusions_from_rules: [],
@@ -112,6 +137,7 @@ export class MockLlmClient implements LlmClient {
         if (item) {
           return {
             occasion: 'restock',
+            servings: extractQuantity(t),
             constraints: { dietary: [] },
             explicit_items: [item],
             exclusions_from_rules: [],
@@ -130,6 +156,7 @@ export class MockLlmClient implements LlmClient {
         if (item) {
           return {
             occasion: 'restock',
+            servings: extractQuantity(t),
             constraints: { dietary: [] },
             explicit_items: [item],
             exclusions_from_rules: [],
