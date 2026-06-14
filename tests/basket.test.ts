@@ -122,9 +122,11 @@ describe('confirm is the only order path (invariant #1)', () => {
 
   it('refuses to confirm an empty basket', async () => {
     const repos = await freshRepos();
-    await generateDigest(repos, HID, NOW);
-    await removeLine(repos, HID, MILK, NOW);
-    await removeLine(repos, HID, BREAD, NOW);
+    const draft = await generateDigest(repos, HID, NOW);
+    // Clear every line so the basket is genuinely empty (digest size may vary).
+    for (const line of draft.lines) {
+      await removeLine(repos, HID, line.product_id, NOW);
+    }
     await expect(confirmDraft(repos, HID, NOW)).rejects.toThrow();
   });
 });

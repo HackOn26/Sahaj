@@ -43942,7 +43942,8 @@
         "oil": "medium",
         "detergent": "medium",
         "curd": "medium",
-        "paneer": "low",
+        "vegetable": "medium",
+        "paneer": "medium",
         "chips": "low",
         "soft_drink": "low",
         "popcorn": "low"
@@ -43952,7 +43953,10 @@
         "atta": "prefill",
         "rice": "prefill",
         "oil": "prefill",
-        "detergent": "prefill"
+        "detergent": "prefill",
+        "curd": "prefill",
+        "vegetable": "suggest",
+        "paneer": "suggest"
       },
       "society_mode": true,
       "name": "The Vermas"
@@ -44016,16 +44020,19 @@
         "milk": "high",
         "tea": "high",
         "atta": "high",
+        "curd": "medium",
         "toothpaste": "medium",
-        "curd": "low",
-        "ors": "low",
-        "tissues": "low"
+        "ors": "medium",
+        "tissues": "medium"
       },
       "autopilot": {
         "milk": "prefill",
         "tea": "prefill",
         "atta": "prefill",
-        "toothpaste": "prefill"
+        "curd": "prefill",
+        "toothpaste": "prefill",
+        "ors": "suggest",
+        "tissues": "suggest"
       },
       "society_mode": true,
       "name": "Dadi & Dada"
@@ -44055,6 +44062,13 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-coffee-nescafe-100g",
+      "pack_units": 1,
+      "category": "coffee",
+      "purchased_at": "2026-04-19T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 1,
       "category": "milk",
@@ -44062,16 +44076,23 @@
     },
     {
       "household_id": "home_001",
-      "product_id": "p-milk-amul-taaza-1l",
+      "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-04-22T00:00:00.000Z"
+      "category": "fruit",
+      "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
-      "product_id": "p-coffee-nescafe-100g",
+      "product_id": "p-butter-amul-100g",
       "pack_units": 1,
-      "category": "coffee",
+      "category": "butter",
+      "purchased_at": "2026-04-21T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
@@ -44086,6 +44107,13 @@
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-04-23T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
       "purchased_at": "2026-04-23T00:00:00.000Z"
     },
     {
@@ -44118,9 +44146,23 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-04-27T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
       "purchased_at": "2026-04-27T00:00:00.000Z"
     },
     {
@@ -44143,6 +44185,13 @@
       "pack_units": 2,
       "category": "curd",
       "purchased_at": "2026-04-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44174,10 +44223,31 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-vegetable-onion-1kg",
       "pack_units": 2,
       "category": "vegetable",
       "purchased_at": "2026-05-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-03T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-coffee-nescafe-100g",
+      "pack_units": 1,
+      "category": "coffee",
+      "purchased_at": "2026-05-03T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44198,6 +44268,13 @@
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-05-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
       "purchased_at": "2026-05-05T00:00:00.000Z"
     },
     {
@@ -44230,6 +44307,13 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
@@ -44240,6 +44324,13 @@
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-05-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
       "purchased_at": "2026-05-09T00:00:00.000Z"
     },
     {
@@ -44262,6 +44353,13 @@
       "pack_units": 2,
       "category": "rice",
       "purchased_at": "2026-05-10T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-11T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44293,13 +44391,6 @@
     },
     {
       "household_id": "home_001",
-      "product_id": "p-coffee-nescafe-100g",
-      "pack_units": 1,
-      "category": "coffee",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_001",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
@@ -44314,10 +44405,24 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-vegetable-potato-1kg",
       "pack_units": 2,
       "category": "vegetable",
       "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-15T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44338,6 +44443,20 @@
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-05-17T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-17T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-coffee-nescafe-100g",
+      "pack_units": 1,
+      "category": "coffee",
       "purchased_at": "2026-05-17T00:00:00.000Z"
     },
     {
@@ -44370,9 +44489,23 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-05-21T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
       "purchased_at": "2026-05-21T00:00:00.000Z"
     },
     {
@@ -44395,6 +44528,13 @@
       "pack_units": 2,
       "category": "vegetable",
       "purchased_at": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-23T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44426,6 +44566,20 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-27T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-vegetable-onion-1kg",
       "pack_units": 2,
       "category": "vegetable",
@@ -44461,6 +44615,13 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-29T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 1,
       "category": "milk",
@@ -44468,9 +44629,23 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-coffee-nescafe-100g",
+      "pack_units": 1,
+      "category": "coffee",
+      "purchased_at": "2026-05-31T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 1,
       "category": "milk",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
       "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
@@ -44489,6 +44664,13 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-06-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
@@ -44503,10 +44685,10 @@
     },
     {
       "household_id": "home_001",
-      "product_id": "p-coffee-nescafe-100g",
+      "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
-      "category": "coffee",
-      "purchased_at": "2026-06-03T00:00:00.000Z"
+      "category": "fruit",
+      "purchased_at": "2026-06-04T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44545,10 +44727,24 @@
     },
     {
       "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
       "purchased_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-06-08T00:00:00.000Z"
     },
     {
       "household_id": "home_001",
@@ -44576,6 +44772,13 @@
       "product_id": "p-bread-harvest-gold-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-06-10T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_001",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
       "purchased_at": "2026-06-10T00:00:00.000Z"
     },
     {
@@ -44622,30 +44825,23 @@
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-04-18T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-04-18T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-04-19T00:00:00.000Z"
+      "purchased_at": "2026-04-18T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
+      "pack_units": 1,
+      "category": "spread",
       "purchased_at": "2026-04-19T00:00:00.000Z"
     },
     {
@@ -44653,63 +44849,91 @@
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
+      "purchased_at": "2026-04-19T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
+      "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
-      "pack_units": 1,
-      "category": "spread",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-24T00:00:00.000Z"
+      "purchased_at": "2026-04-23T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-04-24T00:00:00.000Z"
+      "purchased_at": "2026-04-23T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-04-25T00:00:00.000Z"
+      "purchased_at": "2026-04-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
+      "pack_units": 1,
+      "category": "spread",
+      "purchased_at": "2026-04-27T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
@@ -44720,261 +44944,240 @@
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-butter-amul-100g",
-      "pack_units": 1,
-      "category": "butter",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
+      "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-04-30T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-04-30T00:00:00.000Z"
+      "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-04-30T00:00:00.000Z"
+      "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-05T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
       "pack_units": 1,
       "category": "spread",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-05-05T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-butter-amul-100g",
-      "pack_units": 1,
-      "category": "butter",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
-      "pack_units": 1,
-      "category": "spread",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-10T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-coffee-nescafe-100g",
       "pack_units": 1,
       "category": "coffee",
+      "purchased_at": "2026-05-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-05-11T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-12T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-05-12T00:00:00.000Z"
+      "purchased_at": "2026-05-11T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-butter-amul-100g",
-      "pack_units": 1,
-      "category": "butter",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
       "pack_units": 1,
       "category": "spread",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-13T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-18T00:00:00.000Z"
+      "purchased_at": "2026-05-14T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-05-18T00:00:00.000Z"
+      "purchased_at": "2026-05-14T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
+      "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-17T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-17T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-19T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
       "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
@@ -44982,104 +45185,118 @@
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
+      "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
+      "pack_units": 1,
+      "category": "spread",
       "purchased_at": "2026-05-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-24T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-coffee-nescafe-100g",
       "pack_units": 1,
       "category": "coffee",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-21T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-23T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-23T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-29T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-05-29T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
       "pack_units": 1,
       "category": "spread",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-29T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-butter-amul-100g",
-      "pack_units": 1,
-      "category": "butter",
       "purchased_at": "2026-05-29T00:00:00.000Z"
     },
     {
@@ -45087,55 +45304,34 @@
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
+      "product_id": "p-coffee-nescafe-100g",
       "pack_units": 1,
-      "category": "spread",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
+      "category": "coffee",
       "purchased_at": "2026-06-02T00:00:00.000Z"
     },
     {
@@ -45143,119 +45339,147 @@
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
+      "purchased_at": "2026-06-03T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-06-04T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-06-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-06-05T00:00:00.000Z"
+      "purchased_at": "2026-06-04T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-butter-amul-100g",
       "pack_units": 1,
       "category": "butter",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-coffee-nescafe-100g",
-      "pack_units": 1,
-      "category": "coffee",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-fruit-banana-6pc",
-      "pack_units": 1,
-      "category": "fruit",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-06-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_priya",
-      "product_id": "p-butter-amul-100g",
-      "pack_units": 1,
-      "category": "butter",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-spread-kissan-mixed-fruit-jam-500g",
       "pack_units": 1,
       "category": "spread",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-06T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-11T00:00:00.000Z"
+      "purchased_at": "2026-06-07T00:00:00.000Z"
     },
     {
       "household_id": "home_priya",
       "product_id": "p-fruit-banana-6pc",
       "pack_units": 1,
       "category": "fruit",
-      "purchased_at": "2026-06-11T00:00:00.000Z"
+      "purchased_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-06-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-butter-amul-100g",
+      "pack_units": 1,
+      "category": "butter",
+      "purchased_at": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-06-10T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_priya",
+      "product_id": "p-fruit-banana-6pc",
+      "pack_units": 1,
+      "category": "fruit",
+      "purchased_at": "2026-06-10T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-04-19T00:00:00.000Z"
+      "purchased_at": "2026-04-18T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
+      "pack_units": 1,
+      "category": "paneer",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
       "purchased_at": "2026-04-19T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
-      "pack_units": 1,
-      "category": "paneer",
-      "purchased_at": "2026-04-19T00:00:00.000Z"
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45280,66 +45504,94 @@
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
-      "pack_units": 2,
-      "category": "milk",
+      "product_id": "p-paneer-amul-200g",
+      "pack_units": 1,
+      "category": "paneer",
       "purchased_at": "2026-04-21T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-04-25T00:00:00.000Z"
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-04-25T00:00:00.000Z"
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
+      "product_id": "p-vegetable-onion-1kg",
       "pack_units": 2,
-      "category": "milk",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
+      "category": "vegetable",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
+      "product_id": "p-vegetable-tomato-1kg",
       "pack_units": 2,
-      "category": "curd",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
+      "category": "vegetable",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45374,13 +45626,20 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-04-29T00:00:00.000Z"
+      "purchased_at": "2026-04-28T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
+      "purchased_at": "2026-04-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
       "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
@@ -45388,35 +45647,91 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
+      "pack_units": 1,
+      "category": "paneer",
+      "purchased_at": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-04-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-paneer-amul-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-05-03T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "purchased_at": "2026-05-04T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45444,35 +45759,49 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-06T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-06T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-06T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-07T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-07T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45497,20 +45826,6 @@
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
-      "pack_units": 2,
-      "category": "milk",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
-      "pack_units": 2,
-      "category": "curd",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
       "product_id": "p-paneer-amul-200g",
       "pack_units": 1,
       "category": "paneer",
@@ -45518,17 +45833,24 @@
     },
     {
       "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-11T00:00:00.000Z"
+      "purchased_at": "2026-05-10T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-11T00:00:00.000Z"
+      "purchased_at": "2026-05-10T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45556,63 +45878,119 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-12T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
+      "purchased_at": "2026-05-14T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
+      "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-paneer-amul-200g",
+      "pack_units": 1,
+      "category": "paneer",
       "purchased_at": "2026-05-15T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-detergent-surf-excel-1kg",
       "pack_units": 1,
       "category": "detergent",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
+      "purchased_at": "2026-05-16T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-18T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-18T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-18T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45637,16 +46015,9 @@
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
+      "product_id": "p-vegetable-potato-1kg",
       "pack_units": 2,
-      "category": "milk",
-      "purchased_at": "2026-05-19T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
-      "pack_units": 2,
-      "category": "curd",
+      "category": "vegetable",
       "purchased_at": "2026-05-19T00:00:00.000Z"
     },
     {
@@ -45654,14 +46025,28 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
+      "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45675,35 +46060,56 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-23T00:00:00.000Z"
+      "purchased_at": "2026-05-22T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-23T00:00:00.000Z"
+      "purchased_at": "2026-05-22T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45731,34 +46137,55 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
+      "purchased_at": "2026-05-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
-      "pack_units": 2,
-      "category": "milk",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
-      "pack_units": 2,
-      "category": "curd",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
+      "purchased_at": "2026-05-26T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-paneer-amul-200g",
       "pack_units": 1,
       "category": "paneer",
+      "purchased_at": "2026-05-27T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
       "purchased_at": "2026-05-29T00:00:00.000Z"
     },
     {
@@ -45766,14 +46193,49 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-05-31T00:00:00.000Z"
+      "purchased_at": "2026-05-30T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-05-31T00:00:00.000Z"
+      "purchased_at": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
+      "pack_units": 1,
+      "category": "paneer",
+      "purchased_at": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45798,20 +46260,6 @@
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
-      "pack_units": 2,
-      "category": "milk",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
-      "pack_units": 2,
-      "category": "curd",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_verma",
       "product_id": "p-paneer-amul-200g",
       "pack_units": 1,
       "category": "paneer",
@@ -45822,35 +46270,70 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-06-04T00:00:00.000Z"
+      "purchased_at": "2026-06-03T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-06-04T00:00:00.000Z"
+      "purchased_at": "2026-06-03T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-potato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-03T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
       "category": "paneer",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-milk-amul-taaza-1l",
+      "pack_units": 2,
+      "category": "milk",
+      "purchased_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 2,
+      "category": "curd",
+      "purchased_at": "2026-06-07T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
@@ -45875,16 +46358,16 @@
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-milk-amul-taaza-1l",
-      "pack_units": 2,
-      "category": "milk",
+      "product_id": "p-paneer-amul-200g",
+      "pack_units": 1,
+      "category": "paneer",
       "purchased_at": "2026-06-08T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-curd-amul-400g",
+      "product_id": "p-vegetable-potato-1kg",
       "pack_units": 2,
-      "category": "curd",
+      "category": "vegetable",
       "purchased_at": "2026-06-08T00:00:00.000Z"
     },
     {
@@ -45913,42 +46396,49 @@
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
-      "product_id": "p-paneer-amul-200g",
-      "pack_units": 1,
-      "category": "paneer",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "product_id": "p-vegetable-onion-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_verma",
+      "product_id": "p-vegetable-tomato-1kg",
+      "pack_units": 2,
+      "category": "vegetable",
+      "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-milk-amul-taaza-1l",
       "pack_units": 2,
       "category": "milk",
-      "purchased_at": "2026-06-12T00:00:00.000Z"
+      "purchased_at": "2026-06-11T00:00:00.000Z"
     },
     {
       "household_id": "home_verma",
       "product_id": "p-curd-amul-400g",
       "pack_units": 2,
       "category": "curd",
-      "purchased_at": "2026-06-12T00:00:00.000Z"
+      "purchased_at": "2026-06-11T00:00:00.000Z"
     },
     {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
+      "household_id": "home_verma",
+      "product_id": "p-paneer-fresh-near-expiry-200g",
       "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-04-18T00:00:00.000Z"
+      "category": "paneer",
+      "purchased_at": "2026-06-11T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -45962,13 +46452,20 @@
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-19T00:00:00.000Z"
+      "purchased_at": "2026-04-18T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-04-19T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
       "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
@@ -45987,31 +46484,10 @@
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-tea-tata-gold-250g",
-      "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-04-24T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46025,14 +46501,28 @@
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-04-25T00:00:00.000Z"
+      "purchased_at": "2026-04-24T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46043,27 +46533,20 @@
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
+      "product_id": "p-tea-tata-gold-250g",
       "pack_units": 1,
-      "category": "milk",
+      "category": "tea",
       "purchased_at": "2026-04-27T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
-      "category": "namkeen",
+      "category": "bread",
       "purchased_at": "2026-04-29T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-04-30T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
       "product_id": "p-chips-lays-classic-90g",
       "pack_units": 1,
       "category": "chips",
@@ -46071,24 +46554,24 @@
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-bread-britannia-400g",
+      "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
-      "category": "bread",
+      "category": "milk",
       "purchased_at": "2026-04-30T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
+      "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
-      "category": "milk",
+      "category": "noodles",
       "purchased_at": "2026-05-01T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
       "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "category": "namkeen",
+      "purchased_at": "2026-05-02T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46096,68 +46579,61 @@
       "pack_units": 1,
       "category": "chips",
       "purchased_at": "2026-05-03T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-05-04T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-06T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-chips-lays-classic-90g",
+      "pack_units": 1,
+      "category": "chips",
+      "purchased_at": "2026-05-06T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-chips-lays-classic-90g",
+      "pack_units": 1,
+      "category": "chips",
+      "purchased_at": "2026-05-09T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-tea-tata-gold-250g",
       "pack_units": 1,
       "category": "tea",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-chips-lays-classic-90g",
-      "pack_units": 1,
-      "category": "chips",
-      "purchased_at": "2026-05-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-chips-lays-classic-90g",
-      "pack_units": 1,
-      "category": "chips",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
       "purchased_at": "2026-05-09T00:00:00.000Z"
     },
     {
@@ -46165,24 +46641,17 @@
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-10T00:00:00.000Z"
+      "purchased_at": "2026-05-09T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
-      "category": "namkeen",
+      "category": "noodles",
       "purchased_at": "2026-05-11T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-12T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
       "product_id": "p-chips-lays-classic-90g",
       "pack_units": 1,
       "category": "chips",
@@ -46193,56 +46662,42 @@
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-chips-lays-classic-90g",
-      "pack_units": 1,
-      "category": "chips",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-tea-tata-gold-250g",
-      "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-namkeen-haldiram-peanut-sev-200g",
       "pack_units": 1,
       "category": "namkeen",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-14T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
+      "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "category": "bread",
+      "purchased_at": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-chips-lays-classic-90g",
+      "pack_units": 1,
+      "category": "chips",
+      "purchased_at": "2026-05-15T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-05-18T00:00:00.000Z"
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46256,6 +46711,20 @@
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
+      "purchased_at": "2026-05-19T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
@@ -46274,27 +46743,13 @@
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
+      "product_id": "p-tea-tata-gold-250g",
       "pack_units": 1,
-      "category": "milk",
+      "category": "tea",
       "purchased_at": "2026-05-21T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-05-23T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-24T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
       "product_id": "p-chips-lays-classic-90g",
       "pack_units": 1,
       "category": "chips",
@@ -46305,21 +46760,28 @@
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
+      "purchased_at": "2026-05-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-05-26T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46327,83 +46789,69 @@
       "pack_units": 1,
       "category": "chips",
       "purchased_at": "2026-05-27T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-bread-britannia-400g",
+      "pack_units": 1,
+      "category": "bread",
+      "purchased_at": "2026-05-29T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-chips-lays-classic-90g",
+      "pack_units": 1,
+      "category": "chips",
+      "purchased_at": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-noodles-maggi-2min-280g",
+      "pack_units": 1,
+      "category": "noodles",
+      "purchased_at": "2026-05-31T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-milk-mother-dairy-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-chips-lays-classic-90g",
+      "pack_units": 1,
+      "category": "chips",
+      "purchased_at": "2026-06-02T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-tea-tata-gold-250g",
       "pack_units": 1,
       "category": "tea",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-chips-lays-classic-90g",
-      "pack_units": 1,
-      "category": "chips",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
+      "purchased_at": "2026-06-02T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
       "category": "bread",
-      "purchased_at": "2026-05-30T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-noodles-maggi-2min-280g",
-      "pack_units": 1,
-      "category": "noodles",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-chips-lays-classic-90g",
-      "pack_units": 1,
-      "category": "chips",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-milk-mother-dairy-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-06-04T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
-      "product_id": "p-bread-britannia-400g",
-      "pack_units": 1,
-      "category": "bread",
-      "purchased_at": "2026-06-04T00:00:00.000Z"
+      "purchased_at": "2026-06-03T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46424,14 +46872,21 @@
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
       "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
       "category": "noodles",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
+      "purchased_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_arjun",
+      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
+      "pack_units": 1,
+      "category": "namkeen",
+      "purchased_at": "2026-06-07T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46442,31 +46897,24 @@
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-tea-tata-gold-250g",
+      "product_id": "p-bread-britannia-400g",
       "pack_units": 1,
-      "category": "tea",
+      "category": "bread",
       "purchased_at": "2026-06-08T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-bread-britannia-400g",
+      "product_id": "p-noodles-maggi-2min-280g",
       "pack_units": 1,
-      "category": "bread",
+      "category": "noodles",
       "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
-      "product_id": "p-namkeen-haldiram-peanut-sev-200g",
-      "pack_units": 1,
-      "category": "namkeen",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_arjun",
       "product_id": "p-milk-mother-dairy-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_arjun",
@@ -46487,13 +46935,20 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-19T00:00:00.000Z"
+      "purchased_at": "2026-04-18T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
+      "purchased_at": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-ors-electral-200ml",
+      "pack_units": 1,
+      "category": "ors",
       "purchased_at": "2026-04-19T00:00:00.000Z"
     },
     {
@@ -46501,34 +46956,27 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-tea-tata-gold-250g",
-      "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-04-21T00:00:00.000Z"
+      "purchased_at": "2026-04-20T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-04-23T00:00:00.000Z"
+      "purchased_at": "2026-04-22T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-tissues-origami-100pull",
+      "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
-      "category": "tissues",
+      "category": "milk",
       "purchased_at": "2026-04-24T00:00:00.000Z"
     },
     {
@@ -46536,27 +46984,34 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-25T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-04-27T00:00:00.000Z"
+      "purchased_at": "2026-04-26T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
+      "purchased_at": "2026-04-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tissues-origami-100pull",
+      "pack_units": 1,
+      "category": "tissues",
       "purchased_at": "2026-04-27T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-ors-electral-200ml",
+      "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
-      "category": "ors",
+      "category": "milk",
       "purchased_at": "2026-04-28T00:00:00.000Z"
     },
     {
@@ -46564,34 +47019,27 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-04-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-01T00:00:00.000Z"
+      "purchased_at": "2026-04-30T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-03T00:00:00.000Z"
+      "purchased_at": "2026-05-02T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-tea-tata-gold-250g",
+      "product_id": "p-ors-electral-200ml",
       "pack_units": 1,
-      "category": "tea",
+      "category": "ors",
       "purchased_at": "2026-05-03T00:00:00.000Z"
     },
     {
@@ -46599,20 +47047,20 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-04T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-05T00:00:00.000Z"
+      "purchased_at": "2026-05-04T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-atta-aashirvaad-5kg",
+      "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
-      "category": "atta",
+      "category": "milk",
       "purchased_at": "2026-05-06T00:00:00.000Z"
     },
     {
@@ -46620,21 +47068,21 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-07T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-09T00:00:00.000Z"
+      "purchased_at": "2026-05-08T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
+      "purchased_at": "2026-05-08T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
@@ -46648,55 +47096,69 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-11T00:00:00.000Z"
+      "purchased_at": "2026-05-10T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-13T00:00:00.000Z"
+      "purchased_at": "2026-05-12T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-tea-tata-gold-250g",
-      "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-05-15T00:00:00.000Z"
+      "purchased_at": "2026-05-14T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-16T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-17T00:00:00.000Z"
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-atta-aashirvaad-5kg",
+      "pack_units": 1,
+      "category": "atta",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-toothpaste-colgate-100g",
+      "pack_units": 1,
+      "category": "toothpaste",
+      "purchased_at": "2026-05-16T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-ors-electral-200ml",
       "pack_units": 1,
       "category": "ors",
+      "purchased_at": "2026-05-17T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-milk-nandini-1l",
+      "pack_units": 1,
+      "category": "milk",
       "purchased_at": "2026-05-18T00:00:00.000Z"
     },
     {
@@ -46704,27 +47166,27 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-19T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-toothpaste-colgate-100g",
-      "pack_units": 1,
-      "category": "toothpaste",
-      "purchased_at": "2026-05-19T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-21T00:00:00.000Z"
+      "purchased_at": "2026-05-20T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
+      "purchased_at": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tissues-origami-100pull",
+      "pack_units": 1,
+      "category": "tissues",
       "purchased_at": "2026-05-21T00:00:00.000Z"
     },
     {
@@ -46732,13 +47194,20 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-23T00:00:00.000Z"
+      "purchased_at": "2026-05-22T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-tissues-origami-100pull",
+      "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
-      "category": "tissues",
+      "category": "milk",
+      "purchased_at": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 1,
+      "category": "curd",
       "purchased_at": "2026-05-24T00:00:00.000Z"
     },
     {
@@ -46746,48 +47215,34 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-26T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-milk-nandini-1l",
+      "pack_units": 1,
+      "category": "milk",
+      "purchased_at": "2026-05-28T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
-      "purchased_at": "2026-05-25T00:00:00.000Z"
+      "purchased_at": "2026-05-28T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
+      "purchased_at": "2026-05-30T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-tea-tata-gold-250g",
+      "product_id": "p-ors-electral-200ml",
       "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-05-27T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-curd-amul-400g",
-      "pack_units": 1,
-      "category": "curd",
-      "purchased_at": "2026-05-29T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
+      "category": "ors",
       "purchased_at": "2026-05-31T00:00:00.000Z"
     },
     {
@@ -46795,13 +47250,27 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-02T00:00:00.000Z"
+      "purchased_at": "2026-06-01T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
+      "purchased_at": "2026-06-01T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tissues-origami-100pull",
+      "pack_units": 1,
+      "category": "tissues",
       "purchased_at": "2026-06-02T00:00:00.000Z"
     },
     {
@@ -46809,13 +47278,27 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
+      "purchased_at": "2026-06-03T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
       "purchased_at": "2026-06-04T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-atta-aashirvaad-5kg",
+      "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
-      "category": "atta",
+      "category": "milk",
+      "purchased_at": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-curd-amul-400g",
+      "pack_units": 1,
+      "category": "curd",
       "purchased_at": "2026-06-05T00:00:00.000Z"
     },
     {
@@ -46823,20 +47306,13 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
+      "purchased_at": "2026-06-07T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
-      "product_id": "p-curd-amul-400g",
+      "product_id": "p-tea-tata-gold-250g",
       "pack_units": 1,
-      "category": "curd",
-      "purchased_at": "2026-06-06T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-ors-electral-200ml",
-      "pack_units": 1,
-      "category": "ors",
+      "category": "tea",
       "purchased_at": "2026-06-07T00:00:00.000Z"
     },
     {
@@ -46844,34 +47320,20 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-tea-tata-gold-250g",
-      "pack_units": 1,
-      "category": "tea",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-tissues-origami-100pull",
-      "pack_units": 1,
-      "category": "tissues",
-      "purchased_at": "2026-06-08T00:00:00.000Z"
-    },
-    {
-      "household_id": "home_elders",
-      "product_id": "p-milk-nandini-1l",
-      "pack_units": 1,
-      "category": "milk",
-      "purchased_at": "2026-06-10T00:00:00.000Z"
+      "purchased_at": "2026-06-09T00:00:00.000Z"
     },
     {
       "household_id": "home_elders",
       "product_id": "p-curd-amul-400g",
       "pack_units": 1,
       "category": "curd",
+      "purchased_at": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "household_id": "home_elders",
+      "product_id": "p-tea-tata-gold-250g",
+      "pack_units": 1,
+      "category": "tea",
       "purchased_at": "2026-06-10T00:00:00.000Z"
     },
     {
@@ -46879,7 +47341,7 @@
       "product_id": "p-milk-nandini-1l",
       "pack_units": 1,
       "category": "milk",
-      "purchased_at": "2026-06-12T00:00:00.000Z"
+      "purchased_at": "2026-06-11T00:00:00.000Z"
     }
   ]
 }

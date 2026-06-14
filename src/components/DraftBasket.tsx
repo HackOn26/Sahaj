@@ -275,11 +275,17 @@ export function DraftBasket() {
 
   // Smart picks — reorder-now items the model flags that aren't already in the
   // draft, plus at most one pack-fit tip. Derived from the intelligence report.
+  // De-duplicated against the "Don't forget" strip: a SKU the co-purchase engine
+  // already surfaces there is dropped here, so no product shows up twice (the
+  // warmer "you usually buy this with…" reasoning wins).
   const reorderReminders = useMemo(() => {
     if (!intelligence) return [];
     const inDraft = new Set(draft?.lines?.map((l) => l.product_id) ?? []);
-    return intelligence.reorder.filter((r) => r.reorder_now && !inDraft.has(r.product_id)).slice(0, 3);
-  }, [intelligence, draft]);
+    const inSuggestions = new Set(suggestions.map((s) => s.product_id));
+    return intelligence.reorder
+      .filter((r) => r.reorder_now && !inDraft.has(r.product_id) && !inSuggestions.has(r.product_id))
+      .slice(0, 3);
+  }, [intelligence, draft, suggestions]);
 
   const packTip = useMemo(() => {
     const first = intelligence?.pack_fit?.[0];
@@ -811,9 +817,11 @@ interface LineCardProps {
   disabled: boolean;
 }
 
+// `confidence` is a 0–1 score (same scale the engine emits everywhere else),
+// so the thresholds are on the 0–1 scale, not 0–100.
 function confidenceLabel(c: number): { label: string; color: string } {
-  if (c >= 80) return { label: 'High confidence', color: 'var(--status-success-text)' };
-  if (c >= 60) return { label: 'Medium confidence', color: 'var(--status-warning-text)' };
+  if (c >= 0.8) return { label: 'High confidence', color: 'var(--status-success-text)' };
+  if (c >= 0.6) return { label: 'Medium confidence', color: 'var(--status-warning-text)' };
   return { label: 'Low confidence', color: 'var(--status-danger-text)' };
 }
 

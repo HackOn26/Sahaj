@@ -14,7 +14,7 @@ import {
 } from '@/core/types';
 import { HttpError } from './http';
 import { solveMission, type SolveOptions } from './solver-service';
-import { priceLookup } from './basket-service';
+import { priceLookup, mergeIntoActiveDraft } from './basket-service';
 import { recomputeAggregates } from '@/core/basket';
 
 export interface IntentRequest {
@@ -229,29 +229,9 @@ export async function handleIntent(
     return { kind: 'parse_failed', reason: 'empty intent', clarify: 'Type a message or share a recipe photo.' };
   }
 
-  // Pass mission to solver - it will respect autopilot settings and mark items as suggestions
+  // Pass mission to solver - it respects autopilot settings and marks suggestions.
   const draft = await solveMission(repos, householdId, mission, now, options);
-  
-  // Merge with existing basket instead of replacing
-  const existingDraft = await repos.drafts.get(householdId);
-  if (existingDraft && existingDraft.lines.length > 0 && mission.occasion !== 'recipe_dynamic') {
-    // Preserve existing lines and add new ones
-    const existingProductIds = new Set(existingDraft.lines.map(l => l.product_id));
-    const newLines = draft.lines.filter(l => !existingProductIds.has(l.product_id));
-    
-    if (newLines.length > 0) {
-      const mergedLines = [...existingDraft.lines, ...newLines];
-      const priceOf = await priceLookup(repos);
-      const mergedDraft: DraftBasket = {
-        ...draft,
-        lines: mergedLines,
-        ...recomputeAggregates({ ...draft, lines: mergedLines }, priceOf)
-      };
-      await repos.drafts.put(mergedDraft);
-      return mergedDraft;
-    }
-  }
-  
-  await repos.drafts.put(draft);
-  return draft;
+  // The cart is global — merge the new items (typed intent, reel, or recipe) into
+  // the active cart instead of replacing it.
+  return mergeIntoActiveDraft(repos, householdId, draft);
 }
