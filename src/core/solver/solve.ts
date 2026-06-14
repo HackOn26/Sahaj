@@ -257,7 +257,9 @@ export function solve(input: SolveInput): DraftBasket {
       : baseWhy;
 
     // Check autopilot setting for explicit items
-    const autopilot = l.slot.explicit ? autopilotFor(profile, product.category) : 'prefill';
+    // BUT: for intent/ghar sources, bypass autopilot and add directly (user explicitly requested)
+    const isUserIntent = mission.source === 'in_app_text' || mission.source === 'voice' || mission.source === 'screenshot' || mission.source === 'whatsapp';
+    const autopilot = (l.slot.explicit && !isUserIntent) ? autopilotFor(profile, product.category) : 'prefill';
     const channel = autopilot === 'off' ? 'suggest' : (autopilot === 'suggest' && l.slot.explicit) ? 'suggest' : 'add';
 
     // Determine item source based on mission origin
