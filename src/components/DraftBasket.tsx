@@ -825,6 +825,55 @@ function confidenceLabel(c: number): { label: string; color: string } {
   return { label: 'Low confidence', color: 'var(--status-danger-text)' };
 }
 
+/**
+ * Source badge configuration for item origin tracking.
+ * Maps each source to its display properties (label, color, tooltip).
+ */
+function getSourceBadge(source?: string): { label: string; color: string; bg: string; tooltip: string } | null {
+  if (!source) return null;
+  
+  const badges: Record<string, { label: string; color: string; bg: string; tooltip: string }> = {
+    intent: {
+      label: 'From Intent',
+      color: '#7C3AED', // Purple
+      bg: '#F5F3FF',
+      tooltip: 'Added via natural language intent (e.g., "movie night for 6")'
+    },
+    browse: {
+      label: 'From Browse',
+      color: '#0891B2', // Cyan
+      bg: '#ECFEFF',
+      tooltip: 'Manually added by browsing the product catalog'
+    },
+    ghar: {
+      label: 'From Ghar',
+      color: '#EA580C', // Orange
+      bg: '#FFF7ED',
+      tooltip: 'Added from family WhatsApp group chat'
+    },
+    pantry: {
+      label: 'From Pantry',
+      color: '#059669', // Green
+      bg: '#ECFDF5',
+      tooltip: 'Added from your pantry restock suggestions'
+    },
+    manual: {
+      label: 'Added Manually',
+      color: '#6B7280', // Gray
+      bg: '#F9FAFB',
+      tooltip: 'Manually added to basket'
+    },
+    digest: {
+      label: 'From Digest',
+      color: '#DC2626', // Red
+      bg: '#FEF2F2',
+      tooltip: 'Auto-generated from your weekly digest'
+    },
+  };
+  
+  return badges[source] || null;
+}
+
 function LineCard({
   line,
   name,
@@ -864,12 +913,24 @@ function LineCard({
             <span className="shrink-0 text-base font-semibold tabular-nums">{rupees(productPrice * line.qty)}</span>
           </div>
 
-          {/* Confidence + best-before */}
+          {/* Confidence + source + best-before */}
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: conf.color }}>
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'currentColor' }} aria-hidden />
               {conf.label}
             </span>
+            {line.item_source && (() => {
+              const sourceBadge = getSourceBadge(line.item_source);
+              return sourceBadge ? (
+                <span
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium"
+                  style={{ color: sourceBadge.color, background: sourceBadge.bg }}
+                  title={sourceBadge.tooltip}
+                >
+                  {sourceBadge.label}
+                </span>
+              ) : null;
+            })()}
             {bestBefore && <span className="t-small t-muted">· Best before {formatBestBefore(bestBefore)}</span>}
           </div>
         </div>
