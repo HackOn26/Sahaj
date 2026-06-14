@@ -18,6 +18,7 @@ import {
   type RestockSuggestion,
   autopilotFor,
 } from '../types';
+import type { HouseholdIntelligence } from '../intelligence';
 import {
   OPTIONAL_WEIGHT,
   REQUIRED_WEIGHT,
@@ -59,6 +60,8 @@ export interface SolveInput {
   sourceTag?: string;
   /** User ID who created this request (for group shopping attribution). */
   userId?: string;
+  /** Pre-loaded behavioral intelligence for personalization. */
+  intelligence?: HouseholdIntelligence;
 }
 
 interface SolvedLine {
@@ -147,8 +150,8 @@ export function solve(input: SolveInput): DraftBasket {
         const bAnchor = b.product_id.startsWith('p-') ? 1 : 0;
         if (aAnchor !== bAnchor) return bAnchor - aAnchor;
       }
-      const ua = utility(a, slot, timesBought(a.product_id), now, input.occasionMultiplier);
-      const ub = utility(b, slot, timesBought(b.product_id), now, input.occasionMultiplier);
+      const ua = utility(a, slot, timesBought(a.product_id), now, input.occasionMultiplier, input.intelligence);
+      const ub = utility(b, slot, timesBought(b.product_id), now, input.occasionMultiplier, input.intelligence);
       if (ub !== ua) return ub - ua;
       if (a.price_inr !== b.price_inr) return a.price_inr - b.price_inr;
       return a.product_id.localeCompare(b.product_id);
@@ -159,7 +162,7 @@ export function solve(input: SolveInput): DraftBasket {
       slot,
       product: chosen,
       qty: qtyForSlot(slot),
-      utility: utility(chosen, slot, timesBought(chosen.product_id), now, input.occasionMultiplier),
+      utility: utility(chosen, slot, timesBought(chosen.product_id), now, input.occasionMultiplier, input.intelligence),
       candidates: slotCandidates,
       warnReason: warnReasonById.get(chosen.product_id),
     });
