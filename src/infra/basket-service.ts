@@ -232,6 +232,7 @@ export async function addLine(
   if (!product) throw new HttpError(404, 'item not found');
 
   // Allergy gate first, with a specific, visible message (the demo moment).
+  // Allergies are a SAFETY rule — absolute even for a manual add.
   const conflict = product.allergen_tags.find((a) => profile.allergies.includes(a));
   if (conflict) {
     throw new HttpError(409, `Blocked — household ${conflict} rule`);
@@ -239,12 +240,22 @@ export async function addLine(
   // Then the rest of the constitution (diet, brand lock, stock, freshness).
   const avoidIds = new Set(rules.filter((r) => r.rule === 'avoid').map((r) => r.product_id));
   const filterCtx = { profile, dietary: buildDietary(profile, []), avoidIds, now };
+  const lockedBrand = profile.brand_locks[product.category];
+  const offBrand = Boolean(lockedBrand && product.brand !== lockedBrand);
   if (!passesFilter(product, filterCtx)) {
-    const lockedBrand = profile.brand_locks[product.category];
-    if (lockedBrand && product.brand !== lockedBrand) {
-      throw new HttpError(409, `Blocked — ${product.category} is locked to ${lockedBrand}`);
+    // A manual tap is an explicit user choice. Brand locks steer the engine's
+    // AUTO-fill (solver/digest/recipe) — they should not veto a deliberate add.
+    // So if the ONLY reason this fails is the brand lock, allow it (with a note);
+    // diet, avoid-rules, stock and freshness still block.
+    const passesIgnoringBrand =
+      offBrand &&
+      passesFilter(product, {
+        ...filterCtx,
+        profile: { ...profile, brand_locks: { ...profile.brand_locks, [product.category]: product.brand } },
+      });
+    if (!passesIgnoringBrand) {
+      throw new HttpError(409, 'Blocked — not available for this household');
     }
-    throw new HttpError(409, 'Blocked — not available for this household');
   }
 
   const { timesBought, mostBoughtBrand } = buildAffinityIndex(products, purchases);
@@ -255,7 +266,7 @@ export async function addLine(
     product,
     qty: 1,
     sourceTag: 'added by you',
-    why: 'You added this.',
+    why: offBrand ? `You added this — off your usual ${lockedBrand} for ${product.category}.` : 'You added this.',
     profile,
     sameCategory,
     timesBought,

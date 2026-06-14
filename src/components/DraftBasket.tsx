@@ -36,6 +36,7 @@ import { TripForecastCard } from './TripForecastCard';
 import { DigestReminder } from './DigestReminder';
 import { EngineSteps } from './EngineSteps';
 import { CapabilityStrip } from './CapabilityStrip';
+import { MonthBudgetCard } from './MonthBudgetCard';
 import { EmptyState } from './ui/empty-state';
 
 type Catalog = Map<string, ProductLite>;
@@ -752,6 +753,8 @@ function OrderSummary({ draft, profile, busy, onConfirm }: OrderSummaryProps) {
           </div>
         </div>
       )}
+
+      <MonthBudgetCard />
 
       {/* Mission coverage */}
       <div>

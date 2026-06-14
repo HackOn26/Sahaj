@@ -136,6 +136,20 @@ export interface RecipeView {
   hero: string;
 }
 
+export interface BudgetPaceView {
+  monthly_budget: number;
+  spent_this_month: number;
+  pct_used: number;
+  day_of_month: number;
+  days_in_month: number;
+  days_left: number;
+  expected_by_now: number;
+  projected_month_end: number;
+  pace: 'under' | 'on_track' | 'over';
+  orders_this_month: number;
+  typical_trip: number;
+}
+
 export interface AutopilotTrust {
   category: string;
   observations: number;
@@ -203,7 +217,12 @@ export const api = {
   getRecipes: () => getJson<{ recipes: RecipeView[] }>('/api/recipes'),
   cookRecipe: (recipeId: string, servings?: number) =>
     postJson<DraftBasket>('/api/recipe/cook', { recipe_id: recipeId, servings }),
+  previewRecipe: (recipeId: string, servings?: number) =>
+    postJson<DraftBasket>('/api/recipe/preview', { recipe_id: recipeId, servings }),
+  addRecipeSelection: (recipeId: string, productIds: string[], servings?: number) =>
+    postJson<DraftBasket>('/api/recipe/add', { recipe_id: recipeId, product_ids: productIds, servings }),
   getAutopilot: () => getJson<{ trust: AutopilotTrust[] }>('/api/autopilot'),
+  getBudget: () => getJson<BudgetPaceView>('/api/budget'),
   graduateAutopilot: (category: string, level: 'off' | 'suggest' | 'prefill') =>
     postJson<{ category: string; level: string }>('/api/autopilot/graduate', { category, level }),
   markEmpty: (productId: string) =>

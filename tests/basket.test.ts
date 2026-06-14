@@ -201,10 +201,16 @@ describe('add item enforces the constitution (P1.3)', () => {
     ).rejects.toThrow(/peanut/i);
   });
 
-  it('blocks a non-locked milk brand with a brand-lock message', async () => {
+  it('allows a manual off-brand add but flags it (brand locks steer auto-fill, not taps)', async () => {
     const repos = await freshRepos();
     await generateDigest(repos, HID, NOW);
-    await expect(addLine(repos, HID, 'p-milk-mother-dairy-1l', NOW)).rejects.toThrow(/lock/i);
+    // home_001 is brand-locked to Amul Taaza milk; a deliberate Mother Dairy tap
+    // is an explicit user choice and is honoured, with an "off your usual" note.
+    const draft = await addLine(repos, HID, 'p-milk-mother-dairy-1l', NOW);
+    const line = draft.lines.find((l) => l.product_id === 'p-milk-mother-dairy-1l');
+    expect(line).toBeDefined();
+    expect(line?.source_tag).toBe('added by you');
+    expect(line?.why).toMatch(/usual/i);
   });
 
   it('adds an allergy-safe item, tagged "added by you"', async () => {

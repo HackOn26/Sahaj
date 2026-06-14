@@ -3468,26 +3468,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10041",
-      "name": "Lemon & Tea Tree Oil Soap",
-      "category": "tea",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Liril",
-      "price_inr": 360,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 27,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.2,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10042",
       "name": "Flavoured Cream Wafer Roll - Strawberry",
       "category": "chocolate",
@@ -4659,26 +4639,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10099",
-      "name": "Wonder Diaper Pants - Xtra Large, 12-17 Kg",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Huggies",
-      "price_inr": 1266.38,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 115,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10100",
       "name": "Samrakshana Vaastu Deepa Thailam",
       "category": "atta",
@@ -4738,26 +4698,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.8,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10103",
-      "name": "Citrus Blast Orange Lemon Soap Free Body Wash",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Fuschia",
-      "price_inr": 225,
-      "unit_size": "Shower Gel & Body Wash",
-      "pack_units": 1,
-      "stock_at_store": 73,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 3.7,
       "complaint_rate": 0.02
     },
     {
@@ -6239,26 +6179,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10176",
-      "name": "Clear Glycerine Soap - Natural Toning (Tea Tree Oil & Honey)",
-      "category": "tea",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Medimix",
-      "price_inr": 40,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 97,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
       "complaint_rate": 0.02
     },
     {
@@ -8464,26 +8384,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10285",
-      "name": "Almond & Rose Soap Value Pack",
-      "category": "dryfruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Himalaya",
-      "price_inr": 131.2,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 128,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10286",
       "name": "Yippee Noodles - Magic Masala",
       "category": "noodles",
@@ -9137,28 +9037,6 @@
         "milk"
       ],
       "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10318",
-      "name": "Milk Delights Face Wash With Honey For Dry Skin",
-      "category": "milk",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Nivea",
-      "price_inr": 86.4,
-      "unit_size": "Face Care",
-      "pack_units": 1,
-      "stock_at_store": 33,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "milk"
-      ],
-      "rating": 4.2,
       "complaint_rate": 0.02
     },
     {
@@ -11373,26 +11251,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10426",
-      "name": "Skin Fruits Fruit Moisturising Body Lotion",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Joy",
-      "price_inr": 68.85,
-      "unit_size": "Body Care",
-      "pack_units": 1,
-      "stock_at_store": 69,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.1,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10427",
       "name": "Multipurpose Germ Protection Anti-Bacterial Wipes With Lemon Fragrance",
       "category": "cleaner",
@@ -11616,29 +11474,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.1,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10438",
-      "name": "Face Wash - White Tea & Chamomile",
-      "category": "tea",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Aroma Magic",
-      "price_inr": 129.5,
-      "unit_size": "Face Care",
-      "pack_units": 1,
-      "stock_at_store": 125,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "milk",
-        "soy"
-      ],
-      "rating": 4.2,
       "complaint_rate": 0.02
     },
     {
@@ -12428,28 +12263,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10477",
-      "name": "Bio Renew White Strawberry & Sweet Mint Conditioner",
-      "category": "vegetable",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Herbal Essence",
-      "price_inr": 468,
-      "unit_size": "Shampoo & Conditioner",
-      "pack_units": 1,
-      "stock_at_store": 111,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "gluten"
-      ],
-      "rating": 4.4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10478",
       "name": "Comfort Bathroom Stool Plastic/Patla - Plain, Big, Assorted",
       "category": "cleaner",
@@ -12674,26 +12487,6 @@
       ],
       "allergen_tags": [],
       "rating": 3.5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10489",
-      "name": "Meghdoot Honey Almond Body Lotion",
-      "category": "dryfruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Meghdoot",
-      "price_inr": 195,
-      "unit_size": "Body Care",
-      "pack_units": 1,
-      "stock_at_store": 30,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
       "complaint_rate": 0.02
     },
     {
@@ -13126,26 +12919,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.3,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10511",
-      "name": "Premium Care XXXL - 23 Diaper Pants",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Pampers",
-      "price_inr": 850.26,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 186,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 3.8,
       "complaint_rate": 0.02
     },
     {
@@ -17560,26 +17333,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10727",
-      "name": "French Lavender Oil & Rose Water Face Wash",
-      "category": "water",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "ST. D'VENCE",
-      "price_inr": 310,
-      "unit_size": "Face Care",
-      "pack_units": 1,
-      "stock_at_store": 47,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 3.1,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10728",
       "name": "Green Moong//Hesaru Kaalu - Split",
       "category": "atta",
@@ -19079,26 +18832,6 @@
         "milk"
       ],
       "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10801",
-      "name": "Hand Wash - Green Apple",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "50ap",
-      "price_inr": 198,
-      "unit_size": "Hand Wash & Sanitizers",
-      "pack_units": 1,
-      "stock_at_store": 64,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
       "complaint_rate": 0.02
     },
     {
@@ -20704,26 +20437,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10879",
-      "name": "Bio Green - Apple Fresh Daily Purifying Shampoo & Conditioner",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "BIOTIQUE",
-      "price_inr": 74.25,
-      "unit_size": "Shampoo & Conditioner",
-      "pack_units": 1,
-      "stock_at_store": 33,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10880",
       "name": "Olive Pomace Oil",
       "category": "namkeen",
@@ -21341,26 +21054,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_10910",
-      "name": "Bathing/Cleaning Bucket - With Plastic Handle, Mango Yellow, L1145PH-LT MY",
-      "category": "fruit",
-      "need_slots": [
-        "house_party.disposables"
-      ],
-      "brand": "Princeware",
-      "price_inr": 249,
-      "unit_size": "Buckets & Mugs",
-      "pack_units": 1,
-      "stock_at_store": 93,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_10911",
       "name": "Organic Puttu - Pearl Millet",
       "category": "namkeen",
@@ -21502,28 +21195,6 @@
       ],
       "allergen_tags": [],
       "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_10918",
-      "name": "Ultra-Fresh Fairness Face Wash With Milk, Licorice, Saffron",
-      "category": "milk",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Olivia",
-      "price_inr": 12.75,
-      "unit_size": "Face Care",
-      "pack_units": 1,
-      "stock_at_store": 39,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "milk"
-      ],
-      "rating": 2.3,
       "complaint_rate": 0.02
     },
     {
@@ -26531,26 +26202,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11162",
-      "name": "Orange Body Wash Soap",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Meghdoot",
-      "price_inr": 70,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 106,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11163",
       "name": "Yellow Pumpkin - Avial Cut",
       "category": "vegetable",
@@ -26589,28 +26240,6 @@
       ],
       "allergen_tags": [
         "gluten"
-      ],
-      "rating": 4.1,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11165",
-      "name": "Safe Handz Hand Wash - Lemon & Glycerine With Coconut Milk",
-      "category": "milk",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Fem",
-      "price_inr": 55.76,
-      "unit_size": "Hand Wash & Sanitizers",
-      "pack_units": 1,
-      "stock_at_store": 144,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "milk"
       ],
       "rating": 4.1,
       "complaint_rate": 0.02
@@ -28414,26 +28043,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11253",
-      "name": "Hand Wash - Orange Peel",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "50ap",
-      "price_inr": 99,
-      "unit_size": "Hand Wash & Sanitizers",
-      "pack_units": 1,
-      "stock_at_store": 42,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11254",
       "name": "Bhujia Sev",
       "category": "namkeen",
@@ -28941,26 +28550,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11279",
-      "name": "Anti Dandruff Conditioner - With Tea Tree & Ginger Oil, For Dandruff Free Hair",
-      "category": "tea",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Mamaearth",
-      "price_inr": 349,
-      "unit_size": "Shampoo & Conditioner",
-      "pack_units": 1,
-      "stock_at_store": 183,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11280",
       "name": "Sunrise Extra Sachet",
       "category": "coffee",
@@ -29400,46 +28989,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11301",
-      "name": "Honey & Almonds Advanced Nourishing Body Lotion",
-      "category": "dryfruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Joy",
-      "price_inr": 156,
-      "unit_size": "Body Care",
-      "pack_units": 1,
-      "stock_at_store": 25,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11302",
-      "name": "Premium Care XXL - 30 Diaper Pants",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Pampers",
-      "price_inr": 813.26,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 197,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11303",
       "name": "Women Eau De Parfum",
       "category": "soap",
@@ -29539,26 +29088,6 @@
       ],
       "allergen_tags": [],
       "rating": 5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11308",
-      "name": "Alphonso Mango Body Wash With Vanilla Beans",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "ST. D'VENCE",
-      "price_inr": 399,
-      "unit_size": "Shower Gel & Body Wash",
-      "pack_units": 1,
-      "stock_at_store": 147,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.8,
       "complaint_rate": 0.02
     },
     {
@@ -31343,28 +30872,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11396",
-      "name": "Sandal & Almond Milk Soap",
-      "category": "milk",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Santoor",
-      "price_inr": 139.5,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 80,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [
-        "milk"
-      ],
-      "rating": 4.4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11397",
       "name": "Thokku - Tomato",
       "category": "vegetable",
@@ -31527,26 +31034,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11405",
-      "name": "Soap - Cocoa Butter",
-      "category": "butter",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Nyassa",
-      "price_inr": 325,
-      "unit_size": "Bathing Bars & Soaps",
-      "pack_units": 1,
-      "stock_at_store": 75,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
       "complaint_rate": 0.02
     },
     {
@@ -31815,26 +31302,6 @@
       ],
       "allergen_tags": [],
       "rating": 3.9,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11419",
-      "name": "Premium Care Medium - 54 Diaper Pants",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Pampers",
-      "price_inr": 813.26,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 127,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
       "complaint_rate": 0.02
     },
     {
@@ -33876,26 +33343,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11519",
-      "name": "Breathable Premium Baby Diaper Pants With Wetness Indicator - Small",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Mee Mee",
-      "price_inr": 319.2,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 199,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11520",
       "name": "On The Go - Peri Peri Nachos & Salsa Dip",
       "category": "chips",
@@ -35339,26 +34786,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11590",
-      "name": "Herbal Orange Lemongrass Hair Conditioner",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "Khadi Natural",
-      "price_inr": 175.75,
-      "unit_size": "Shampoo & Conditioner",
-      "pack_units": 1,
-      "stock_at_store": 163,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.7,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11591",
       "name": "2-In-1 Hairfall Control Shampoo + Conditioner",
       "category": "shampoo",
@@ -36492,26 +35919,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11646",
-      "name": "Breathable Premium Baby Diaper Pants With Wetness Indicator - Medium",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Mee Mee",
-      "price_inr": 319.2,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 41,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11647",
       "name": "Jvara Keerti Vati - Fever, 500mg",
       "category": "soap",
@@ -37026,26 +36433,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.5,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11672",
-      "name": "Premium Care XXL - 60 Diaper Pants",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Pampers",
-      "price_inr": 1583.28,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 116,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
       "complaint_rate": 0.02
     },
     {
@@ -40376,26 +39763,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11836",
-      "name": "Dinsey Baby - Bio Green Apple Mickey Tearproof Shampoo",
-      "category": "fruit",
-      "need_slots": [
-        "fever_care.sanitizer"
-      ],
-      "brand": "BIOTIQUE",
-      "price_inr": 131.25,
-      "unit_size": "Shampoo & Conditioner",
-      "pack_units": 1,
-      "stock_at_store": 83,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.4,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11837",
       "name": "Rice/Akki - Premium Gobindobhog (Special Bengal Rice/Akki)",
       "category": "rice",
@@ -41605,26 +40972,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11896",
-      "name": "Premium Care Medium Monthly Box Pack - 108 Diaper Pants",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Pampers",
-      "price_inr": 1540,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 179,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 3.9,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11897",
       "name": "Daily Moisturiser - Spf 15 + Co-Enzyme Q10",
       "category": "soap",
@@ -42532,26 +41879,6 @@
       "complaint_rate": 0.02
     },
     {
-      "product_id": "sku_11941",
-      "name": "Reusable Fabic Diaper - Large, Pink",
-      "category": "namkeen",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Paw Paw",
-      "price_inr": 269,
-      "unit_size": "Diapers",
-      "pack_units": 1,
-      "stock_at_store": 73,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 2.7,
-      "complaint_rate": 0.02
-    },
-    {
       "product_id": "sku_11942",
       "name": "100% Pure Peanut Butter",
       "category": "butter",
@@ -43359,26 +42686,6 @@
       ],
       "allergen_tags": [],
       "rating": 4.2,
-      "complaint_rate": 0.02
-    },
-    {
-      "product_id": "sku_11981",
-      "name": "Detergent Powder - Lemon & Orange",
-      "category": "fruit",
-      "need_slots": [
-        "restock.items"
-      ],
-      "brand": "Wheel",
-      "price_inr": 52.47,
-      "unit_size": "Detergent Powder, Liquid",
-      "pack_units": 1,
-      "stock_at_store": 41,
-      "perishable": false,
-      "diet_tags": [
-        "vegetarian"
-      ],
-      "allergen_tags": [],
-      "rating": 4.3,
       "complaint_rate": 0.02
     },
     {
