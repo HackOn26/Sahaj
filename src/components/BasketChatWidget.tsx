@@ -8,7 +8,6 @@ interface Message {
   from: 'user' | 'sahaj';
   text: string;
   timestamp: Date;
-  items?: { name: string; action: 'added' | 'removed' }[];
 }
 
 export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => void }) {
@@ -16,7 +15,6 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => voi
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [prevLineCount, setPrevLineCount] = useState(0);
 
   const sendMessage = async () => {
     if (!input.trim() || busy) return;
@@ -27,48 +25,18 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => voi
     setBusy(true);
 
     try {
-      // Get current basket state before update
-      const beforeResult = await api.getBasket();
-      const beforeIds = new Set(beforeResult.draft?.lines?.map(l => l.product_id) || []);
-      const beforeNames = new Map(
-        beforeResult.draft?.lines?.map(l => [l.product_id, l.product_id]) || []
-      );
-      
       const result = await api.postIntent({ 
         text: input, 
         source: 'in_app_text' 
       });
       
       if (result.ok && result.draft) {
-        const afterIds = new Set(result.draft.lines.map(l => l.product_id));
-        const afterNames = new Map(result.draft.lines.map(l => [l.product_id, l.product_id]));
-        
-        // Determine what changed
-        const items: { name: string; action: 'added' | 'removed' }[] = [];
-        
-        // Find added items
-        for (const id of afterIds) {
-          if (!beforeIds.has(id)) {
-            items.push({ name: afterNames.get(id) || id, action: 'added' });
-          }
-        }
-        
-        // Find removed items
-        for (const id of beforeIds) {
-          if (!afterIds.has(id)) {
-            items.push({ name: beforeNames.get(id) || id, action: 'removed' });
-          }
-        }
-        
-        const responseText = items.length > 0 
-          ? `Updated basket (${result.draft.lines.length} items total)`
-          : `Basket unchanged (${result.draft.lines.length} items)`;
+        const responseText = `Updated basket (${result.draft.lines.length} items)`;
         
         const sahajMsg: Message = {
           from: 'sahaj',
           text: responseText,
-          timestamp: new Date(),
-          items: items.length > 0 ? items : undefined
+          timestamp: new Date()
         };
         setMessages(prev => [...prev, sahajMsg]);
         onBasketUpdate();
@@ -142,19 +110,7 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => voi
                       : 'border-[#CCCCCC] bg-[#F2F2F2] text-black'
                   }`}
                 >
-                  <div>{msg.text}</div>
-                  {msg.items && msg.items.length > 0 && (
-                    <ul className="mt-2 flex list-none flex-col gap-1 border-t border-[#CCCCCC] pt-2">
-                      {msg.items.map((item, i) => (
-                        <li key={i} className="flex items-center gap-2 text-xs">
-                          <span className={`font-bold ${item.action === 'added' ? 'text-[#059669]' : 'text-[#DC2626]'}`}>
-                            {item.action === 'added' ? '+ Added' : '− Removed'}
-                          </span>
-                          <span>{item.name}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  {msg.text}
                 </div>
               </div>
             ))}
