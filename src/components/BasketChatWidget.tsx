@@ -10,7 +10,7 @@ interface Message {
   timestamp: Date;
 }
 
-export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => void }) {
+export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => Promise<void> }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -31,6 +31,9 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => voi
       });
       
       if (result.ok && result.draft) {
+        // Wait for basket to refresh
+        await onBasketUpdate();
+        
         const responseText = `Updated basket (${result.draft.lines.length} items)`;
         
         const sahajMsg: Message = {
@@ -39,7 +42,6 @@ export function BasketChatWidget({ onBasketUpdate }: { onBasketUpdate: () => voi
           timestamp: new Date()
         };
         setMessages(prev => [...prev, sahajMsg]);
-        onBasketUpdate();
       } else if (result.parseFailed) {
         const errorMsg: Message = {
           from: 'sahaj',

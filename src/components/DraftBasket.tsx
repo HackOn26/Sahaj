@@ -711,7 +711,7 @@ export function DraftBasket() {
       )}
 
       {/* Persistent intent chat widget */}
-      {hasLines && <BasketChatWidget onBasketUpdate={() => void load()} />}
+      {hasLines && <BasketChatWidget onBasketUpdate={load} />}
     </div>
   );
 }
