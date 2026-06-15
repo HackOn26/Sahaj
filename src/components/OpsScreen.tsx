@@ -172,7 +172,7 @@ export function OpsScreen() {
             </div>
             <div className="flex flex-wrap items-center gap-4 t-small t-muted">
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm" style={{ background: '#18181B' }} aria-hidden />
+                <span className="h-2.5 w-2.5 rounded-sm" style={{ background: '#2563EB' }} aria-hidden />
                 tight forecast band
               </span>
               <span className="flex items-center gap-1.5">
@@ -217,7 +217,7 @@ export function OpsScreen() {
                           <td
                             key={p}
                             className="p-2 text-center align-middle"
-                            style={{ backgroundColor: `rgba(24,24,27,${0.03 + 0.17 * ratio})` }}
+                            style={{ backgroundColor: `rgba(37,99,235,${0.05 + 0.30 * ratio})` }}
                             title={cell ? `p10 ${cell.p10} · p90 ${cell.p90}` : ''}
                           >
                             <div className="font-medium tabular-nums text-foreground">{cell?.expected ?? 0}</div>
@@ -236,7 +236,7 @@ export function OpsScreen() {
               <span>Lower</span>
               <span
                 className="h-2.5 w-10 rounded-sm"
-                style={{ background: 'linear-gradient(90deg, rgba(24,24,27,0.04), rgba(24,24,27,0.2))' }}
+                style={{ background: 'linear-gradient(90deg, rgba(37,99,235,0.06), rgba(37,99,235,0.35))' }}
                 aria-hidden
               />
               <span>Higher expected demand · p10–p90 band below each cell</span>

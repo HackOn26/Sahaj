@@ -12,29 +12,29 @@ export interface DemandBar {
   spreadRatio: number;
 }
 
-// Forecast-uncertainty colour: tight p90−p10 band = ink, wide band = amber.
-// Tones drawn from the current theme (foreground #18181B, warning #8A5A12).
+// Forecast-uncertainty colour (Electric Royal): a tight p90−p10 band reads as
+// confident royal; a wide, uncertain band escalates to amber so it stands out.
 function spreadColor(ratio: number): string {
-  if (ratio > 0.66) return '#D97706';
-  if (ratio > 0.33) return '#B45309';
-  return '#18181B';
+  if (ratio > 0.66) return '#B45309'; // widest band — most uncertain
+  if (ratio > 0.33) return '#D97706'; // amber — elevated uncertainty
+  return '#2563EB'; // royal — tight, confident forecast
 }
 
 export default function OpsDemandChart({ data }: { data: DemandBar[] }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} layout="vertical" margin={{ left: 8, right: 16, top: 4, bottom: 4 }}>
-        <XAxis type="number" tick={{ fontSize: 10, fill: '#57575E' }} stroke="#E8E8E4" />
+        <XAxis type="number" tick={{ fontSize: 10, fill: '#64748B' }} stroke="#E2E8F0" />
         <YAxis
           type="category"
           dataKey="label"
           width={92}
-          tick={{ fontSize: 10, fill: '#57575E' }}
-          stroke="#E8E8E4"
+          tick={{ fontSize: 10, fill: '#64748B' }}
+          stroke="#E2E8F0"
         />
         <Tooltip
-          cursor={{ fill: 'rgba(24,24,27,0.05)' }}
-          contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #E8E8E4' }}
+          cursor={{ fill: 'rgba(37,99,235,0.06)' }}
+          contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #E2E8F0' }}
           formatter={(value: unknown) => [`${value} units`, 'Expected (48h)']}
         />
         <Bar dataKey="expected" radius={[0, 3, 3, 0]}>
